@@ -74,7 +74,7 @@ config.resolver = {
 	// Add cache configuration
 	useWatchman: true,
 	// Add specific extensions to resolve
-	sourceExts: ["js", "jsx", "ts", "tsx", "json"],
+	sourceExts: ["js", "jsx", "ts", "tsx", "json", "mjs", "cjs"],
 	// Add asset extensions
 	assetExts: ["png", "jpg", "jpeg", "gif", "webp", "mp4", "ttf", "otf"],
 };
