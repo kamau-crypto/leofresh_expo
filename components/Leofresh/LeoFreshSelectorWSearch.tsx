@@ -6,9 +6,9 @@ import {
 	PaperSelectProps,
 	SelectedItem,
 } from "react-native-paper-select/lib/typescript/interface/paperSelect.interface";
-import { useHillFreshTheme } from "../context";
+import { useLeoFreshTheme } from "../context";
 
-export interface HillFreshPickerWithSearchProps extends PaperSelectProps {
+export interface LeoFreshPickerWithSearchProps extends PaperSelectProps {
 	setValue?: (item: SelectedItem) => void;
 }
 
@@ -47,7 +47,7 @@ export interface HillFreshPickerWithSearchProps extends PaperSelectProps {
 // 	});
 // };
 
-export function HillFreshSelectorWSearch({
+export function LeoFreshSelectorWSearch({
 	arrayList,
 	errorText,
 	selectedArrayList,
@@ -56,8 +56,8 @@ export function HillFreshSelectorWSearch({
 	value,
 	onSelection,
 	hideSearchBox,
-}: HillFreshPickerWithSearchProps) {
-	const { theme } = useHillFreshTheme();
+}: LeoFreshPickerWithSearchProps) {
+	const { theme } = useLeoFreshTheme();
 
 	return (
 		<View style={styles.container}>

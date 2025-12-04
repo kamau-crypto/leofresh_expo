@@ -8,7 +8,7 @@ interface UserProtectedComponent {
 	user: UserDetails;
 	Component: ComponentType;
 }
-export function HillFreshSalesProtected({
+export function LeoFreshUserProtected({
 	Component,
 	user,
 }: UserProtectedComponent) {

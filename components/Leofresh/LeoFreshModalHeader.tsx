@@ -3,13 +3,11 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import { IconButton, Text } from "react-native-paper";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export function HillFreshModalHeader({ heading }: { heading: string }) {
+export function LeoFreshModalHeader({ heading }: { heading: string }) {
 	const router = useRouter();
-	const { top } = useSafeAreaInsets();
 	return (
-		<View style={{ ...styles.container, paddingTop: top }}>
+		<View style={{ ...styles.container }}>
 			<IconButton
 				onPress={() => router.back()}
 				style={styles.icon}

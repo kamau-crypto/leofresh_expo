@@ -10,7 +10,7 @@ import React from "react";
 import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 import { Badge, Icon } from "react-native-paper";
 
-export function HillFreshHeader() {
+export function LeoFreshHeader() {
 	const router = useRouter();
 
 	const { user } = useUserStore();

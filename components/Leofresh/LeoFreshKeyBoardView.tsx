@@ -2,7 +2,7 @@ import { useHeaderHeight } from "@react-navigation/elements";
 import { ReactNode } from "react";
 import { KeyboardAvoidingView, StyleProp, ViewStyle } from "react-native";
 
-export function HillFreshKeyBoardView({
+export function LeoFreshKeyBoardView({
 	children,
 	style,
 }: {

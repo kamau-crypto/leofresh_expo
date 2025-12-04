@@ -14,9 +14,9 @@ import {
 	TextStyle,
 	View,
 } from "react-native";
-import { HillFreshInput } from "./HillFreshInput";
+import { LeoFreshInput } from "./LeoFreshInput";
 
-export interface HillFreshFeldFormProps<T extends FieldValues> {
+export interface LeoFreshFeldFormProps<T extends FieldValues> {
 	labelText?: string;
 	control: Control<T, any>;
 	name: Path<T>;
@@ -32,7 +32,7 @@ export interface HillFreshFeldFormProps<T extends FieldValues> {
 	disabled?: boolean;
 }
 
-export function HillFreshFieldForm<T extends FieldValues>({
+export function LeoFreshFieldForm<T extends FieldValues>({
 	control,
 	labelText,
 	style,
@@ -44,14 +44,14 @@ export function HillFreshFieldForm<T extends FieldValues>({
 	defaultValue,
 	disabled,
 	...rest
-}: HillFreshFeldFormProps<T>) {
+}: LeoFreshFeldFormProps<T>) {
 	return (
 		<View style={{ margin: "2%" }}>
 			<Controller
 				control={control}
 				defaultValue={defaultValue as PathValue<T, Path<T>>}
 				render={({ field: { onChange, value } }) => (
-					<HillFreshInput
+					<LeoFreshInput
 						keyBoardType={keyBoardType}
 						style={style}
 						multiline={multiline}

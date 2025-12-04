@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { KeyboardTypeOptions, StyleProp, TextStyle } from "react-native";
 import { TextInput } from "react-native-paper";
-import { useHillFreshTheme } from "../context";
+import { useLeoFreshTheme } from "../context";
 
-interface HillFreshInputProps {
+interface LeoFreshInputProps {
 	left?: string;
 	label?: string;
 	value?: string;
@@ -18,7 +18,7 @@ interface HillFreshInputProps {
 	disabled?: boolean;
 }
 
-export function HillFreshInput({
+export function LeoFreshInput({
 	style,
 	value,
 	onChangeText,
@@ -31,11 +31,11 @@ export function HillFreshInput({
 	dense = false,
 	multiline = false,
 	disabled = false,
-}: HillFreshInputProps) {
+}: 	LeoFreshInputProps) {
 	const [isSecure, setIsSecure] = useState<boolean>(() =>
 		right ? true : false
 	);
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 
 	const handleEndIconPress = () => {
 		setIsSecure(prev => !prev);

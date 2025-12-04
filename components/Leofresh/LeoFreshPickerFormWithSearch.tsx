@@ -9,12 +9,12 @@ import {
 } from "react-hook-form";
 import { Text, View } from "react-native";
 import { PaperSelect } from "react-native-paper-select";
-import { useHillFreshTheme } from "../context";
-import { HillFreshPickerWithSearchProps } from "./HillFreshSelectorWSearch";
+import { useLeoFreshTheme } from "../context";
+import { LeoFreshPickerWithSearchProps } from "./LeoFreshSelectorWSearch";
 
-export interface HillFreshPickerFeldFormProps<T extends FieldValues>
+export interface LeoFreshPickerFeldFormProps<T extends FieldValues>
 	extends Omit<
-		HillFreshPickerWithSearchProps,
+		LeoFreshPickerWithSearchProps,
 		"setSelectedValue" | "selectedValue"
 	> {
 	name: Path<T>;
@@ -24,7 +24,7 @@ export interface HillFreshPickerFeldFormProps<T extends FieldValues>
 	defaultValue?: PathValue<T, Path<T>>;
 }
 
-export function HillFreshPickerSearchFormField<T extends FieldValues>({
+export function LeoFreshPickerSearchFormField<T extends FieldValues>({
 	control,
 	name,
 	error,
@@ -33,8 +33,8 @@ export function HillFreshPickerSearchFormField<T extends FieldValues>({
 	selectedArrayList,
 	searchText,
 	setValue,
-}: HillFreshPickerFeldFormProps<T>) {
-	const { theme } = useHillFreshTheme();
+}: LeoFreshPickerFeldFormProps<T>) {
+	const { theme } = useLeoFreshTheme();
 	return (
 		<View
 			style={{
@@ -51,7 +51,7 @@ export function HillFreshPickerSearchFormField<T extends FieldValues>({
 				render={({ field: { onChange, value } }) => (
 					<PaperSelect
 						label='Select Values'
-						value={value}
+						value={value ?? ""}
 						onSelection={(_value: any) => {
 							// onChange();
 							// setValue;

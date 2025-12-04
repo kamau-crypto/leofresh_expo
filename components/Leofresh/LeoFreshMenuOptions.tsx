@@ -14,19 +14,19 @@ interface AnchorProps {
 	onPress?: () => void;
 }
 
-interface HillFreshMenuOptionsProps {
+interface LeoFreshMenuOptionsProps {
 	Anchor: ComponentType<AnchorProps>;
 	menuItems: MenuItemProps[] | null;
 	visible: boolean;
 	closeMenu: () => void;
 }
 
-export function HillFreshMenuOptions({
+export function LeoFreshMenuOptions({
 	Anchor,
 	menuItems,
 	visible,
 	closeMenu,
-}: HillFreshMenuOptionsProps) {
+}: LeoFreshMenuOptionsProps) {
 	if (!menuItems) {
 		return null;
 	}

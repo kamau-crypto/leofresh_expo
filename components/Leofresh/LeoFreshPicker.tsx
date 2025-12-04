@@ -3,19 +3,19 @@ import { Picker } from "@react-native-picker/picker";
 import React from "react";
 import { StyleProp, View, ViewStyle } from "react-native";
 
-export interface HillFreshPickerProps {
+export interface LeoFreshPickerProps {
 	selectedValue: string;
 	setSelectedValue: (itemValue: any, itemIndex: number) => void;
 	items: { label: string; value: string; enabled?: boolean }[];
 	style?: StyleProp<ViewStyle>;
 }
 
-export function HillFreshPicker({
+export function LeoFreshPicker({
 	selectedValue,
 	setSelectedValue,
 	items,
 	style,
-}: HillFreshPickerProps) {
+}: LeoFreshPickerProps) {
 	return (
 		<View
 			style={{

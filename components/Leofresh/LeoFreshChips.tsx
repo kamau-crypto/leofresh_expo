@@ -1,9 +1,9 @@
 import { StyleSheet } from "react-native";
 import { Chip } from "react-native-paper";
-import { useHillFreshTheme } from "../context";
+import { useLeoFreshTheme } from "../context";
 
-export function HillFreshPrimaryChip({ text }: { text: string }) {
-	const { theme } = useHillFreshTheme();
+export function LeoFreshPrimaryChip({ text }: { text: string }) {
+	const { theme } = useLeoFreshTheme();
 	const colors = {
 		borderColor: theme.colors.primary,
 		backgroundColor: theme.colors.onSecondary,

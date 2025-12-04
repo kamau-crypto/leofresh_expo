@@ -2,7 +2,7 @@ import * as React from "react";
 import { StyleProp, ViewStyle } from "react-native";
 import { Button, Dialog, Portal } from "react-native-paper";
 
-interface HillFreshDialogProps {
+interface LeoFreshDialogProps {
 	showDialog?: () => void;
 	hideDialog: () => void;
 	isOpen: boolean;
@@ -11,14 +11,14 @@ interface HillFreshDialogProps {
 	dialogHeader: string;
 }
 
-export function HillFreshDialog({
+export function LeoFreshDialog({
 	hideDialog,
 	showDialog,
 	isOpen,
 	content,
 	contentStyle,
 	dialogHeader,
-}: HillFreshDialogProps) {
+}: LeoFreshDialogProps) {
 	const style: StyleProp<ViewStyle> = !contentStyle
 		? { padding: 10, width: "100%" }
 		: contentStyle;

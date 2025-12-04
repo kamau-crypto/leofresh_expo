@@ -9,11 +9,11 @@ import {
 	PathValue,
 } from "react-hook-form";
 import { Text, View } from "react-native";
-import { useHillFreshTheme } from "../context";
-import { HillFreshPickerProps } from "./HillFreshPicker";
+import { useLeoFreshTheme } from "../context";
+import { LeoFreshPickerProps } from "./LeoFreshPicker";
 
-export interface HillFreshPickerFeldFormProps<T extends FieldValues>
-	extends Omit<HillFreshPickerProps, "setSelectedValue" | "selectedValue"> {
+export interface LeoFreshPickerFeldFormProps<T extends FieldValues>
+	extends Omit<LeoFreshPickerProps, "setSelectedValue" | "selectedValue"> {
 	name: Path<T>;
 	error: FieldError | undefined;
 	control: Control<T, any>;
@@ -21,7 +21,7 @@ export interface HillFreshPickerFeldFormProps<T extends FieldValues>
 	defaultValue?: PathValue<T, Path<T>>;
 }
 
-export function HillFreshPickerFormField<T extends FieldValues>({
+export function LeoFreshPickerFormField<T extends FieldValues>({
 	control,
 	items,
 	style,
@@ -29,8 +29,8 @@ export function HillFreshPickerFormField<T extends FieldValues>({
 	error,
 	placeholder,
 	defaultValue,
-}: HillFreshPickerFeldFormProps<T>) {
-	const { theme } = useHillFreshTheme();
+}: LeoFreshPickerFeldFormProps<T>) {
+	const { theme } = useLeoFreshTheme();
 	return (
 		<View
 			style={{
