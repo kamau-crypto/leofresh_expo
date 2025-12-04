@@ -1,6 +1,8 @@
 import { CreatePurchaseInvoices, ReadWarehouseList } from "@/constants";
+import { AuthenticationError } from "@/utils/AuthenticationError";
 import { appConfig } from "@/utils/config";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
+import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import axios, { AxiosError, AxiosInstance, AxiosResponse } from "axios";
 import { router } from "expo-router";
 import { getItem } from "expo-secure-store";
@@ -48,19 +50,30 @@ export class FrappeInstance {
 
 		// Request interceptor - adds token to all requests
 		client.interceptors.request.use(
-			config => {
+			(config) => {
 				if (this.request_token) {
 					config.headers.Authorization = `token ${this.request_token}`;
 				}
 				return config;
 			},
-			error => Promise.reject(error)
+			(error) => Promise.reject(error)
 		);
 
 		// Response interceptor - handles errors globally
 		client.interceptors.response.use(
-			response => response,
+			(response) => response,
 			(error: AxiosError) => {
+				const status = error.response?.status;
+
+				// For auth errors, redirect and throw special AuthenticationError
+				if (status === 401 || status === 403) {
+					this.redirectToLogin("Authentication failed. Please login again.");
+					return Promise.reject(
+						new AuthenticationError("Authentication required")
+					);
+				}
+
+				// For other errors, handle normally
 				this.handleApiError(error);
 				return Promise.reject(error);
 			}
@@ -76,10 +89,7 @@ export class FrappeInstance {
 		const status = error.response?.status;
 
 		switch (status) {
-			case 401:
-			case 403:
-				this.redirectToLogin("Authentication failed. Please login again.");
-				break;
+			// Auth errors are handled in the interceptor
 			case 404:
 				this.showPlatformError("Resource not found");
 				break;
@@ -102,7 +112,7 @@ export class FrappeInstance {
 		}
 		// Add iOS/web specific error handling here if needed
 		// For now, we could throw a custom error or use a cross-platform solution
-		throw new HillFreshError({ message });
+		throw new LeofreshError({ message });
 	}
 
 	/**
@@ -186,7 +196,15 @@ export class FrappeInstance {
 				}
 			);
 		} catch (error) {
-			throw new HillFreshError({ message: "Failed to submit document" });
+			throw new LeofreshError({
+				message:
+					"Failed to submit " +
+					doc.doctype +
+					" " +
+					doc.name +
+					" " +
+					extractFrappeErrorMessage(error),
+			});
 		}
 	}
 
@@ -208,7 +226,15 @@ export class FrappeInstance {
 				});
 			return response.data.message;
 		} catch (error) {
-			throw new HillFreshError({ message: "Failed to cancel document" });
+			throw new LeofreshError({
+				message:
+					"Failed to cancel " +
+					doctype +
+					" " +
+					name +
+					" " +
+					extractFrappeErrorMessage(error),
+			});
 		}
 	}
 
@@ -227,7 +253,7 @@ export class FrappeInstance {
 
 			return response.data.message.data;
 		} catch (error: any) {
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: error.message || "Failed to retrieve warehouses",
 			});
 		}
@@ -253,7 +279,7 @@ export class FrappeInstance {
 				);
 			return response.data.message;
 		} catch (error) {
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Could not get Purchase Invoice data",
 			});
 		}
