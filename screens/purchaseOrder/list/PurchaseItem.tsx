@@ -1,4 +1,4 @@
-import { HillFreshMenuOptions, useHillFreshTheme } from "@/components";
+import { LeoFreshMenuOptions, useLeoFreshTheme } from "@/components";
 import { appColors } from "@/constants";
 import { MaterialRequest, PurchaseOrder } from "@/services";
 import { formatToLocalCurrency } from "@/utils/format";
@@ -60,7 +60,7 @@ function PurchaseOrderItem({
 }) {
 	const [openItemsModal, setOpenItemsModal] = useState(false);
 	const [visible, setVisible] = useState(false);
-	const [orderItems, setOrderItems] = useState<number>(0);
+	const [_orderItems, setOrderItems] = useState<number>(0);
 
 	const { options } = useGeneratePurchaseOrderMenuItems({
 		item: items,
@@ -72,16 +72,16 @@ function PurchaseOrderItem({
 		setOrderItems(items);
 	}, []);
 
-	const openMenu = () => setVisible(prev => !prev);
+	const openMenu = () => setVisible((prev) => !prev);
 
 	const closeMenu = () => setVisible(false);
 
 	const handleCardPress = useCallback(() => {
-		setOpenItemsModal(prev => !prev);
+		setOpenItemsModal((prev) => !prev);
 	}, []);
 
 	const hideItemsDialog = () => {
-		setOpenItemsModal(prev => !prev);
+		setOpenItemsModal((prev) => !prev);
 	};
 
 	return (
@@ -90,22 +90,24 @@ function PurchaseOrderItem({
 				width: "100%",
 				padding: 10,
 				paddingHorizontal: 20,
-			}}>
+			}}
+		>
 			<Card
 				style={{ backgroundColor: appColors.colors.tertiaryContainer }}
-				onPress={handleCardPress}>
+				onPress={handleCardPress}
+			>
 				<Card.Title
 					title={items.name}
 					titleStyle={{ fontWeight: "bold", fontSize: 16 }}
-					right={props => (
-						<HillFreshMenuOptions
+					right={(props) => (
+						<LeoFreshMenuOptions
 							menuItems={options}
 							visible={visible}
 							closeMenu={closeMenu}
 							Anchor={() => (
 								<IconButton
 									{...props}
-									icon='dots-vertical'
+									icon="dots-vertical"
 									onPress={openMenu}
 								/>
 							)}
@@ -113,7 +115,8 @@ function PurchaseOrderItem({
 					)}
 				/>
 				<Card.Content
-					style={{ display: "flex", flexDirection: "column", rowGap: 10 }}>
+					style={{ display: "flex", flexDirection: "column", rowGap: 10 }}
+				>
 					<Percent per={items.per_received} />
 					<View style={styles.cardItems}>
 						<Text style={{ fontWeight: "bold" }}>{items.supplier}</Text>
@@ -163,7 +166,7 @@ function MaterialRequestItem({
 	const [openItemsModal, setOpenItemsModal] = useState(false);
 	const [visible, setVisible] = useState(false);
 	const [orderItems, setOrderItems] = useState<number>(0);
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 
 	const { options } = useGenerateInternalProcMenuItems({
 		item: items,
@@ -175,16 +178,16 @@ function MaterialRequestItem({
 		setOrderItems(items);
 	}, []);
 
-	const openMenu = () => setVisible(prev => !prev);
+	const openMenu = () => setVisible((prev) => !prev);
 
 	const closeMenu = () => setVisible(false);
 
 	const handleCardPress = useCallback(() => {
-		setOpenItemsModal(prev => !prev);
+		setOpenItemsModal((prev) => !prev);
 	}, []);
 
 	const hideItemsDialog = () => {
-		setOpenItemsModal(prev => !prev);
+		setOpenItemsModal((prev) => !prev);
 	};
 
 	return (
@@ -193,22 +196,24 @@ function MaterialRequestItem({
 				width: "100%",
 				padding: 10,
 				paddingHorizontal: 20,
-			}}>
+			}}
+		>
 			<Card
 				style={{ backgroundColor: theme.colors.primaryContainer }}
-				onPress={handleCardPress}>
+				onPress={handleCardPress}
+			>
 				<Card.Title
 					title={items.name}
 					titleStyle={{ fontWeight: "bold", fontSize: 16 }}
-					right={props => (
-						<HillFreshMenuOptions
+					right={(props) => (
+						<LeoFreshMenuOptions
 							menuItems={options}
 							visible={visible}
 							closeMenu={closeMenu}
 							Anchor={() => (
 								<IconButton
 									{...props}
-									icon='dots-vertical'
+									icon="dots-vertical"
 									onPress={openMenu}
 								/>
 							)}

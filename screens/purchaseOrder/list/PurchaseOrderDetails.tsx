@@ -1,4 +1,4 @@
-import { HillFreshPrimaryChip } from "@/components";
+import { LeoFreshPrimaryChip } from "@/components";
 import { GetPurchaseOrder } from "@/constants";
 import { PurchaseOrder } from "@/services";
 import { format } from "date-fns";
@@ -41,9 +41,7 @@ export function PurchaseOrderDetails({
 	}
 	return (
 		<ScrollView contentContainerStyle={{ flex: 1, width: "100%" }}>
-			<Text
-				style={{ textAlign: "center" }}
-				variant='titleMedium'>
+			<Text style={{ textAlign: "center" }} variant="titleMedium">
 				PURCHASE ORDER ITEMS
 			</Text>
 			<View
@@ -53,12 +51,10 @@ export function PurchaseOrderDetails({
 					rowGap: 9,
 					paddingVertical: 5,
 					paddingHorizontal: 10,
-				}}>
-				{purOrder.items.map(item => (
-					<OrderItem
-						key={item.name}
-						item={item}
-					/>
+				}}
+			>
+				{purOrder.items.map((item) => (
+					<OrderItem key={item.name} item={item} />
 				))}
 			</View>
 			<View
@@ -67,21 +63,22 @@ export function PurchaseOrderDetails({
 					flexDirection: "row",
 					rowGap: 9,
 					flexWrap: "wrap",
-				}}>
-				<HillFreshPrimaryChip
+				}}
+			>
+				<LeoFreshPrimaryChip
 					text={`Delivery Date : ${format(
 						purOrder.schedule_date,
 						"yyyy-MM-dd"
 					)} `}
 				/>
-				<HillFreshPrimaryChip
+				<LeoFreshPrimaryChip
 					text={`Created : ${format(
 						purOrder.creation,
 						"yyyy-MM-dd HH:mm:ss"
 					)} `}
 				/>
-				<HillFreshPrimaryChip text={`Created By : ${purOrder.owner}`} />
-				<HillFreshPrimaryChip
+				<LeoFreshPrimaryChip text={`Created By : ${purOrder.owner}`} />
+				<LeoFreshPrimaryChip
 					text={`% Received : ${purOrder.per_received.toFixed(2)} %`}
 				/>
 			</View>

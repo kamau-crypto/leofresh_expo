@@ -16,7 +16,7 @@ export function useRetrieveExpenseAccounts() {
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsLoading(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
@@ -46,7 +46,7 @@ export function useRetrieveExpenseAccounts() {
 	// });
 
 	// if (error) {
-	// 	throw new HillFreshError({
+	// 	throw new LeoFreshError({
 	// 		message: "Error Getting Expenses",
 	// 		action: { label: "close" },
 	// 	});

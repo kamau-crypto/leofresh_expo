@@ -1,5 +1,5 @@
 import { appColors, appDarkColors } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, {
 	createContext,
@@ -56,7 +56,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 	// } as const;
 
 	const baseFont = {
-		fontFamily: "SpaceMono",
+		fontFamily: "Quicksand",
 		fontWeight: "700",
 	} as const;
 
@@ -69,7 +69,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 			...appColors.colors,
 		},
 		roundness: 2,
-		font: { ...baseVariants },
+		fonts: configureFonts({ config: baseVariants }),
 	};
 
 	const darkTheme = {
@@ -78,7 +78,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 		colors: {
 			...appDarkColors.colors,
 		},
-		font: { ...baseVariants },
+		fonts: configureFonts({ config: baseFont }),
 	};
 
 	// const theme = () => setIsDarkMode(!isDarkMode);
@@ -88,17 +88,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 				theme: isDarkMode ? darkTheme : lightTheme,
 				toggleTheme,
 				isDarkMode,
-			}}>
+			}}
+		>
 			{children}
 		</ThemeContext.Provider>
 	);
 }
 
-export const useHillFreshTheme = (): ThemeContextType => {
+export const useLeoFreshTheme = (): ThemeContextType => {
 	const context = useContext(ThemeContext);
 
 	if (!context) {
-		throw new HillFreshError({
+		throw new LeofreshError({
 			message: "useTheme must be used within a Theme Provider",
 		});
 	}

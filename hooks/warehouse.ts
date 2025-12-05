@@ -40,7 +40,7 @@ export function useGetWarehouses() {
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsLoading(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
@@ -70,7 +70,7 @@ export function useGetStockLevels() {
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsLoading(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {

@@ -14,9 +14,7 @@ export function LeoFreshModalHeader({ heading }: { heading: string }) {
 				size={24}
 				icon={"arrow-left"}
 			/>
-			<Text
-				style={styles.text}
-				variant='titleLarge'>
+			<Text style={styles.text} variant="titleLarge">
 				{heading}
 			</Text>
 		</View>

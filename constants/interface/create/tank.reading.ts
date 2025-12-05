@@ -3,7 +3,7 @@ export interface CreateTankReading {
 	opening_tank_reading: number;
 	meter_reading: number;
 	reading_type: string;
-	number_of_tanks: number,
+	number_of_tanks: number;
 	height: number;
 	volume: number;
 }

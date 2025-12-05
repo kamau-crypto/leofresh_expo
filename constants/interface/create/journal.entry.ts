@@ -1,5 +1,4 @@
 export interface CreateJournalEntry {
-	naming_series: string;
 	voucher_type: string;
 	posting_date: string;
 	company: string;

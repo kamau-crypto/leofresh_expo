@@ -1,7 +1,5 @@
-
-
 import { FrappeCreateRequirement } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { useEffect, useState } from "react";
 
 //
@@ -23,7 +21,7 @@ export function useNamingSeries({ classObject }: { classObject: any }) {
 			getNamingSeries();
 		}, [classObject]);
 	} else {
-		throw new HillFreshError({ message: "Missing Class Implementation" });
+		throw new LeofreshError({ message: "Missing Class Implementation" });
 	}
 
 	return namingSeries;

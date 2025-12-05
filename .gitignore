@@ -38,3 +38,6 @@ yarn-error.*
 
 sample.json
 *.apk
+
+# docs
+docs/

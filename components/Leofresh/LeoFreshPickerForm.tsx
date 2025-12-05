@@ -12,8 +12,9 @@ import { Text, View } from "react-native";
 import { useLeoFreshTheme } from "../context";
 import { LeoFreshPickerProps } from "./LeoFreshPicker";
 
-export interface LeoFreshPickerFeldFormProps<T extends FieldValues>
-	extends Omit<LeoFreshPickerProps, "setSelectedValue" | "selectedValue"> {
+export interface LeoFreshPickerFeldFormProps<
+	T extends FieldValues,
+> extends Omit<LeoFreshPickerProps, "setSelectedValue" | "selectedValue"> {
 	name: Path<T>;
 	error: FieldError | undefined;
 	control: Control<T, any>;
@@ -40,7 +41,8 @@ export function LeoFreshPickerFormField<T extends FieldValues>({
 				borderWidth: 1,
 				padding: 2,
 				borderRadius: 10,
-			}}>
+			}}
+		>
 			<Controller
 				defaultValue={defaultValue}
 				control={control}
@@ -53,14 +55,10 @@ export function LeoFreshPickerFormField<T extends FieldValues>({
 							borderRadius: 20,
 						}}
 						selectedValue={value}
-						onValueChange={itemValue => onChange(itemValue)}>
-						{placeholder && (
-							<Picker.Item
-								label={placeholder}
-								value=''
-							/>
-						)}
-						{items.map(item => (
+						onValueChange={(itemValue) => onChange(itemValue)}
+					>
+						{placeholder && <Picker.Item label={placeholder} value="" />}
+						{items.map((item) => (
 							<Picker.Item
 								style={{ fontFamily: "SpaceMono" }}
 								key={item.label}

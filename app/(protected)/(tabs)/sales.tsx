@@ -1,4 +1,4 @@
-import { HillFreshKeyBoardView } from "@/components";
+import { LeoFreshKeyBoardView } from "@/components";
 import { useGetSalesProducts } from "@/hooks/products";
 import { SalesPage } from "@/screens/salesInvoice/SalesPage";
 import React from "react";
@@ -7,9 +7,9 @@ import { StyleSheet } from "react-native";
 export default function Sales() {
 	useGetSalesProducts();
 	return (
-		<HillFreshKeyBoardView style={styles.container}>
+		<LeoFreshKeyBoardView style={styles.container}>
 			<SalesPage />
-		</HillFreshKeyBoardView>
+		</LeoFreshKeyBoardView>
 	);
 }
 

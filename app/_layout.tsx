@@ -1,8 +1,4 @@
-import {
-	SessionProvider,
-	ThemeProvider,
-	useHillFreshTheme,
-} from "@/components";
+import { SessionProvider, ThemeProvider, useLeoFreshTheme } from "@/components";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
@@ -10,7 +6,6 @@ import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";
 import { PaperProvider } from "react-native-paper";
 import { registerTranslation } from "react-native-paper-dates";
-import "react-native-reanimated";
 import { SnackBarProvider } from "../components/context/SnackBarContext";
 
 export {
@@ -20,7 +15,7 @@ export {
 
 export const unstable_settings = {
 	// Ensure that reloading on `/modal` keeps a back button present.
-	initialRouteName: "(tabs)",
+	initialRouteName: "(protected)",
 };
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
@@ -28,7 +23,7 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
 	const [loaded, error] = useFonts({
-		SpaceMono: require("../assets/fonts/Quicksand.ttf"),
+		Quicksand: require("../assets/fonts/Quicksand.ttf"),
 	});
 
 	// translations for react native paper date picker
@@ -37,10 +32,10 @@ export default function RootLayout() {
 		selectSingle: "Select date",
 		selectMultiple: "Select dates",
 		selectRange: "Select period",
-		notAccordingToDateFormat: inputFormat =>
+		notAccordingToDateFormat: (inputFormat) =>
 			`Date format must be ${inputFormat}`,
-		mustBeHigherThan: date => `Must be later then ${date}`,
-		mustBeLowerThan: date => `Must be earlier then ${date}`,
+		mustBeHigherThan: (date) => `Must be later then ${date}`,
+		mustBeLowerThan: (date) => `Must be earlier then ${date}`,
 		mustBeBetween: (startDate, endDate) =>
 			`Must be between ${startDate} - ${endDate}`,
 		dateIsDisabled: "Day is not allowed",
@@ -76,7 +71,7 @@ export default function RootLayout() {
 }
 
 function ThemedApp() {
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 	const queryClient = new QueryClient();
 
 	return (
@@ -94,41 +89,47 @@ function ThemedApp() {
 
 function RootLayoutNav() {
 	return (
-		<Stack screenOptions={{}}>
+		<Stack
+			screenOptions={{
+				statusBarStyle: "auto",
+				statusBarAnimation: "slide",
+				animation: "slide_from_bottom",
+			}}
+		>
 			<Stack.Screen
-				name='(protected)'
+				name="(protected)"
 				options={{ headerShown: false, fullScreenGestureShadowEnabled: true }}
 			/>
 			<Stack.Screen
-				name='login'
+				name="login"
 				options={{
 					headerShown: false,
 					fullScreenGestureShadowEnabled: true,
 				}}
 			/>
 			<Stack.Screen
-				name='forgot-password'
+				name="forgot-password"
 				options={{
 					headerShown: false,
 					fullScreenGestureShadowEnabled: true,
 				}}
 			/>
 			<Stack.Screen
-				name='change-password'
+				name="change-password"
 				options={{
 					headerShown: false,
 					fullScreenGestureShadowEnabled: true,
 				}}
 			/>
 			<Stack.Screen
-				name='login-via-code'
+				name="login-via-code"
 				options={{
 					headerShown: false,
 					fullScreenGestureShadowEnabled: true,
 				}}
 			/>
 			<Stack.Screen
-				name='modal'
+				name="modal"
 				options={{
 					presentation: "modal",
 					fullScreenGestureShadowEnabled: true,

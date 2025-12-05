@@ -14,7 +14,6 @@ export interface ResultInvoice {
 }
 
 export interface CreateSalesInvoiceRecord {
-	naming_series: string;
 	posting_date: string;
 	weather: string;
 	due_date: string;

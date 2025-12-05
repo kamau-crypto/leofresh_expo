@@ -1,4 +1,4 @@
-import { useHillFreshTheme, useSession } from "@/components";
+import { useLeoFreshTheme, useSession } from "@/components";
 import { NotFound } from "@/components/illustrations";
 import { appColors, RetrievedJournalEntryData } from "@/constants";
 import { Expense } from "@/services/expense";
@@ -33,7 +33,7 @@ function CreateExpenseFab() {
 			<FAB
 				onPress={() => router.push("/(protected)/add-expense")}
 				icon={"plus"}
-				variant='primary'
+				variant="primary"
 				color={appColors.colors.onPrimary}
 				style={{
 					...styles.fab,
@@ -53,7 +53,7 @@ function ExpensesFlatList() {
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsRefreshing(true);
-		setFetchTrigger(prevTriggeer => prevTriggeer + 1);
+		setFetchTrigger((prevTriggeer) => prevTriggeer + 1);
 	}, []);
 	const { profile } = useProfileStore();
 	const { session } = useSession();
@@ -84,7 +84,7 @@ function ExpensesFlatList() {
 	const DATA = useMemo(() => {
 		if (allExpense.length > 1) {
 			const filteredExpenses = allExpense.filter(
-				expense => expense.cost_center === profile!.cost_center
+				(expense) => expense.cost_center === profile!.cost_center
 			);
 			return Array.from(new Set(filteredExpenses));
 		}
@@ -97,7 +97,7 @@ function ExpensesFlatList() {
 			refreshControl={
 				<RefreshControl
 					refreshing={isRefreshing}
-					onRefresh={() => setFetchTrigger(prevTrigger => prevTrigger + 1)}
+					onRefresh={() => setFetchTrigger((prevTrigger) => prevTrigger + 1)}
 				/>
 			}
 			ListHeaderComponent={() => (
@@ -106,7 +106,8 @@ function ExpensesFlatList() {
 						textAlign: "center",
 						padding: 10,
 					}}
-					variant='titleMedium'>
+					variant="titleMedium"
+				>
 					Expenses for {profile!.customer}
 				</Text>
 			)}
@@ -118,13 +119,15 @@ function ExpensesFlatList() {
 							justifyContent: "center",
 							alignItems: "center",
 							paddingTop: "50%",
-						}}>
+						}}
+					>
 						<NotFound />
 						<Text
-							variant='titleMedium'
+							variant="titleMedium"
 							style={{
 								padding: 8,
-							}}>
+							}}
+						>
 							No Expenses found for {profile!.customer}
 						</Text>
 						<Text>Click the + below to create on</Text>
@@ -138,14 +141,15 @@ function ExpensesFlatList() {
 }
 
 function ExpenseItem({ item }: { item: RetrievedJournalEntryData }) {
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 
 	return (
 		<View
 			style={{
 				width: "100%",
 				padding: 10,
-			}}>
+			}}
+		>
 			<Card style={{ backgroundColor: theme.colors.tertiaryContainer }}>
 				<Card.Title title={!item.remark ? `Expense` : `${item.remark}`} />
 				<Card.Content>
@@ -162,7 +166,8 @@ function ExpenseItem({ item }: { item: RetrievedJournalEntryData }) {
 							flexDirection: "row",
 							justifyContent: "space-between",
 							flexWrap: "wrap",
-						}}>
+						}}
+					>
 						<Text style={{ fontWeight: "bold" }}>{item.posting_date}</Text>
 						<Text style={{ fontWeight: "bold" }}>{item.name}</Text>
 						<Text style={{ fontWeight: "bold" }}>

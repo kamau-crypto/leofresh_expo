@@ -17,7 +17,7 @@ const secureStorage = {
 	},
 	removeItem: async (name: string): Promise<void> => {
 		await SecureStore.deleteItemAsync(name);
-		await SecureStore.deleteItemAsync("hillFreshUser");
+		await SecureStore.deleteItemAsync("LeoFreshUser");
 	},
 };
 
@@ -25,14 +25,14 @@ export const useProfileStore = create<ProfileStore>()(
 	persist(
 		(set, get) => ({
 			profile: undefined,
-			updateProfile: prof =>
+			updateProfile: (prof) =>
 				set(() => ({
 					profile: prof,
 				})),
 		}),
 		{
 			name: "profile",
-			storage: createJSONStorage(() => secureStorage), // [ ] TODO Use Secure storage to store tokens but for complex stores, use React Native Async Storage.
+			storage: createJSONStorage(() => secureStorage),
 		}
 	)
 );

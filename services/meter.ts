@@ -5,7 +5,7 @@ import {
 	ReadMeterReadings,
 	tankMeterReadings,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -33,7 +33,7 @@ export class Meter extends FrappeInstance implements FrappeCreateRequirement {
 			return readings.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({ message: msg });
+			throw new LeofreshError({ message: msg });
 		}
 	}
 	async retrieveNamingSeries() {
@@ -48,7 +48,7 @@ export class Meter extends FrappeInstance implements FrappeCreateRequirement {
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Meter series not found. " + msg,
 			});
 		}
@@ -62,7 +62,7 @@ export class Meter extends FrappeInstance implements FrappeCreateRequirement {
 			return reading.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Could not Add Meter Readings " + msg,
 			});
 		}

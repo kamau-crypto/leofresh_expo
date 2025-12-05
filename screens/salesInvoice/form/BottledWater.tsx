@@ -1,6 +1,6 @@
 import {
-	HillFreshPickerFormField,
-	useHillFreshTheme,
+	LeoFreshPickerFormField,
+	useLeoFreshTheme,
 	useSnackbar,
 } from "@/components";
 import { appColors, commonStyles, Weather } from "@/constants";
@@ -21,7 +21,7 @@ export function BottledWater({
 		useState<boolean>(false);
 	const [disablePositiveValues, setDisablePositiveValues] =
 		useState<boolean>(false);
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 	const {
 		watch,
 		setValue,
@@ -51,7 +51,7 @@ export function BottledWater({
 		let newGrandTotal = getValues("total_bottled");
 
 		const existingItemIndex = currentItems.findIndex(
-			i => i.item_name === item.item_name
+			(i) => i.item_name === item.item_name
 		);
 
 		if (existingItemIndex >= 0) {
@@ -98,7 +98,7 @@ export function BottledWater({
 		let newGrandTotal = getValues("total_bottled");
 		//check if the item exists within the array.
 		const existingItemIndex = currentItems.findIndex(
-			i => i.item_name === item.item_name
+			(i) => i.item_name === item.item_name
 		);
 		//
 		//if the item is not found, show the error
@@ -157,7 +157,7 @@ export function BottledWater({
 		let newGrandTotal = getValues("total_bottled");
 
 		const existingItemIndex = currentItems.findIndex(
-			i => i.item_name === item.item_name
+			(i) => i.item_name === item.item_name
 		);
 
 		if (existingItemIndex === -1) {
@@ -210,7 +210,7 @@ export function BottledWater({
 
 		// Find if the item already exists in the form
 		const existingItemIndex = currentItems.findIndex(
-			i => i.item_name === item.item_name
+			(i) => i.item_name === item.item_name
 		);
 
 		if (existingItemIndex >= 0) {
@@ -264,18 +264,18 @@ export function BottledWater({
 	// Get the current quantity for an item
 	const getItemQuantity = (itemCode: string) => {
 		const currentItems = getValues("items") || [];
-		const existingItem = currentItems.find(i => i.item_name === itemCode);
+		const existingItem = currentItems.find((i) => i.item_name === itemCode);
 		return existingItem ? existingItem.qty.toString() : "0";
 	};
 
 	// Get the current rate for an item
 	const getItemRate = (itemCode: string) => {
 		const currentItems = getValues("items") || [];
-		const existingItem = currentItems.find(i => i.item_name === itemCode);
+		const existingItem = currentItems.find((i) => i.item_name === itemCode);
 		return existingItem ? existingItem.rate.toString() : "0";
 	};
 
-	const weatherItems = Object.values(Weather).map(w => ({
+	const weatherItems = Object.values(Weather).map((w) => ({
 		label: w,
 		value: w,
 	}));
@@ -283,23 +283,24 @@ export function BottledWater({
 	return (
 		<View style={styles.allItems}>
 			<View style={{ backgroundColor: appColors.colors.onSecondary }}>
-				<Text variant='bodyMedium'> Weather</Text>
-				<HillFreshPickerFormField
+				<Text variant="bodyMedium"> Weather</Text>
+				<LeoFreshPickerFormField
 					items={weatherItems}
 					defaultValue={Weather.HOT}
 					control={control}
-					name='weather'
+					name="weather"
 					error={errors.weather}
 				/>
 			</View>
 			<View style={{ ...styles.total, ...commonStyles.border }}>
-				<Text variant='titleMedium'> Bottled Water</Text>
+				<Text variant="titleMedium"> Bottled Water</Text>
 			</View>
 			{sellableItems &&
 				sellableItems.map((item, i) => (
 					<View
 						style={{ ...styles.item, paddingHorizontal: 6 }}
-						key={item.item_name}>
+						key={item.item_name}
+					>
 						<View style={{ width: "27%" }}>
 							<Image
 								source={{ uri: item.image ?? "", width: 50, height: 50 }}
@@ -308,36 +309,36 @@ export function BottledWater({
 							{item.item_tax_template && item.tax_rate && (
 								<View style={styles.badge}>
 									<Icon
-										source='percent'
+										source="percent"
 										size={12}
 										color={theme.colors.onSurfaceVariant}
 									/>
 								</View>
 							)}
 							<View style={{ flexDirection: "row", alignItems: "center" }}>
-								<Text variant='titleSmall'>{item.item_name}</Text>
+								<Text variant="titleSmall">{item.item_name}</Text>
 							</View>
 						</View>
 						<View style={styles.itemButtons}>
 							<IconButton
 								disabled={disablePositiveValues}
-								icon='plus'
+								icon="plus"
 								onPress={() => handleItemIncrease(item)}
 								containerColor={theme.colors.secondaryContainer}
 							/>
 							<TextInput
 								dense={true}
-								mode='outlined'
-								onChangeText={e => handleItemQtyChange(item, e)}
+								mode="outlined"
+								onChangeText={(e) => handleItemQtyChange(item, e)}
 								style={{ width: "30%" }}
 								theme={{ roundness: 20, mode: "exact" }}
 								value={getItemQuantity(item.item_name).toString()}
-								keyboardType='numeric'
+								keyboardType="numeric"
 							/>
 							<IconButton
 								disabled={disableNegativeValues}
 								onPress={() => handleItemDecrease(item)}
-								icon='minus'
+								icon="minus"
 								containerColor={theme.colors.secondaryContainer}
 							/>
 						</View>
@@ -347,23 +348,22 @@ export function BottledWater({
 								flexDirection: "row",
 								columnGap: 10,
 								alignContent: "center",
-							}}>
+							}}
+						>
 							<TextInput
 								dense={true}
-								mode='outlined'
-								onChangeText={e => handleItemRateChange(item, e)}
+								mode="outlined"
+								onChangeText={(e) => handleItemRateChange(item, e)}
 								// style={{ width: "20%" }}
 								theme={{ roundness: 20, mode: "exact" }}
 								value={getItemRate(item.item_name)}
-								keyboardType='numeric'
+								keyboardType="numeric"
 							/>
 						</View>
 					</View>
 				))}
 			<View style={{ ...styles.figures }}>
-				<Text
-					style={styles.total}
-					variant='titleLarge'>
+				<Text style={styles.total} variant="titleLarge">
 					Bottled Water Total :{" "}
 					{formatToLocalCurrency(getValues("total_bottled"))}
 				</Text>

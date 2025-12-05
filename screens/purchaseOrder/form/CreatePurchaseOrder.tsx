@@ -1,4 +1,4 @@
-import { HillFreshPickerFormField, useSnackbar } from "@/components";
+import { LeoFreshPickerFormField, useSnackbar } from "@/components";
 import { appColors, ItemGroup, PurchaseOrderDetails } from "@/constants";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -37,7 +37,7 @@ export const CreatePurchaseOrder = () => {
 		let validItems: PurchaseOrderItem[] = [];
 		if (allItems && allItems.length > 0) {
 			const itemToBuy = allItems.filter(
-				f => f.item_group === ItemGroup.Products
+				(f) => f.item_group === ItemGroup.Products
 			);
 			// const all = itemToBuy.filter(m => m.item_name !"Bulk Water");
 			validItems = itemToBuy.map(
@@ -93,7 +93,7 @@ export const CreatePurchaseOrder = () => {
 
 	const defaultValues: AddPurchaseOrder = {
 		cost_center: profile!.cost_center ?? "",
-		supplier: "",
+		supplier: "Leofresh",
 		items: defaultItems,
 		schedule_date: new Date(),
 		buying_price_list: "Standard Buying",
@@ -127,7 +127,7 @@ export const CreatePurchaseOrder = () => {
 		if (Object.is(methods.formState.errors, {})) {
 			show({ message: `Errors found while adding to cart` });
 		}
-		const itemToSave = items.map(i => ({
+		const itemToSave = items.map((i) => ({
 			...i,
 			item_code: i.item_code,
 			item_name: i.item_name,
@@ -143,7 +143,7 @@ export const CreatePurchaseOrder = () => {
 			currency: profile!.currency,
 			schedule_date: format(schedule_date, "yyyy-MM-dd"),
 			supplier,
-			items: itemToSave.filter(i => i.qty >= 1),
+			items: itemToSave.filter((i) => i.qty >= 1),
 			transaction_date: format(new Date(), "yyyy-MM-dd"),
 			set_warehouse,
 		};
@@ -165,16 +165,18 @@ export const CreatePurchaseOrder = () => {
 				height: "auto",
 				rowGap: 5,
 				padding: 8,
-			}}>
+			}}
+		>
 			<FormProvider {...methods}>
-				<HillFreshSupplierPicker />
+				<LeoFreshSupplierPicker />
 				<DeliveryDatePicker />
 				<ItemsForSale itemToBuy={itemToBuy} />
 				<View style={{ paddingBottom: 20 }}>
 					<Button
 						style={{ padding: 4, marginTop: 10 }}
-						mode='contained'
-						onPress={methods.handleSubmit(handlePurchaseOrder)}>
+						mode="contained"
+						onPress={methods.handleSubmit(handlePurchaseOrder)}
+					>
 						Submit
 					</Button>
 				</View>
@@ -210,20 +212,21 @@ function DeliveryDatePicker() {
 					padding: 4,
 					backgroundColor: appColors.colors.onPrimary,
 					gap: 4,
-				}}>
-				<Text variant='titleMedium'>Delivery Date</Text>
+				}}
+			>
+				<Text variant="titleMedium">Delivery Date</Text>
 				<DatePickerInput
-					locale='en'
-					label='Delivery Date'
+					locale="en"
+					label="Delivery Date"
 					value={deliveryDate}
-					onChange={d => updateDate(d)}
-					inputMode='start'
+					onChange={(d) => updateDate(d)}
+					inputMode="start"
 					style={{ width: 200 }}
 					validRange={{
 						startDate: subDays(new Date(), 1),
 						endDate: addDays(new Date(), 5),
 					}}
-					mode='outlined'
+					mode="outlined"
 				/>
 				{errors.schedule_date && (
 					<Text style={{ color: "red" }}>{errors.schedule_date.message}</Text>
@@ -233,7 +236,7 @@ function DeliveryDatePicker() {
 	);
 }
 
-function HillFreshSupplierPicker() {
+function LeoFreshSupplierPicker() {
 	const {
 		control,
 		formState: { errors },
@@ -242,7 +245,7 @@ function HillFreshSupplierPicker() {
 
 	const DATA = useMemo(() => {
 		if (suppliers.length > 1) {
-			const supData = suppliers.map(supplier => ({
+			const supData = suppliers.map((supplier) => ({
 				label: `${supplier.supplier_name}-${supplier.supplier_type}`,
 				value: supplier.supplier_name,
 			}));
@@ -258,13 +261,14 @@ function HillFreshSupplierPicker() {
 				flexDirection: "column",
 				padding: 4,
 				backgroundColor: appColors.colors.onPrimary,
-			}}>
-			<Text variant='titleMedium'>Pick the Supplier</Text>
-			<HillFreshPickerFormField
+			}}
+		>
+			<Text variant="titleMedium">Pick the Supplier</Text>
+			<LeoFreshPickerFormField
 				items={DATA}
 				control={control}
 				error={errors.supplier}
-				name='supplier'
+				name="supplier"
 			/>
 		</View>
 	);
@@ -289,7 +293,7 @@ function ItemsForSale({ itemToBuy }: { itemToBuy: PurchaseOrderItem[] }) {
 		let updatedItems = [...currentItems];
 
 		const existingItemIndex = currentItems.findIndex(
-			i => i.item_name === item.item_name
+			(i) => i.item_name === item.item_name
 		);
 
 		if (existingItemIndex >= 0) {
@@ -321,15 +325,6 @@ function ItemsForSale({ itemToBuy }: { itemToBuy: PurchaseOrderItem[] }) {
 		}
 
 		setValue("items", updatedItems);
-		// setValue("grand_total", newGrandTotal);
-
-		// const mpesaAmnt = getValues("mpesa");
-		// const cashAmnt = getValues("cash");
-		// if (mpesaAmnt > 0 || cashAmnt > 0) {
-		// 	if (mpesaAmnt + cashAmnt !== newGrandTotal) {
-		// 		show({ message: "Your have Errors in your MPESA and CASH" });
-		// 	}
-		// }
 	};
 
 	const handleItemQtyChange = (item: PurchaseOrderItem, e: string) => {
@@ -342,7 +337,7 @@ function ItemsForSale({ itemToBuy }: { itemToBuy: PurchaseOrderItem[] }) {
 		// let newGrandTotal = getValues("grand_total");
 		//check if the item exists within the array.
 		const existingItemIndex = currentItems.findIndex(
-			i => i.item_name === item.item_name
+			(i) => i.item_name === item.item_name
 		);
 		//
 		//if the item is not found, show the error
@@ -397,7 +392,7 @@ function ItemsForSale({ itemToBuy }: { itemToBuy: PurchaseOrderItem[] }) {
 		const currentItems = getValues("items") || [];
 
 		const existingItemIndex = currentItems.findIndex(
-			i => i.item_name === item.item_name
+			(i) => i.item_name === item.item_name
 		);
 
 		if (existingItemIndex === -1) {
@@ -413,7 +408,7 @@ function ItemsForSale({ itemToBuy }: { itemToBuy: PurchaseOrderItem[] }) {
 
 		if (currentQty <= 1) {
 			const updatedItems = currentItems.filter(
-				i => i.item_name !== item.item_name
+				(i) => i.item_name !== item.item_name
 			);
 
 			setValue("items", updatedItems);
@@ -434,7 +429,7 @@ function ItemsForSale({ itemToBuy }: { itemToBuy: PurchaseOrderItem[] }) {
 
 	const getItemQuantity = (itemCode: string) => {
 		const currentItems = getValues("items") || [];
-		const existingItem = currentItems.find(i => i.item_name === itemCode);
+		const existingItem = currentItems.find((i) => i.item_name === itemCode);
 		return existingItem ? existingItem.qty.toString() : "0";
 	};
 
@@ -443,24 +438,19 @@ function ItemsForSale({ itemToBuy }: { itemToBuy: PurchaseOrderItem[] }) {
 			<View style={styles.allItems}>
 				{itemToBuy &&
 					itemToBuy.map((item, i) => (
-						<View
-							style={styles.item}
-							key={item.item_name + i}>
+						<View style={styles.item} key={item.item_name + i}>
 							<View style={{ display: "flex", flexDirection: "column" }}>
 								<Image
 									source={{ uri: item.image ?? "", width: 150, height: 150 }}
 									style={{ objectFit: "contain", borderRadius: 10 }}
 								/>
 								<View
-									style={{ gap: 5, display: "flex", flexDirection: "column" }}>
-									<Text
-										variant='titleMedium'
-										style={{ fontWeight: "bold" }}>
+									style={{ gap: 5, display: "flex", flexDirection: "column" }}
+								>
+									<Text variant="titleMedium" style={{ fontWeight: "bold" }}>
 										{item.item_name}
 									</Text>
-									<Text
-										variant='labelLarge'
-										style={{ fontWeight: "bold" }}>
+									<Text variant="labelLarge" style={{ fontWeight: "bold" }}>
 										@ {formatToLocalCurrency(item.rate)}/
 										{item.standard_buying_uom}
 									</Text>
@@ -468,22 +458,22 @@ function ItemsForSale({ itemToBuy }: { itemToBuy: PurchaseOrderItem[] }) {
 							</View>
 							<View style={styles.itemButtons}>
 								<IconButton
-									icon='plus'
+									icon="plus"
 									onPress={() => handleItemIncrease(item)}
 									containerColor={appColors.colors.primaryContainer}
 								/>
 								<TextInput
-									mode='outlined'
+									mode="outlined"
 									dense
-									onChangeText={e => handleItemQtyChange(item, e)}
+									onChangeText={(e) => handleItemQtyChange(item, e)}
 									theme={{ roundness: 10, mode: "exact" }}
 									style={{ width: 65 }}
 									value={getItemQuantity(item.item_name).toString()}
-									keyboardType='numeric'
+									keyboardType="numeric"
 								/>
 								<IconButton
 									onPress={() => handleItemDecrease(item)}
-									icon='minus'
+									icon="minus"
 									containerColor={appColors.colors.primaryContainer}
 								/>
 							</View>

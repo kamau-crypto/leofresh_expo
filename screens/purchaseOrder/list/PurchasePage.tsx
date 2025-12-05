@@ -2,7 +2,7 @@ import { ReadMultipleMaterialRequestsData } from "@/constants";
 import { useProfileStore } from "@/store/profile";
 import { useResultStore } from "@/store/result";
 
-import { useHillFreshTheme } from "@/components";
+import { useLeoFreshTheme } from "@/components";
 import { NotFound } from "@/components/illustrations";
 import {
 	MaterialRequest,
@@ -32,11 +32,11 @@ export function PurchasePage() {
 
 function CreateSalesFab() {
 	const router = useRouter();
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 	return (
 		<TouchableOpacity>
 			<FAB
-				icon='plus'
+				icon="plus"
 				color={theme.colors.onPrimary}
 				style={{ ...styles.fab, backgroundColor: theme.colors.primary }}
 				onPress={() => {
@@ -51,7 +51,7 @@ function PurchaseOrderFlatList() {
 	const { profile } = useProfileStore();
 	const [refreshing, setIsRefreshing] = useState<boolean>(false);
 	const { limit } = useResultStore();
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 	const purchases = new PurchaseOrder({ docType: "Purchase Order" });
 	const matReq = new MaterialRequest({ docType: "Material Request" });
 	const [purchaseOrders, setPurchcaseOrders] = useState<
@@ -64,7 +64,7 @@ function PurchaseOrderFlatList() {
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsRefreshing(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
@@ -93,12 +93,12 @@ function PurchaseOrderFlatList() {
 	);
 
 	const DATA = useMemo(() => {
-		const POs = purchaseOrders.map(ord => ({
+		const POs = purchaseOrders.map((ord) => ({
 			...ord,
 			origin: "Purchase Order",
 		}));
 
-		const MRs = materialRequests.map(mr => ({
+		const MRs = materialRequests.map((mr) => ({
 			...mr,
 			origin: "Stock Entry",
 		}));
@@ -128,7 +128,7 @@ function PurchaseOrderFlatList() {
 			refreshControl={
 				<RefreshControl
 					refreshing={refreshing}
-					onRefresh={() => setFetchTrigger(prevTrigger => prevTrigger + 1)}
+					onRefresh={() => setFetchTrigger((prevTrigger) => prevTrigger + 1)}
 				/>
 			}
 			ListEmptyComponent={() => (
@@ -139,14 +139,16 @@ function PurchaseOrderFlatList() {
 							justifyContent: "center",
 							alignItems: "center",
 							paddingTop: "50%",
-						}}>
+						}}
+					>
 						<NotFound />
 						<Text
-							variant='titleMedium'
+							variant="titleMedium"
 							style={{
 								padding: 8,
 								textAlign: "center",
-							}}>
+							}}
+						>
 							No Purchase Orders found for {profile!.customer}
 						</Text>
 						<Text style={{ textAlign: "center" }}>
@@ -162,7 +164,8 @@ function PurchaseOrderFlatList() {
 						backgroundColor: theme.colors.onPrimary,
 						padding: 10,
 					}}
-					variant='titleLarge'>
+					variant="titleLarge"
+				>
 					Purchase Orders
 				</Text>
 			)}
@@ -176,7 +179,7 @@ function PurchaseOrderFlatList() {
 					materialRequest={matReq}
 				/>
 			)}
-			keyExtractor={item => item.name}
+			keyExtractor={(item) => item.name}
 		/>
 	);
 }

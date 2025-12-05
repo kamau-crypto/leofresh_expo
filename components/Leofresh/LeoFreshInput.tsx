@@ -31,14 +31,14 @@ export function LeoFreshInput({
 	dense = false,
 	multiline = false,
 	disabled = false,
-}: 	LeoFreshInputProps) {
+}: LeoFreshInputProps) {
 	const [isSecure, setIsSecure] = useState<boolean>(() =>
 		right ? true : false
 	);
 	const { theme } = useLeoFreshTheme();
 
 	const handleEndIconPress = () => {
-		setIsSecure(prev => !prev);
+		setIsSecure((prev) => !prev);
 	};
 	return (
 		<TextInput
@@ -64,10 +64,7 @@ export function LeoFreshInput({
 			onChangeText={onChangeText}
 			right={
 				right ? (
-					<TextInput.Icon
-						icon={right}
-						onPress={handleEndIconPress}
-					/>
+					<TextInput.Icon icon={right} onPress={handleEndIconPress} />
 				) : null
 			}
 		/>

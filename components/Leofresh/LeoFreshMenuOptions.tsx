@@ -40,8 +40,9 @@ export function LeoFreshMenuOptions({
 			}}
 			visible={visible}
 			onDismiss={closeMenu}
-			anchor={<Anchor />}>
-			{menuItems.map(m => (
+			anchor={<Anchor />}
+		>
+			{menuItems.map((m) => (
 				<Menu.Item
 					disabled={m.disabled}
 					key={m.title}

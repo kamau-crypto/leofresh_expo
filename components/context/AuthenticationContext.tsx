@@ -5,7 +5,7 @@ import {
 	useContext,
 } from "react";
 
-import { Login } from "@/constants";
+import { Login, UserDetails } from "@/constants";
 import { loginUser } from "@/hooks/login";
 import { useStorageState } from "@/hooks/secure_store";
 import { useKeyStore } from "@/store/token";
@@ -17,11 +17,12 @@ interface AuthenthicationContext {
 	signOut: () => void;
 	session?: string | null;
 	isLoading: boolean;
+	user?: UserDetails;
 }
 
 const useSessionOptions = (): AuthenthicationContext => {
 	const router = useRouter();
-	const { updateUser } = useUserStore();
+	const { updateUser, user } = useUserStore();
 	const {
 		state: [isLoading, session],
 		setValue: setSession,
@@ -54,7 +55,7 @@ const useSessionOptions = (): AuthenthicationContext => {
 		router.replace("/login");
 	};
 
-	return { signIn, signOut, session, isLoading };
+	return { signIn, signOut, session, isLoading, user };
 };
 
 const AuthContext = createContext<AuthenthicationContext>({
@@ -64,6 +65,7 @@ const AuthContext = createContext<AuthenthicationContext>({
 	signOut: () => null,
 	session: null,
 	isLoading: false,
+	user: undefined,
 });
 
 export function SessionProvider({ children }: PropsWithChildren) {

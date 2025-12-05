@@ -1,4 +1,4 @@
-import React from "react";
+import { useMemo } from "react";
 
 import { StyleSheet, View } from "react-native";
 import { PaperSelect } from "react-native-paper-select";
@@ -59,28 +59,44 @@ export function LeoFreshSelectorWSearch({
 }: LeoFreshPickerWithSearchProps) {
 	const { theme } = useLeoFreshTheme();
 
+	// Memoize style objects to prevent re-creation on every render
+	const textInputOutlineStyle = useMemo(
+		() => ({
+			borderRadius: 10,
+			outlineColor: theme.colors.outlineVariant,
+		}),
+		[theme.colors.outlineVariant]
+	);
+
+	const textInputStyle = useMemo(() => ({ borderRadius: 10 }), []);
+
+	const containerStyle = useMemo(
+		() => ({
+			borderColor: theme.colors.outline,
+			borderRadius: 10,
+		}),
+		[theme.colors.outline]
+	);
+
 	return (
 		<View style={styles.container}>
 			<PaperSelect
 				label={label}
 				value={value}
 				onSelection={onSelection}
-				arrayList={[...arrayList]}
+				arrayList={arrayList}
 				selectedArrayList={selectedArrayList}
 				errorText={errorText}
 				multiEnable={false}
 				theme={theme}
-				textInputMode='outlined'
+				textInputMode="outlined"
 				searchText={searchText}
-				textInputOutlineStyle={{
-					borderRadius: 10,
-					outlineColor: theme.colors.outlineVariant,
-				}}
+				textInputOutlineStyle={textInputOutlineStyle}
 				hideSearchBox={hideSearchBox}
-				textInputStyle={{ borderRadius: 10 }}
-				containerStyle={{ borderColor: theme.colors.outline, borderRadius: 10 }}
-				dialogCloseButtonText='close'
-				dialogDoneButtonText='save'
+				textInputStyle={textInputStyle}
+				containerStyle={containerStyle}
+				dialogCloseButtonText="close"
+				dialogDoneButtonText="save"
 			/>
 		</View>
 	);

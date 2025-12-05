@@ -1,4 +1,4 @@
-import { HillFreshPrimaryChip } from "@/components";
+import { LeoFreshPrimaryChip } from "@/components";
 import { ReadSingleMaterialRequestData } from "@/constants";
 import { MaterialRequest } from "@/services";
 import { format } from "date-fns";
@@ -42,9 +42,7 @@ export function MaterialRequestDetails({
 
 	return (
 		<ScrollView contentContainerStyle={{ flex: 1, width: "100%" }}>
-			<Text
-				style={{ textAlign: "center" }}
-				variant='titleMedium'>
+			<Text style={{ textAlign: "center" }} variant="titleMedium">
 				ORDERED ITEMS
 			</Text>
 			<View
@@ -54,12 +52,10 @@ export function MaterialRequestDetails({
 					rowGap: 9,
 					paddingVertical: 5,
 					paddingHorizontal: 10,
-				}}>
-				{matReqItem.items.map(item => (
-					<OrderItem
-						key={item.name}
-						item={item}
-					/>
+				}}
+			>
+				{matReqItem.items.map((item) => (
+					<OrderItem key={item.name} item={item} />
 				))}
 			</View>
 			<View
@@ -68,18 +64,19 @@ export function MaterialRequestDetails({
 					flexDirection: "row",
 					rowGap: 9,
 					flexWrap: "wrap",
-				}}>
-				<HillFreshPrimaryChip
+				}}
+			>
+				<LeoFreshPrimaryChip
 					text={`Delivery Date : ${format(
 						matReqItem.schedule_date,
 						"yyyy-MM-dd"
 					)} `}
 				/>
-				<HillFreshPrimaryChip
+				<LeoFreshPrimaryChip
 					text={`Date : ${format(matReqItem.creation, "yyyy-MM-dd HH:mm:ss")} `}
 				/>
-				<HillFreshPrimaryChip text={`Created By : ${matReqItem.owner}`} />
-				<HillFreshPrimaryChip
+				<LeoFreshPrimaryChip text={`Created By : ${matReqItem.owner}`} />
+				<LeoFreshPrimaryChip
 					text={`% Received : ${matReqItem.per_ordered.toFixed(2)} %`}
 				/>
 			</View>

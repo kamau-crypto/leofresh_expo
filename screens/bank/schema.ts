@@ -8,7 +8,6 @@ export interface CreateBankingRecord extends CreateJournalEntry {
 }
 
 export const create_banking_entry: ZodType<CreateBankingRecord> = z.object({
-	naming_series: z.string(),
 	voucher_type: z.string(),
 	posting_date: z.string(),
 	company: z.string(),

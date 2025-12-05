@@ -1,8 +1,4 @@
-import {
-	HillFreshFieldForm,
-	useHillFreshTheme,
-	useSession,
-} from "@/components";
+import { LeoFreshFieldForm, useLeoFreshTheme, useSession } from "@/components";
 import { appColors, Login, LoginSchema } from "@/constants";
 import { appConfig } from "@/utils/config";
 import { hideKeyboard } from "@/utils/keyboard";
@@ -23,7 +19,7 @@ export function LoginPage() {
 	const router = useRouter();
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const { signIn, session } = useSession();
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 
 	const version = Constants.expoConfig?.version;
 	const {
@@ -59,41 +55,40 @@ export function LoginPage() {
 				...styles.form,
 				backgroundColor: theme.colors.background,
 				flex: 1,
-			}}>
+			}}
+		>
 			<Image
 				style={styles.image}
 				source={require("@/assets/leofresh/logo.png")}
 			/>
-			<Badge
-				style={{ padding: 2 }}
-				visible={true}
-				size={30}>
+			<Badge style={{ padding: 2 }} visible={true} size={30}>
 				{process.env.NODE_ENV}
 			</Badge>
-			<HillFreshFieldForm
-				left='account'
+			<LeoFreshFieldForm
+				left="account"
 				style={styles.input}
-				name='username'
+				name="username"
 				control={control}
 				error={errors.username}
-				labelText='User Name'
+				labelText="User Name"
 			/>
-			<HillFreshFieldForm
-				left='lock'
-				name='password'
+			<LeoFreshFieldForm
+				left="lock"
+				name="password"
 				style={styles.input}
 				control={control}
 				error={errors.password}
-				labelText='Password'
-				right='eye'
+				labelText="Password"
+				right="eye"
 			/>
 			<Button
 				style={{ padding: 4, marginTop: 10 }}
 				contentStyle={{ flexDirection: "row-reverse" }}
 				loading={isLoading}
-				icon='login'
-				mode='contained'
-				onPress={handleSubmit(handleLogin)}>
+				icon="login"
+				mode="contained"
+				onPress={handleSubmit(handleLogin)}
+			>
 				Login
 			</Button>
 			<View
@@ -102,12 +97,10 @@ export function LoginPage() {
 					flexDirection: "column",
 					gap: 10,
 					alignItems: "center",
-				}}>
-				<Link
-					href='/forgot-password'
-					asChild
-					style={styles.links}>
-					<Text variant='titleMedium'>Forgot password</Text>
+				}}
+			>
+				<Link href="/forgot-password" asChild style={styles.links}>
+					<Text variant="titleMedium">Forgot password</Text>
 				</Link>
 				{/* <Text variant='bodyLarge'>OR</Text>
 				<Link

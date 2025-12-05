@@ -1,5 +1,5 @@
 import { appColors } from "@/constants";
-import { useRetrieveMeterReadings } from "@/hooks/meter";
+import { useLatestMeterReading } from "@/hooks/meter";
 import { useGetPurchaseProducts, useGetSalesProducts } from "@/hooks/products";
 import { useGetCustomerTank, useGetCustomerTankDetails } from "@/hooks/tanks";
 import { useGetStockLevels, useGetWarehouses } from "@/hooks/warehouse";
@@ -21,7 +21,7 @@ export function ShopDetails() {
 	const { profile } = useProfileStore();
 	useGetCustomerTankDetails();
 	const { refetch: refetchStockLevels } = useGetStockLevels();
-	const { refetch: refetchMeterReadings } = useRetrieveMeterReadings();
+	const { refetch: refetchMeterReadings } = useLatestMeterReading();
 
 	useFocusEffect(
 		useCallback(() => {
@@ -48,23 +48,21 @@ export function ShopDetails() {
 			refreshControl={
 				<RefreshControl
 					refreshing={isRefreshing}
-					onRefresh={() => setIsRefreshing(prev => !prev)}
+					onRefresh={() => setIsRefreshing((prev) => !prev)}
 				/>
-			}>
+			}
+		>
 			<View
 				style={{
 					backgroundColor: appColors.colors.surfaceVariant,
 					paddingTop: 10,
 					borderRadius: 10,
-				}}>
-				<Text
-					variant='titleMedium'
-					style={{ padding: 4, textAlign: "center" }}>
+				}}
+			>
+				<Text variant="titleMedium" style={{ padding: 4, textAlign: "center" }}>
 					Welcome, {user?.username} to
 				</Text>
-				<Text
-					variant='headlineMedium'
-					style={styles.title}>
+				<Text variant="headlineMedium" style={styles.title}>
 					{profile ? profile.customer : " Unknown"}
 				</Text>
 			</View>

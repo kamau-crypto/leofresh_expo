@@ -1,5 +1,5 @@
 import { PurchaseItems } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { z, ZodType } from "zod";
 
 export interface AddPurchaseOrder {
@@ -12,16 +12,15 @@ export interface AddPurchaseOrder {
 	set_warehouse: string;
 }
 
-export interface PurchaseOrderItem
-	extends Pick<
-		PurchaseItems,
-		| "item_name"
-		| "image"
-		| "standard_buying_uom"
-		| "price_list_rate"
-		| "item_code"
-		| "conversion_factor"
-	> {
+export interface PurchaseOrderItem extends Pick<
+	PurchaseItems,
+	| "item_name"
+	| "image"
+	| "standard_buying_uom"
+	| "price_list_rate"
+	| "item_code"
+	| "conversion_factor"
+> {
 	qty: number;
 	rate: number;
 	amount: number;
@@ -51,10 +50,10 @@ export const createPurchaseOrder: ZodType<AddPurchaseOrder> = z.object({
 				conversion_factor: z.number(),
 			})
 		)
-		.transform(items => {
-			const hasValidQuantity = items.some(item => item.qty > 0);
+		.transform((items) => {
+			const hasValidQuantity = items.some((item) => item.qty > 0);
 			if (!hasValidQuantity) {
-				throw new HillFreshError({
+				throw new LeofreshError({
 					message: "At least one item must have quantity greater than 1",
 				});
 			}

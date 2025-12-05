@@ -4,7 +4,8 @@ import {
 	PurchaseInvoiceResult,
 	ResultInvoice,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
+import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { SalesOrder } from "./sales.order";
 
@@ -33,7 +34,7 @@ export class SalesInvoice extends SalesOrder {
 			JSON.parse(
 				e.response.data._server_messages,
 				function (this: any, _key: string, _value: any) {
-					throw new HillFreshError({
+					throw new LeofreshError({
 						message:
 							"Sales Invoice not created " +
 							JSON.parse(this[0])
@@ -51,18 +52,9 @@ export class SalesInvoice extends SalesOrder {
 				await this.salesInvoiceInstance.get(`${this.salesDocType}/${name}`);
 			return order.data.data;
 		} catch (e: any) {
-			JSON.parse(
-				e.response.data._server_messages,
-				function (this: any, _key: string, _value: any) {
-					throw new HillFreshError({
-						message:
-							"Sales Invoice not retrieved " +
-							JSON.parse(this[0])
-								.message.replace(/<[^>]*>/g, "")
-								.trim(),
-					});
-				}
-			);
+			throw new LeofreshError({
+				message: "Sales Invoices not retrieved " + extractFrappeErrorMessage(e),
+			});
 		}
 	}
 
@@ -72,18 +64,9 @@ export class SalesInvoice extends SalesOrder {
 			const response = await this.frappeSubmit({ doc: order });
 			return response.data;
 		} catch (e: any) {
-			JSON.parse(
-				e.response.data._server_messages,
-				function (this: any, _key: string, _value: any) {
-					throw new HillFreshError({
-						message:
-							"Sales Invoice not submitted " +
-							JSON.parse(this[0])
-								.message.replace(/<[^>]*>/g, "")
-								.trim(),
-					});
-				}
-			);
+			throw new LeofreshError({
+				message: "Sales Invoice not submitted " + extractFrappeErrorMessage(e),
+			});
 		}
 	}
 
@@ -92,20 +75,12 @@ export class SalesInvoice extends SalesOrder {
 			const res = await this.frappeCancel({ doctype: this.salesDocType, name });
 			return res;
 		} catch (e: any) {
-			JSON.parse(
-				e.response.data._server_messages,
-				function (this: any, _key: string, _value: any) {
-					throw new HillFreshError({
-						message:
-							"Sales Invoice not cancelled " +
-							JSON.parse(this[0])
-								.message.replace(/<[^>]*>/g, "")
-								.trim(),
-					});
-				}
-			);
+			throw new LeofreshError({
+				message: "Sales Invoice not cancelled " + extractFrappeErrorMessage(e),
+			});
 		}
 	}
+
 	async retrieveNamingSeries() {
 		try {
 			const naming_series: AxiosResponse<{ data: { naming_series: string } }> =
@@ -117,16 +92,8 @@ export class SalesInvoice extends SalesOrder {
 				});
 			return naming_series.data.data;
 		} catch (e: any) {
-			const msg = JSON.parse(
-				e.response.data._server_messages,
-				function (this: any, _key: string, _value: any) {
-					return JSON.parse(this[0])
-						.message.replace(/<[^>]*>/g, "")
-						.trim();
-				}
-			);
-			throw new HillFreshError({
-				message: "Sales Invoice Naming series not found" + msg,
+			throw new LeofreshError({
+				message: extractFrappeErrorMessage(e),
 			});
 		}
 	}
@@ -137,17 +104,8 @@ export class SalesInvoice extends SalesOrder {
 				await this.salesInvoiceInstance.delete(`${this.salesDocType}/${name}`);
 			return res.data.data;
 		} catch (e: any) {
-			const msg = JSON.parse(
-				e.response.data._server_messages,
-				function (this: any, _key: string, _value: any) {
-					return JSON.parse(this[0])
-						.message.replace(/<[^>]*>/g, "")
-						.trim();
-				}
-			);
-
-			throw new HillFreshError({
-				message: "Failed to delete Sales Invoice " + msg,
+			throw new LeofreshError({
+				message: "Failed to delete Sales Invoice ",
 			});
 		}
 	}
@@ -176,15 +134,8 @@ export class SalesInvoice extends SalesOrder {
 				});
 			return orders.data.data;
 		} catch (e: any) {
-			// const { show } = useSnackbar();
-			// show({ message: e.message, action: { label: "Close" } });
-			const msg = JSON.parse(
-				e.response.data._server_messages,
-				function (this: any, _key: string, _value: any) {
-					return JSON.parse(this[0]).message;
-				}
-			);
-			throw new HillFreshError({
+			const msg = extractFrappeErrorMessage(e);
+			throw new LeofreshError({
 				message: "Sales Invoices Not created" + msg,
 			});
 		}

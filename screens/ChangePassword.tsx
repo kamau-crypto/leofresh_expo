@@ -1,8 +1,4 @@
-import {
-	HillFreshFieldForm,
-	useHillFreshTheme,
-	useSnackbar,
-} from "@/components";
+import { useLeoFreshTheme, useSnackbar } from "@/components";
 import { userChangePassword } from "@/hooks/password";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
@@ -45,7 +41,7 @@ export function ChangePassword() {
 		});
 	const router = useRouter();
 	const { show } = useSnackbar();
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 	const defaultValues: ChangePassword = {
 		email: "",
 		oldPassword: "",
@@ -86,39 +82,39 @@ export function ChangePassword() {
 				paddingTop: 40,
 				paddingHorizontal: 15,
 				rowGap: 20,
-			}}>
-			<Text
-				variant='titleLarge'
-				style={{ textAlign: "center" }}>
+			}}
+		>
+			<Text variant="titleLarge" style={{ textAlign: "center" }}>
 				Change Password
 			</Text>
-			<HillFreshFieldForm
+			<LeoeshFieldForm
 				control={control}
-				labelText='Email'
+				labelText="Email"
 				error={errors.email}
-				name='email'
+				name="email"
 			/>
-			<HillFreshFieldForm
+			<LeoreshFieldForm
 				control={control}
 				error={errors.oldPassword}
-				labelText='Old Password'
-				name='oldPassword'
+				labelText="Old Password"
+				name="oldPassword"
 			/>
-			<HillFreshFieldForm
+			<LeoFreshFieldForm
 				control={control}
 				error={errors.newPassword}
-				labelText='New Password'
-				name='newPassword'
+				labelText="New Password"
+				name="newPassword"
 			/>
-			<HillFreshFieldForm
+			<LeoFreshFieldForm
 				control={control}
 				error={errors.confirmPassword}
-				labelText='Confirm Password'
-				name='confirmPassword'
+				labelText="Confirm Password"
+				name="confirmPassword"
 			/>
 			{errors && (
 				<View
-					style={{ padding: 2, backgroundColor: theme.colors.errorContainer }}>
+					style={{ padding: 2, backgroundColor: theme.colors.errorContainer }}
+				>
 					{errors.confirmPassword && (
 						<Text style={{ color: theme.colors.error }}>
 							{errors.confirmPassword.message}
@@ -140,7 +136,8 @@ export function ChangePassword() {
 			<Button
 				// loading= {}
 				onPress={handleSubmit(handleChangePassword)}
-				mode='contained'>
+				mode="contained"
+			>
 				Change Password
 			</Button>
 		</View>

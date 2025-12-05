@@ -8,7 +8,7 @@ import {
 	RetrievedStockReconciliationRecord,
 	SubmittedStockReconciliation,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -35,7 +35,7 @@ export class StockReconciliation
 			return stock.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({ message: "Failed to post stock. " + msg });
+			throw new LeofreshError({ message: "Failed to post stock. " + msg });
 		}
 	}
 
@@ -51,7 +51,7 @@ export class StockReconciliation
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Stock Reconciliation Naming series not found. " + msg,
 			});
 		}
@@ -71,7 +71,7 @@ export class StockReconciliation
 			return submit.data.message;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({ message: "Failed to submit stock. " + msg });
+			throw new LeofreshError({ message: "Failed to submit stock. " + msg });
 		}
 	}
 
@@ -95,7 +95,7 @@ export class StockReconciliation
 			return stock_items.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Failed to retrieve last stock. " + msg,
 			});
 		}

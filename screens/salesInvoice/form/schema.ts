@@ -1,4 +1,4 @@
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { ZodType, z } from "zod";
 
 export interface BulkWaterSalesInvoice {
@@ -28,7 +28,6 @@ export interface CreateSalesInvoice {
 	company: string;
 	grand_total: number;
 	total_bottled: number;
-	naming_series: string;
 	currency: string;
 	due_date: string;
 	weather: string;
@@ -118,10 +117,10 @@ export const createSalesInvoiceSchema: ZodType<CreateSalesInvoice> = z.object({
 					.describe("Product Tax Account not yet setup"),
 			})
 		)
-		.transform(items => {
-			const hasValidQuantity = items.some(item => item.qty >= 0);
+		.transform((items) => {
+			const hasValidQuantity = items.some((item) => item.qty >= 0);
 			if (!hasValidQuantity) {
-				throw new HillFreshError({
+				throw new LeofreshError({
 					message: "At least one item must have quantity greater than 1",
 				});
 			}

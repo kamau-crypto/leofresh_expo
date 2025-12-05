@@ -1,4 +1,4 @@
-import { HillFreshKeyBoardView } from "@/components";
+import { LeoFreshKeyBoardView } from "@/components";
 import { useGetPurchaseProducts } from "@/hooks/products";
 import { PurchasePage } from "@/screens/purchaseOrder/list/PurchasePage";
 import React from "react";
@@ -6,8 +6,8 @@ import React from "react";
 export default function Purchases() {
 	useGetPurchaseProducts();
 	return (
-		<HillFreshKeyBoardView>
+		<LeoFreshKeyBoardView>
 			<PurchasePage />
-		</HillFreshKeyBoardView>
+		</LeoFreshKeyBoardView>
 	);
 }

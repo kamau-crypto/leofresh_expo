@@ -4,7 +4,7 @@ import {
 	RetrievedJournalEntry,
 } from "@/constants";
 import { appConfig } from "@/utils/config";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import axios, { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -30,7 +30,7 @@ export class Expense extends FrappeInstance implements FrappeCreateRequirement {
 			return naming_series.data.data;
 		} catch (e: any) {
 			const errorMessage = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Journal Entry series not found " + errorMessage,
 			});
 		}
@@ -56,7 +56,7 @@ export class Expense extends FrappeInstance implements FrappeCreateRequirement {
 		} catch (error: any) {
 			const errorMessage = extractFrappeErrorMessage(error);
 
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Expense accounts not found " + errorMessage,
 			});
 		}
@@ -80,7 +80,7 @@ export class Expense extends FrappeInstance implements FrappeCreateRequirement {
 			return expenses.data.message.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Could Not Retrieve Expenses " + msg,
 			});
 		}

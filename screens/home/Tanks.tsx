@@ -1,11 +1,6 @@
 import { AnimatedTank } from "@/components/illustrations";
 import { appColors, ReadTankDetails } from "@/constants";
-import { useGetCustomerTankReading } from "@/hooks/tanks";
-import {
-	useCustomerTankDetailsStore,
-	useCustomerTankReadingStore,
-	useCustomerTankStore,
-} from "@/store/tank";
+import { useTankData } from "@/hooks/useTankQueries";
 import React, { Suspense, useMemo } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { Text } from "react-native-paper";
@@ -15,14 +10,14 @@ interface TankDetialsWithReadings extends ReadTankDetails {
 }
 
 export function Tanks() {
-	useGetCustomerTankReading();
-	const { tank } = useCustomerTankStore();
-	const { tankReading, isLoading } = useCustomerTankReadingStore();
-	//
-	//If a shop has two tanks, then show them next to each other
-	const { tankDetails } = useCustomerTankDetailsStore();
+	// Use TanStack Query hook for all tank data
+	const {
+		tanks: tank,
+		tankDetails,
+		latestReading: tankReading,
+		isLoading,
+	} = useTankData();
 
-	console.log("Tank Details are", tankDetails);
 	const { tkReadings } = useMemo(() => {
 		let tkReadings: TankDetialsWithReadings[] = [];
 
@@ -33,7 +28,7 @@ export function Tanks() {
 			tankReading.length > 0
 		) {
 			//If we have more than one tank, we need to create a tank for the item
-			const readings: TankDetialsWithReadings[] = tankDetails.map(tk => ({
+			const readings: TankDetialsWithReadings[] = tankDetails.map((tk) => ({
 				...tk,
 				water_height: tankReading[0] ? tankReading[0].height : 0,
 			}));
@@ -53,8 +48,9 @@ export function Tanks() {
 					padding: 4,
 					borderRadius: 10,
 					backgroundColor: appColors.colors.primaryContainer,
-				}}>
-				<Text> Customer does not have a tank</Text>
+				}}
+			>
+				<Text> Customer is not connected to a tank</Text>
 			</View>
 		);
 	}
@@ -71,10 +67,8 @@ export function Tanks() {
 
 	if (!tankReading[0]) {
 		return (
-			<View style={styles.card}>
-				<Text
-					variant='bodyMedium'
-					style={{ textAlign: "center" }}>
+			<View style={{ ...styles.card, width: "auto", padding: 15 }}>
+				<Text variant="bodyMedium" style={{ textAlign: "center" }}>
 					Could not find Tank/Meter Readings for this shop
 				</Text>
 			</View>
@@ -89,7 +83,8 @@ export function Tanks() {
 					size={"large"}
 					color={appColors.colors.primary}
 				/>
-			}>
+			}
+		>
 			<View
 				style={{
 					display: "flex",
@@ -99,7 +94,8 @@ export function Tanks() {
 					paddingHorizontal: 15,
 					gap: 20,
 					flexWrap: "wrap",
-				}}>
+				}}
+			>
 				<View style={styles.tanks}>
 					{tkReadings.map((t, i) => (
 						<AnimatedTank
@@ -111,41 +107,30 @@ export function Tanks() {
 					))}
 				</View>
 				<View style={styles.card}>
-					<Text
-						variant='titleSmall'
-						style={{ textAlign: "center" }}>
+					<Text variant="titleSmall" style={{ textAlign: "center" }}>
 						{tankReading[0].tank}
 					</Text>
 					<View style={styles.reading}>
-						<Text
-							variant='bodyMedium'
-							style={styles.description}>
+						<Text variant="bodyMedium" style={styles.description}>
 							Meter Reading
 						</Text>
-						<Text
-							style={styles.text}
-							variant='headlineSmall'>
+						<Text style={styles.text} variant="headlineSmall">
 							{tankReading[0].meter_reading}
 						</Text>
 					</View>
 					<View style={styles.reading}>
-						<Text
-							variant='bodyMedium'
-							style={styles.description}>
+						<Text variant="bodyMedium" style={styles.description}>
 							Tank{tankDetails[0].tank_num > 1 ? "s" : null} Capacity (in Ltrs)
 						</Text>
-						<Text
-							style={styles.text}
-							variant='headlineSmall'>
+						<Text style={styles.text} variant="headlineSmall">
 							{(tankReading[0].volume ?? 0) * (tankDetails[0].tank_num ?? 0)}
 						</Text>
 					</View>
 					<View style={styles.reading}>
 						<Text
-							variant='bodyMedium'
-							style={
-								styles.description
-							}>{` ${tankReading[0].reading_type}`}</Text>
+							variant="bodyMedium"
+							style={styles.description}
+						>{` ${tankReading[0].reading_type}`}</Text>
 					</View>
 				</View>
 			</View>

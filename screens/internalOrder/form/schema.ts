@@ -1,5 +1,5 @@
 import { CreateMaterialRequest, MaterialRequestItem } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { z, ZodType } from "zod";
 
 export interface MaterialRequestItemWithImage extends MaterialRequestItem {
@@ -7,8 +7,10 @@ export interface MaterialRequestItemWithImage extends MaterialRequestItem {
 	rate: number;
 	amount: number;
 }
-export interface CustomCreateMaterialRequest
-	extends Omit<CreateMaterialRequest, "items"> {
+export interface CustomCreateMaterialRequest extends Omit<
+	CreateMaterialRequest,
+	"items"
+> {
 	items: MaterialRequestItemWithImage[];
 }
 
@@ -39,10 +41,10 @@ export const createMaterialRequest: ZodType<CustomCreateMaterialRequest> =
 					schedule_date: z.string(),
 				})
 			)
-			.transform(items => {
-				const hasValidQuantity = items.some(item => item.qty > 0);
+			.transform((items) => {
+				const hasValidQuantity = items.some((item) => item.qty > 0);
 				if (!hasValidQuantity) {
-					throw new HillFreshError({
+					throw new LeofreshError({
 						message: "At least one item must have quantity greater than 1",
 					});
 				}

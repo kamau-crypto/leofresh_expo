@@ -1,7 +1,7 @@
 import { appColors, ReadPOSProfile } from "@/constants";
 import { useProfileStore } from "@/store/profile";
 
-import { HillFreshDialog } from "@/components";
+import { LeoFreshDialog } from "@/components";
 import { POSProfile } from "@/services";
 import { useUserStore } from "@/store/user";
 import { appConfig } from "@/utils/config";
@@ -14,6 +14,7 @@ import { Logout } from "./Logout";
 import { Results } from "./Results";
 import { ShopPicker } from "./ShopPicker";
 import { settingsStyles } from "./styles";
+import { VehiclePicker } from "./VehiclePicker";
 
 export function SettingsScreen() {
 	const router = useRouter();
@@ -45,43 +46,55 @@ export function SettingsScreen() {
 					rowGap: 20,
 					borderColor: appColors.colors.primary,
 					borderWidth: 2,
-				}}>
+				}}
+			>
 				<Text
-					variant='titleMedium'
-					style={{ textAlign: "center", fontWeight: "bold", fontSize: 18 }}>
+					variant="titleMedium"
+					style={{ textAlign: "center", fontWeight: "bold", fontSize: 18 }}
+				>
 					Welcome {user!.full_name}
 				</Text>
 				<View style={settingsStyles.cta}>
 					<Text
-						variant='titleMedium'
+						variant="titleMedium"
 						style={{
 							textAlign: "center",
 							fontWeight: "bold",
 							color: "black",
 							lineHeight: 30,
-						}}>
+						}}
+					>
 						You are overseeing {"\n"}
-						{String(profile?.customer ?? "NO SHOP")} as a Sales Manager
+						{String(profile?.customer ?? "NO SHOP")} as a{" "}
+						{user && user.roles.some((r) => r.role.includes("Driver"))
+							? "Driver"
+							: "Sales Manager"}
+						{user && user.roles.some((r) => r.role.includes("Fleet Manager"))
+							? " and Fleet Manager"
+							: ""}
 					</Text>
 				</View>
 				<Text
-					variant='bodyMedium'
-					style={{ textAlign: "center", fontWeight: "bold", fontSize: 14 }}>
+					variant="bodyMedium"
+					style={{ textAlign: "center", fontWeight: "bold", fontSize: 14 }}
+				>
 					Your email is {user?.email}
 				</Text>
 			</View>
-			<ShopPicker allProfiles={allProfiles} />
+			{user?.roles.some((r) => r.role === "Delivery User") ? (
+				<VehiclePicker />
+			) : (
+				<ShopPicker allProfiles={allProfiles} />
+			)}
+			{user?.roles.some((r) => r.role === "Fleet Manager") ? (
+				<VehiclePicker />
+			) : null}
 			<Results />
 			<AutoSubmit />
-			<TouchableOpacity
-				onPress={() => isDialog(true)}
-				style={styles.fab_like}>
-				<Avatar.Icon
-					size={32}
-					icon='information-outline'
-				/>
-				<HillFreshDialog
-					dialogHeader='App Info'
+			<TouchableOpacity onPress={() => isDialog(true)} style={styles.fab_like}>
+				<Avatar.Icon size={32} icon="information-outline" />
+				<LeoFreshDialog
+					dialogHeader="App Info"
 					content={<InfoDialog />}
 					hideDialog={() => isDialog(false)}
 					isOpen={openDialog}
@@ -89,9 +102,7 @@ export function SettingsScreen() {
 			</TouchableOpacity>
 			<View style={{ padding: 10 }}>
 				<Text> Account Management</Text>
-				<Button
-					onPress={() => router.push("/change-password")}
-					mode='outlined'>
+				<Button onPress={() => router.push("/change-password")} mode="outlined">
 					Reset Password
 				</Button>
 			</View>
@@ -107,19 +118,13 @@ function InfoDialog() {
 	return (
 		<View>
 			<View style={{ flexDirection: "row", alignItems: "center" }}>
-				<Avatar.Icon
-					icon='web'
-					size={20}
-				/>
-				<Text variant='bodyLarge'> {appConfig.PUBLIC_URL}</Text>
+				<Avatar.Icon icon="web" size={20} />
+				<Text variant="bodyLarge"> {appConfig.PUBLIC_URL}</Text>
 			</View>
 			<View>
-				<Text variant='bodyLarge'>Current Version - v {version}</Text>
+				<Text variant="bodyLarge">Current Version - v {version}</Text>
 			</View>
-			<Badge
-				style={{ padding: 2 }}
-				visible={true}
-				size={24}>
+			<Badge style={{ padding: 2 }} visible={true} size={24}>
 				{process.env.NODE_ENV}
 			</Badge>
 		</View>
@@ -132,7 +137,7 @@ function AutoSubmit() {
 	const { updateUser, user } = useUserStore();
 
 	const handleIsChecked = () => {
-		setIsChecked(prev => !prev);
+		setIsChecked((prev) => !prev);
 		const updatedUser = { ...user!, autosubmit: isChecked };
 		updateUser(updatedUser);
 	};
@@ -142,12 +147,13 @@ function AutoSubmit() {
 			style={{
 				...settingsStyles.result,
 				backgroundColor: appColors.colors.onPrimary,
-			}}>
+			}}
+		>
 			<Checkbox
 				status={isChecked ? "checked" : "unchecked"}
 				onPress={handleIsChecked}
 			/>
-			<Text variant='titleMedium'>Auto Submit Sales and Purchase Orders</Text>
+			<Text variant="titleMedium">Auto Submit Sales and Purchase Orders</Text>
 		</View>
 	);
 }

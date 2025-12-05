@@ -20,24 +20,24 @@ type WarehouseItemStore = {
 	updateItems: (p: ReadWarehouseStockLevel[]) => void;
 };
 
-export const useWarehouseStore = create<WarehouseStore>(set => ({
+export const useWarehouseStore = create<WarehouseStore>((set) => ({
 	warehouse: undefined,
-	updateWarehouse: wh =>
+	updateWarehouse: (wh) =>
 		set(() => ({
 			warehouse: wh,
 		})),
 }));
-export const useWarehousesStore = create<WarehousesStore>(set => ({
+export const useWarehousesStore = create<WarehousesStore>((set) => ({
 	warehouses: undefined,
-	updateWarehouses: whs =>
+	updateWarehouses: (whs) =>
 		set(() => ({
 			warehouses: whs,
 		})),
 }));
 
-export const useWarehouseItemStore = create<WarehouseItemStore>(set => ({
+export const useWarehouseItemStore = create<WarehouseItemStore>((set) => ({
 	items: undefined,
-	updateItems: items =>
+	updateItems: (items) =>
 		set(() => ({
 			items: items,
 		})),

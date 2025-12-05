@@ -19,12 +19,12 @@ class SnackBarManager {
 		this.listeners.push(listener);
 
 		return () => {
-			this.listeners = this.listeners.filter(l => l !== listener);
+			this.listeners = this.listeners.filter((l) => l !== listener);
 		};
 	}
 
 	public show(props: SnackBarProps): void {
-		this.listeners.forEach(listener => listener(props));
+		this.listeners.forEach((listener) => listener(props));
 	}
 }
 
@@ -34,7 +34,7 @@ export const showSnackBar = (props: SnackBarProps): void => {
 	snackBarManager.show(props);
 };
 
-const HillFreshSnackBar: React.FC = () => {
+const LeoFreshSnackBar: React.FC = () => {
 	const [visible, setVisible] = React.useState(false);
 	const [message, setMessage] = React.useState<string | undefined>("");
 	const [action, setAction] = React.useState<SnackBarActionProps | undefined>(
@@ -42,7 +42,7 @@ const HillFreshSnackBar: React.FC = () => {
 	);
 
 	React.useEffect(() => {
-		const unsubscribe = snackBarManager.addListener(props => {
+		const unsubscribe = snackBarManager.addListener((props) => {
 			setMessage(props.message);
 			setAction(props.action);
 			setVisible(true);
@@ -61,7 +61,8 @@ const HillFreshSnackBar: React.FC = () => {
 			action={{
 				label: action?.label ?? "Cancel",
 				onPress: action?.onPress ?? onDismissSnackBar,
-			}}>
+			}}
+		>
 			{message}
 		</Snackbar>
 	);
@@ -73,7 +74,7 @@ export function SnackBarProvider({ children }: { children: ReactNode }) {
 	return (
 		<SnackBarContext.Provider value={snackBarManager}>
 			{children}
-			<HillFreshSnackBar />
+			<LeoFreshSnackBar />
 		</SnackBarContext.Provider>
 	);
 }

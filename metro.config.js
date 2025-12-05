@@ -65,10 +65,20 @@ config.transformer = {
 // Enhanced resolver configuration
 config.resolver = {
 	...config.resolver,
+	// Block markdown files and test files from being bundled
+	blockList: [
+		/\.md$/, // Exclude all .md files
+		/docs\//, // Exclude docs directory
+		/\/\.gemini\//, // Exclude .gemini directory (artifacts)
+		/__tests__\//, // Exclude test files
+		/\.test\.(js|jsx|ts|tsx)$/, // Exclude test files
+		/\.spec\.(js|jsx|ts|tsx)$/, // Exclude spec files
+		/\.stories\.(js|jsx|ts|tsx)$/, // Exclude storybook files
+	],
 	// Enable symlinks resolution
 	symlinks: true,
-	// Prefer ES modules for better tree shaking
-	resolverMainFields: ["react-native", "browser", "main"],
+	// Prefer ES modules for better tree shaking (module first for better tree shaking)
+	// resolverMainFields: ["module", "react-native", "browser", "main"],
 	// Enable platform-specific extensions
 	platforms: ["ios", "android", "native", "web"],
 	// Add cache configuration
@@ -77,6 +87,8 @@ config.resolver = {
 	sourceExts: ["js", "jsx", "ts", "tsx", "json", "mjs", "cjs"],
 	// Add asset extensions
 	assetExts: ["png", "jpg", "jpeg", "gif", "webp", "mp4", "ttf", "otf"],
+	// Enable node modules resolution for better tree shaking
+	// nodeModulesPaths: [__dirname + "/node_modules"],
 };
 
 // Production optimizations
@@ -97,8 +109,14 @@ if (process.env.NODE_ENV === "production") {
 			keep_classnames: false,
 			keep_fnames: false,
 		},
+		compress: {
+			// Additional compression options
+			passes: 2, // Run compression twice for better results
+			drop_console: true,
+			drop_debugger: true,
+			pure_funcs: ["console.log", "console.info", "console.debug"],
+		},
 	};
-
 	// Enable caching in production
 	// config.cacheStores = [
 	// 	{

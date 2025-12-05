@@ -28,13 +28,13 @@ export function useGetCustomerTank() {
 	// if (!isLoading && !isError && data) {
 	// 	setTank(data);
 	// } else {
-	// 	throw new HillFreshError({ message: "Failed to retrieve the tank" });
+	// 	throw new LeoFreshError({ message: "Failed to retrieve the tank" });
 	// }
 
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsLoading(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
@@ -81,7 +81,7 @@ export function useGetCustomerTankReading() {
 	const refetch = useCallback(() => {
 		setIsLoading(true);
 		setIsGettingReadings(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
@@ -130,7 +130,7 @@ export function useGetCustomerTankDetails() {
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsLoading(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {

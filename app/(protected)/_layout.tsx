@@ -1,4 +1,4 @@
-import { HillFreshHeader } from "@/components";
+import { LeoFreshHeader } from "@/components";
 import { useUserStore } from "@/store/user";
 import { Redirect, Stack } from "expo-router";
 import * as SecureStore from "expo-secure-store";
@@ -21,36 +21,33 @@ export default function ProtectedLayout() {
 				statusBarHidden: false,
 				header: () => (
 					<View style={{ paddingTop: top }}>
-						<HillFreshHeader />
+						<LeoFreshHeader />
 					</View>
 				),
-			}}>
+			}}
+		>
 			<Stack.Screen
-				name='(tabs)'
+				name="(tabs)"
 				options={{ headerShown: true, fullScreenGestureShadowEnabled: true }}
 			/>
 			<Stack.Screen
-				name='add-expense'
+				name="add-expense"
 				options={{ headerShown: true, fullScreenGestureShadowEnabled: true }}
 			/>
 			<Stack.Screen
-				name='add-purchase'
+				name="add-purchase"
 				options={{ headerShown: true, fullScreenGestureShadowEnabled: true }}
 			/>
 			<Stack.Screen
-				name='add-request'
+				name="add-request"
 				options={{ headerShown: true, fullScreenGestureShadowEnabled: true }}
 			/>
 			<Stack.Screen
-				name='add-sales'
+				name="add-sales"
 				options={{ headerShown: true, fullScreenGestureShadowEnabled: true }}
 			/>
 			<Stack.Screen
-				name='agent'
-				options={{ headerShown: true, fullScreenGestureShadowEnabled: true }}
-			/>
-			<Stack.Screen
-				name='settings'
+				name="settings"
 				options={{
 					headerShown: false,
 					fullScreenGestureShadowEnabled: true,

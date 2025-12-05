@@ -12,9 +12,10 @@ export function LeoFreshKeyBoardView({
 	const top = useHeaderHeight();
 	return (
 		<KeyboardAvoidingView
-			behavior='height'
+			behavior="height"
 			keyboardVerticalOffset={0}
-			style={{ paddingTop: top, ...(style as object), flex: 1 }}>
+			style={{ paddingTop: top, ...(style as object), flex: 1 }}
+		>
 			{children}
 		</KeyboardAvoidingView>
 	);

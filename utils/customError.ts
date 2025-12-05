@@ -10,7 +10,7 @@ import { SnackBarActionProps } from "@/constants";
 //Without this, we would need to add pass the error reporting mechanism with each method as
 //a parameter. such that each method has a parameter for error handling. This approach is tedious
 
-export class HillFreshError extends Error {
+export class LeofreshError extends Error {
 	constructor({
 		message,
 		action,
@@ -18,8 +18,13 @@ export class HillFreshError extends Error {
 		message: string;
 		action?: SnackBarActionProps;
 	}) {
-		super();
-		this.message = message;
-		showSnackBar({ message: this.message, action: action });
+		// Pass message to Error constructor first
+		super(message);
+
+		// Set the error name for better debugging
+		this.name = "LeofreshError";
+
+		// Show the snackbar notification
+		showSnackBar({ message: message, action: action });
 	}
 }

@@ -1,7 +1,9 @@
-import { HillFreshSelectorWSearch } from "@/components";
+import { LeoFreshSelectorWSearch } from "@/components";
 import { ReadPOSProfile } from "@/constants";
+import { invalidateAllQueries } from "@/hooks/queryKeys";
 import { useProfileStore } from "@/store/profile";
 import { useUserStore } from "@/store/user";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { View } from "react-native";
@@ -17,6 +19,7 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 	const { updateProfile, profile } = useProfileStore();
 	const { user } = useUserStore();
 	const router = useRouter();
+	const queryClient = useQueryClient();
 
 	const [shops, setShops] = useState<{
 		value: string;
@@ -71,10 +74,15 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 
 	// Pick a customer and if permitted to oversee it you are redirectred to the home page
 	const handlePickerUpdates = async (itemValue: any, itemIndex?: number) => {
-		const filteredProf = allProfiles.find(p => p.customer === itemValue);
+		const filteredProf = allProfiles.find((p) => p.customer === itemValue);
 		if (filteredProf) {
 			//Check if the user is permitted to visit this shop
 			updateProfile(filteredProf);
+
+			// Invalidate all queries when profile changes
+			// This ensures fresh data is fetched for the new shop/profile
+			await invalidateAllQueries(queryClient);
+
 			setTimeout(() => {
 				router.replace("/(protected)/(tabs)");
 			}, 100);
@@ -88,7 +96,7 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 					style={{ textAlign: "center" }}>
 					Pick a shop to over see
 				</Text>
-				<HillFreshPicker
+				<LeoFreshPicker
 					style={settingsStyles.picker}
 					selectedValue={profile ? profile.customer : ""}
 					items={items ?? [{ label: "None", value: "none" }]}
@@ -96,16 +104,14 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 				/>
 			</View> */}
 			<View style={{ ...settingsStyles.heading, gap: 8, elevation: 1 }}>
-				<Text
-					variant='titleMedium'
-					style={{ textAlign: "center" }}>
+				<Text variant="titleMedium" style={{ textAlign: "center" }}>
 					Pick a shop to oversee
 				</Text>
-				<HillFreshSelectorWSearch
+				<LeoFreshSelectorWSearch
 					setValue={(item: SelectedItem): void => {
 						throw new Error("Function not implemented.");
 					}}
-					hideSearchBox={true}
+					hideSearchBox={false}
 					label={"Pick a shop to oversee"}
 					arrayList={shops.list}
 					selectedArrayList={shops.selectedList}
@@ -121,17 +127,9 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 						handlePickerUpdates(value.selectedList[0]._id);
 					}}
 				/>
-				<Text
-					variant='bodyMedium'
-					style={{ textAlign: "center" }}>
-					If you see{" "}
-					{
-						<Icon
-							size={14}
-							source={"minus-box"}
-						/>
-					}{" "}
-					, then you are not permitted to oversee that shop
+				<Text variant="bodyMedium" style={{ textAlign: "center" }}>
+					If you see {<Icon size={14} source={"minus-box"} />} , then you are
+					not permitted to oversee that shop
 				</Text>
 			</View>
 		</>

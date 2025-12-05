@@ -1,6 +1,6 @@
 import { ProjectFields } from "@/constants";
 import { ProjectKeysFields } from "@/store/project";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { Platform } from "react-native";
@@ -29,7 +29,7 @@ export class Project extends FrappeInstance {
 			const errorMessage = extractFrappeErrorMessage(error);
 
 			if (Platform.OS !== "web") {
-				throw new HillFreshError({ message: errorMessage });
+				throw new LeofreshError({ message: errorMessage });
 			}
 		}
 	}

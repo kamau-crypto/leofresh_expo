@@ -24,14 +24,16 @@ export function LeoFreshPicker({
 				borderWidth: 1,
 				padding: 2,
 				borderRadius: 10,
-			}}>
+			}}
+		>
 			<Picker
 				style={{
 					...(style as object),
 				}}
 				selectedValue={selectedValue}
-				onValueChange={setSelectedValue}>
-				{items.map(item => (
+				onValueChange={setSelectedValue}
+			>
+				{items.map((item) => (
 					<Picker.Item
 						enabled={item.enabled}
 						style={{ fontFamily: "SpaceMono" }}

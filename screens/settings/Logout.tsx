@@ -22,9 +22,10 @@ export function Logout() {
 			style={{ padding: 4, marginTop: 10 }}
 			contentStyle={{ flexDirection: "row-reverse" }}
 			loading={isLoading}
-			icon='logout'
-			mode='contained'
-			onPress={handleLogout}>
+			icon="logout"
+			mode="contained"
+			onPress={handleLogout}
+		>
 			Log Out
 		</Button>
 	);

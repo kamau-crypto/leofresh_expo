@@ -11,7 +11,8 @@ export function CompileChipStatus({ status }: { status: string }) {
 					style={{
 						backgroundColor: "#E8F5E9",
 						...(styles.chip as object),
-					}}>
+					}}
+				>
 					{status}
 				</Chip>
 			);
@@ -22,7 +23,8 @@ export function CompileChipStatus({ status }: { status: string }) {
 					style={{
 						backgroundColor: "#FFEBEE",
 						...(styles.chip as object),
-					}}>
+					}}
+				>
 					{status}
 				</Chip>
 			);
@@ -33,7 +35,8 @@ export function CompileChipStatus({ status }: { status: string }) {
 					style={{
 						backgroundColor: "#FFCCBC",
 						...(styles.chip as object),
-					}}>
+					}}
+				>
 					{status}
 				</Chip>
 			);
@@ -44,7 +47,8 @@ export function CompileChipStatus({ status }: { status: string }) {
 					style={{
 						backgroundColor: "#FFCCBC",
 						...(styles.chip as object),
-					}}>
+					}}
+				>
 					{status}
 				</Chip>
 			);
@@ -56,7 +60,8 @@ export function CompileChipStatus({ status }: { status: string }) {
 					style={{
 						backgroundColor: "#D1C4E9",
 						...(styles.chip as object),
-					}}>
+					}}
+				>
 					{status}
 				</Chip>
 			);

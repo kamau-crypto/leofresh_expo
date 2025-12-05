@@ -1,18 +1,17 @@
-import { HillFreshModalHeader } from "@/components";
+import { LeoFreshModalHeader } from "@/components";
 import { AgentUser } from "@/screens/settings/AgentUser";
 import { SettingsScreen } from "@/screens/settings/Settings";
 import { useUserStore } from "@/store/user";
-import { useHeaderHeight } from "@react-navigation/elements";
 import React from "react";
-import { SafeAreaView, ScrollView } from "react-native";
+import { ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Settings() {
-	const top = useHeaderHeight();
 	const { user } = useUserStore();
 	return (
 		<ScrollView>
-			<SafeAreaView style={{ paddingTop: top, height: "100%", width: "100%" }}>
-				<HillFreshModalHeader heading='Settings' />
+			<SafeAreaView style={{ height: "100%", width: "100%" }}>
+				<LeoFreshModalHeader heading="Settings" />
 				{user && user.type === "Agent" ? <AgentUser /> : <SettingsScreen />}
 			</SafeAreaView>
 		</ScrollView>

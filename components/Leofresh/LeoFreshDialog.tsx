@@ -28,7 +28,8 @@ export function LeoFreshDialog({
 			<Dialog
 				style={{ display: "flex", maxHeight: "95%" }}
 				visible={isOpen}
-				onDismiss={hideDialog}>
+				onDismiss={hideDialog}
+			>
 				<Dialog.Title>{dialogHeader}</Dialog.Title>
 				<Dialog.Content style={style}>{content}</Dialog.Content>
 				<Dialog.Actions>

@@ -4,7 +4,7 @@ import {
 	CreatePurchaseInvoices,
 	ReadCreatedPurchaseInvoice,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -25,7 +25,7 @@ export class PurchaseInvoice extends FrappeInstance {
 			return res.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Could not create the purchase Invoice. " + msg,
 			});
 		}
@@ -46,7 +46,7 @@ export class PurchaseInvoice extends FrappeInstance {
 			return res.data.message;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Could not submit Purchase Invoice. " + msg,
 			});
 		}

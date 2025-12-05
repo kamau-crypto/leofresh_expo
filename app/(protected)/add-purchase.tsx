@@ -8,10 +8,12 @@ export default function AddPurchase() {
 	const top = useHeaderHeight();
 	return (
 		<KeyboardAvoidingView
-			behavior={Platform.OS === "ios" ? "padding" : "height"}>
+			behavior={Platform.OS === "ios" ? "padding" : "height"}
+		>
 			<SafeAreaView
 				style={{ paddingTop: top }}
-				edges={["right", "bottom", "left"]}>
+				edges={["right", "bottom", "left"]}
+			>
 				<CreatePurchaseOrder />
 			</SafeAreaView>
 		</KeyboardAvoidingView>

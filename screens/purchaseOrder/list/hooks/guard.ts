@@ -4,8 +4,7 @@ import { ReturnedPurchaseOrder } from "@/services";
 export interface PurchaseOrderWithOrigin extends ReturnedPurchaseOrder {
 	origin: string;
 }
-export interface MaterialRequestWithOrigin
-	extends ReadMultipleMaterialRequestsData {
+export interface MaterialRequestWithOrigin extends ReadMultipleMaterialRequestsData {
 	origin: string;
 }
 

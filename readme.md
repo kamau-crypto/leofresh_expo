@@ -26,9 +26,8 @@ A secure Android/IOS compatible mobile application built with TypeScript, Expo,R
 
 ## Overview
 
-This mobile application provides a comprehensive solution for to the frappe's ERPNext backend for:
-    1. Making Sales
-     to ai Built with modern React Native technologies and integrated with Frappe backend, it offers a seamless user experience across iOS and Android platforms.
+This mobile application provides a comprehensive solution for to the frappe's ERPNext backend for: 1. Making Sales
+to ai Built with modern React Native technologies and integrated with Frappe backend, it offers a seamless user experience across iOS and Android platforms.
 
 ## Features
 
@@ -45,7 +44,7 @@ This mobile application provides a comprehensive solution for to the frappe's ER
 
 ### Frontend
 
-- **Framework**: Expo SDK 53
+- **Framework**: Expo SDK 54
 - **Language**: TypeScript
 - **UI Library**: React Native Paper
 - **State Management**: Zustand
@@ -83,7 +82,6 @@ This mobile application provides a comprehensive solution for to the frappe's ER
 
 ### Recommended VS Code Extensions
 
-- ES7+ React/Redux/React-Native snippets
 - TypeScript Importer
 - Prettier - Code formatter
 - ESLint
@@ -306,14 +304,14 @@ const apiClient = axios.create({
 });
 
 // Request interceptor for auth tokens
-apiClient.interceptors.request.use(config => {
+apiClient.interceptors.request.use((config) => {
 	// Add auth token to requests
 });
 
 // Response interceptor for error handling
 apiClient.interceptors.response.use(
-	response => response,
-	error => {
+	(response) => response,
+	(error) => {
 		// Handle errors globally
 	}
 );
@@ -341,10 +339,10 @@ interface AuthState {
 	logout: () => void;
 }
 
-export const useAuthStore = create<AuthState>(set => ({
+export const useAuthStore = create<AuthState>((set) => ({
 	user: null,
 	isAuthenticated: false,
-	login: async credentials => {
+	login: async (credentials) => {
 		// Login logic
 	},
 	logout: () => {

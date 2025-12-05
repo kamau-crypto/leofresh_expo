@@ -63,8 +63,8 @@ export function useSalesVAT() {
 		items: CreateSalesInvItem[];
 	}): SalesInvoiceRecordTax[] => {
 		//
-		const taxableEntries = items.filter(item =>
-			Object.values(item).every(value => !!value)
+		const taxableEntries = items.filter((item) =>
+			Object.values(item).every((value) => !!value)
 		);
 		//calculate tax amount
 		const itemTaxDetails = taxableEntries.map(

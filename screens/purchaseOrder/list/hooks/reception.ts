@@ -6,10 +6,8 @@ function compileReceptionData({
 }: {
 	purchaseOrder: GetPurchaseOrder;
 }) {
-    const newItems = purchaseOrder.items.map(({ actual_qty, amount, item_name, image }) => {
-        
-    })
-    const toReceive = {
-        
-    }
+	const newItems = purchaseOrder.items.map(
+		({ actual_qty, amount, item_name, image }) => {}
+	);
+	const toReceive = {};
 }

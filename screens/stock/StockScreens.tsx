@@ -11,16 +11,16 @@ export function StockScreen() {
 		<View style={{ height: "100%" }}>
 			<TabsProvider defaultIndex={0}>
 				<Tabs style={{ flexDirection: "row" }}>
-					<TabScreen label='Meters'>
+					<TabScreen label="Meters">
 						<Meters />
 					</TabScreen>
-					<TabScreen label='Tanks'>
+					<TabScreen label="Tanks">
 						<Tank />
 					</TabScreen>
-					<TabScreen label='Stocks'>
+					<TabScreen label="Stocks">
 						<Stock />
 					</TabScreen>
-					<TabScreen label='Movement'>
+					<TabScreen label="Movement">
 						<Movement />
 					</TabScreen>
 				</Tabs>

@@ -1,18 +1,18 @@
-import { HillFreshFieldForm } from "@/components";
+import { LeoFreshFieldForm } from "@/components";
 import {
 	appColors,
 	CreateStockReconciliation,
 	StockReconciliationItem,
 } from "@/constants";
 import { useNamingSeries } from "@/hooks/naming_series";
+import { useCreateStockReconciliation } from "@/hooks/useStockQueries";
 import { StockReconciliation } from "@/services/stock.reconciliation";
 import { useProductsToSellStore } from "@/store/products";
 import { useProfileStore } from "@/store/profile";
 import { useUserStore } from "@/store/user";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { hideKeyboard } from "@/utils/keyboard";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { format } from "date-fns";
 import React, { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -48,15 +48,16 @@ const stock_items_schema: ZodType<CreateStockReconciliation> = z.object({
 			z.object({
 				item_code: z.string(),
 				item_name: z.string(),
+				image: z.string(),
 				warehouse: z.string(),
 				qty: z.coerce.number({ error: "Quantity is required" }).min(0),
 				valuation_rate: z.number(),
 			})
 		)
-		.transform(items => {
-			const hasValidQuantity = items.some(item => item.qty > 0);
+		.transform((items) => {
+			const hasValidQuantity = items.some((item) => item.qty > 0);
 			if (!hasValidQuantity) {
-				throw new HillFreshError({
+				throw new LeofreshError({
 					message: "Atleast one Stock Item must have a quantity greater than 1",
 				});
 			}
@@ -65,15 +66,14 @@ const stock_items_schema: ZodType<CreateStockReconciliation> = z.object({
 });
 
 export function Stock() {
-	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [isDisabled, setIsDisabled] = useState<boolean>(true);
 	const [date, setDate] = useState<Date>(new Date());
 
 	const { profile } = useProfileStore();
 	const { user } = useUserStore();
+	const createStockReconciliation = useCreateStockReconciliation();
 
-	const bottom = useBottomTabBarHeight();
-
+	// Keep stock reconciliation instance for naming series only
 	const stockReconciliation = new StockReconciliation({
 		docType: "Stock Reconciliation",
 	});
@@ -82,16 +82,17 @@ export function Stock() {
 	const stockItems = useMemo(() => {
 		let structItems: StockReconciliationItem[] = [];
 		if (items) {
-			structItems = items.map(i => ({
+			structItems = items.map((i) => ({
 				item_name: i.item_name,
 				item_code: i.item_code,
+				image: i.image ?? "",
 				qty: 0,
 				valuation_rate: i.price_list_rate ?? 0,
 				warehouse: profile!.warehouse_name,
 			}));
 		}
 		if (user!.roles) {
-			const canEdit = user!.roles.some(user => user.role === "Stock Manager");
+			const canEdit = user!.roles.some((user) => user.role === "Stock Manager");
 			setIsDisabled(!canEdit);
 		}
 		return structItems;
@@ -126,20 +127,19 @@ export function Stock() {
 		setValue("posting_date", dates);
 	};
 	const handleSubmitStockItems = async (data: CreateStockReconciliation) => {
-		setIsLoading(true);
 		hideKeyboard();
 
-		const stockItems = data.items.filter(item => item.qty > 1);
+		const stockItems = data.items.filter((item) => item.qty > 1);
 		const stockData = { ...data, items: stockItems };
-		const submit = await stockReconciliation.submit_stock_reconciliation({
-			data: stockData,
-		});
-		if (submit.name) {
-			reset();
-			ToastAndroid.show("Stock Updated Successfully", 100);
-			setIsLoading(false);
-		} else {
-			setIsLoading(false);
+
+		try {
+			const submit = await createStockReconciliation.mutateAsync(stockData);
+			if (submit.name) {
+				reset();
+				ToastAndroid.show("Stock Updated Successfully", 100);
+			}
+		} catch (error) {
+			ToastAndroid.show("Failed to update stock", 100);
 		}
 	};
 	return (
@@ -152,20 +152,21 @@ export function Stock() {
 							alignItems: "center",
 							flex: 1,
 							backgroundColor: appColors.colors.onPrimary,
-						}}>
-						<Text variant='titleMedium'>Stock Take Date</Text>
+						}}
+					>
+						<Text variant="titleMedium">Stock Reconciliation Date</Text>
 						<DatePickerInput
 							withDateFormatInLabel={true}
-							clearButtonMode='unless-editing'
+							clearButtonMode="unless-editing"
 							disableFullscreenUI={true}
-							textAlign='center'
-							locale='en'
-							label='Sales Invoice Date'
+							textAlign="center"
+							locale="en"
+							label="Stock Reconciliation Date"
 							value={date}
 							onChange={updateDate}
-							inputMode='start'
+							inputMode="start"
 							style={{ maxWidth: "100%" }}
-							mode='outlined'
+							mode="outlined"
 						/>
 						{errors.posting_date && (
 							<Text style={{ color: "red" }}>
@@ -179,9 +180,10 @@ export function Stock() {
 				{stockItems.map((stkItem, i) => (
 					<KeyboardAvoidingView
 						style={styles.inputSeparated}
-						key={stkItem.item_code + i}>
+						key={stkItem.item_code + i}
+					>
 						<Text>{stkItem.item_name}</Text>
-						<HillFreshFieldForm
+						<LeoFreshFieldForm
 							control={control}
 							dense={true}
 							error={errors.items && errors.items[i]?.qty}
@@ -191,12 +193,13 @@ export function Stock() {
 				))}
 			</>
 
-			<View style={{ paddingBottom: bottom / 2 }}>
+			<View style={{ paddingBottom: 20 }}>
 				<Button
-					loading={isLoading}
+					loading={createStockReconciliation.isPending}
 					disabled={isDisabled}
 					onPress={handleSubmit(handleSubmitStockItems)}
-					mode='contained'>
+					mode="contained"
+				>
 					Submit
 				</Button>
 			</View>

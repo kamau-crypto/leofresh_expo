@@ -48,9 +48,7 @@ export function SalesInvoiceItemDialog({
 
 	return (
 		<ScrollView contentContainerStyle={{ flex: 1, width: "100%" }}>
-			<Text
-				style={{ textAlign: "center" }}
-				variant='titleMedium'>
+			<Text style={{ textAlign: "center" }} variant="titleMedium">
 				SALES INVOICE DETAILS
 			</Text>
 			<View
@@ -60,8 +58,9 @@ export function SalesInvoiceItemDialog({
 					rowGap: 9,
 					paddingVertical: 5,
 					paddingHorizontal: 10,
-				}}>
-				{invItems.items.map(item => (
+				}}
+			>
+				{invItems.items.map((item) => (
 					<View key={item.name}>
 						<InvoiceItem item={item} />
 						<Divider bold={true} />
@@ -75,7 +74,8 @@ export function SalesInvoiceItemDialog({
 					columnGap: 2,
 					rowGap: 5,
 					flexWrap: "wrap",
-				}}>
+				}}
+			>
 				<CustomChip
 					text={` Total : ${formatToLocalCurrency(invItems.total)}`}
 				/>
@@ -119,7 +119,8 @@ function InvoiceItem({ item }: { item: SalesInvoiceItem }) {
 				alignItems: "center",
 				justifyContent: "space-around",
 				padding: 3,
-			}}>
+			}}
+		>
 			<Text>
 				{`${item.qty} ${item.stock_uom}`}
 				{item.qty > 1 ? "s" : null}
@@ -147,7 +148,8 @@ export const OrderItemsDialog = ({
 			<Dialog
 				style={{ display: "flex", maxHeight: "95%" }}
 				visible={visible}
-				onDismiss={hideDialog}>
+				onDismiss={hideDialog}
+			>
 				<Dialog.Content style={style}>
 					<ScrollView>
 						<Component />

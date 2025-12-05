@@ -6,7 +6,7 @@ import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import axios, { AxiosError, AxiosInstance, AxiosResponse } from "axios";
 import { router } from "expo-router";
 import { getItem } from "expo-secure-store";
-import { Platform, ToastAndroid } from "react-native";
+import { Alert, Platform } from "react-native";
 
 export class FrappeInstance {
 	private request_token?: string;
@@ -108,7 +108,20 @@ export class FrappeInstance {
 	 */
 	private showPlatformError(message: string) {
 		if (Platform.OS === "android") {
-			ToastAndroid.show(message, ToastAndroid.SHORT);
+			Alert.alert(
+				"Authentication Error",
+				message,
+				[
+					{
+						text: "Login",
+						onPress: () => this.redirectToLogin(),
+					},
+				],
+				{
+					cancelable: true,
+				}
+			);
+			// ToastAndroid.show(message, ToastAndroid.SHORT);
 		}
 		// Add iOS/web specific error handling here if needed
 		// For now, we could throw a custom error or use a cross-platform solution
@@ -132,9 +145,22 @@ export class FrappeInstance {
 		message: string = "Cannot proceed with the action. Login and try again"
 	) {
 		if (Platform.OS === "android") {
-			ToastAndroid.show(message, ToastAndroid.SHORT);
+			Alert.alert(
+				"Authentication Error",
+				message,
+				[
+					{
+						text: "Login",
+						onPress: () => router.replace("/login"),
+						isPreferred: true,
+					},
+				],
+				{
+					cancelable: false,
+					userInterfaceStyle: "unspecified",
+				}
+			);
 		}
-		router.replace("/login");
 	}
 
 	/**

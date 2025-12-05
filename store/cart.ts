@@ -24,11 +24,11 @@ type PurchaseOrderCartStore = {
 
 export const useMaterialReqCartStore = create<CartStore>((set, get) => ({
 	cartItems: undefined,
-	setCart: items =>
+	setCart: (items) =>
 		set(() => ({
 			cartItems: items,
 		})),
-	updateItem: item => {
+	updateItem: (item) => {
 		const { cartItems } = get();
 		const { items } = cartItems!;
 		//
@@ -42,9 +42,9 @@ export const useMaterialReqCartStore = create<CartStore>((set, get) => ({
 			set(() => ({ cartItems: cartItems }));
 		}
 	},
-	removeItem: item => {
+	removeItem: (item) => {
 		const { cartItems } = get();
-		const newCartItems = cartItems!.items.filter(curItem => curItem !== item);
+		const newCartItems = cartItems!.items.filter((curItem) => curItem !== item);
 
 		set(() => ({ cartItems: { ...cartItems!, items: newCartItems } }));
 	},
@@ -54,11 +54,11 @@ export const useMaterialReqCartStore = create<CartStore>((set, get) => ({
 export const usePurchaseCartStore = create<PurchaseOrderCartStore>(
 	(set, get) => ({
 		cartItems: undefined,
-		setCart: items =>
+		setCart: (items) =>
 			set(() => ({
 				cartItems: items,
 			})),
-		updateItem: item => {
+		updateItem: (item) => {
 			const { cartItems } = get();
 			const { items } = cartItems!;
 			//
@@ -72,9 +72,11 @@ export const usePurchaseCartStore = create<PurchaseOrderCartStore>(
 				set(() => ({ cartItems: cartItems }));
 			}
 		},
-		removeItem: item => {
+		removeItem: (item) => {
 			const { cartItems } = get();
-			const newCartItems = cartItems!.items.filter(curItem => curItem !== item);
+			const newCartItems = cartItems!.items.filter(
+				(curItem) => curItem !== item
+			);
 
 			set(() => ({ cartItems: { ...cartItems!, items: newCartItems } }));
 		},

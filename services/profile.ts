@@ -1,7 +1,7 @@
 //
 
 import { profileKeys, ReadPOSProfile } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -24,6 +24,10 @@ export class POSProfile extends FrappeInstance {
 					params: {
 						fields: JSON.stringify(profileKeys),
 						limit_page_length: 200,
+						filters: JSON.stringify([
+							["disabled", "=", 0],
+							["used_in_manufacturing", "=", 0],
+						]),
 						order_by: "customer asc",
 					},
 				});
@@ -31,7 +35,7 @@ export class POSProfile extends FrappeInstance {
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
 
-			throw new HillFreshError({ message: msg });
+			throw new LeofreshError({ message: msg });
 		}
 	}
 }

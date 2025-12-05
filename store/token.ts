@@ -24,7 +24,7 @@ export const useKeyStore = create<KeyStore>()(
 	persist(
 		(set, get) => ({
 			key: undefined,
-			updateKey: key =>
+			updateKey: (key) =>
 				set(() => ({
 					key: key,
 				})),

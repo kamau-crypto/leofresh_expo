@@ -4,7 +4,7 @@ import {
 	FrappeCreateRequirement,
 	SubmittedPurchaseReceiptMessage,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -34,7 +34,7 @@ export class PurchaseReceipt
 			return { naming_series: naming_series.data.data[0].naming_series };
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Could not retrieve Purchase Receipt Naming series" + msg,
 			});
 		}
@@ -47,7 +47,7 @@ export class PurchaseReceipt
 			return res.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Failed to create Purchase Receipt " + msg,
 			});
 		}
@@ -65,7 +65,7 @@ export class PurchaseReceipt
 			return res.data.message;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Submitting Purchase Receipt Failed. " + msg,
 			});
 		}

@@ -138,7 +138,7 @@ function compileMenuStates({
 
 	switch (true) {
 		case (status as SalesStatusEnum) === SalesStatusEnum.Draft:
-			return options.map(o => {
+			return options.map((o) => {
 				const isDisabled = draftState.includes(String(o.title)) ? false : true;
 				return {
 					...o,
@@ -146,7 +146,7 @@ function compileMenuStates({
 				};
 			});
 		case status === SalesStatusEnum.Completed:
-			return options.map(option => {
+			return options.map((option) => {
 				const isDisabled = submitState.includes(String(option.title))
 					? true
 					: false;
@@ -156,7 +156,7 @@ function compileMenuStates({
 				};
 			});
 		case status === SalesStatusEnum.Overdue:
-			return options.map(op => {
+			return options.map((op) => {
 				const isDisabled = op.title !== "Pay" ? true : false;
 				return {
 					...op,
@@ -164,8 +164,8 @@ function compileMenuStates({
 				};
 			});
 		case status === SalesStatusEnum.Unpaid:
-			return options.map(op => {
-				const allowedActions = submitState.filter(f => f !== "Cancel");
+			return options.map((op) => {
+				const allowedActions = submitState.filter((f) => f !== "Cancel");
 				// const isDisabled = allowedActions.includes(String(op.title))
 				const isDisabled = op.title === "Pay" || "Cancel" ? true : false;
 				return {
@@ -175,7 +175,7 @@ function compileMenuStates({
 			});
 
 		default:
-			return options.map(op => ({
+			return options.map((op) => ({
 				...op,
 				disabled: true,
 			}));

@@ -7,34 +7,23 @@ import { ActivityIndicator, Text } from "react-native-paper";
 export function StockLevels() {
 	const { items } = useWarehouseItemStore();
 	if (!items) {
-		return (
-			<ActivityIndicator
-				size={"small"}
-				animating={true}
-			/>
-		);
+		return <ActivityIndicator size={"small"} animating={true} />;
 	}
 
 	return (
 		<View style={styles.container}>
 			{items.length > 1 ? (
-				items.map(item => (
-					<View
-						style={styles.card}
-						key={item.item_code}>
+				items.map((item) => (
+					<View style={styles.card} key={item.item_code}>
 						<Text>{item.item_code}</Text>
 						<View style={styles.item_qty}>
-							<Text variant='bodyMedium'>{item.actual_qty}</Text>
-							{/* <View>
-							<Text>{item.stock_uom}</Text>
-							<Text>{+item.stock_uom > 1 ? "1" : null}</Text>
-						</View> */}
+							<Text variant="bodyMedium">{item.actual_qty}</Text>
 						</View>
 					</View>
 				))
 			) : (
 				<View style={styles.card}>
-					<Text variant='bodyMedium'>No Stock Items In The Shop </Text>
+					<Text variant="bodyMedium">No Stock Items In The Shop </Text>
 				</View>
 			)}
 		</View>

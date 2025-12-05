@@ -12,11 +12,12 @@ import { PaperSelect } from "react-native-paper-select";
 import { useLeoFreshTheme } from "../context";
 import { LeoFreshPickerWithSearchProps } from "./LeoFreshSelectorWSearch";
 
-export interface LeoFreshPickerFeldFormProps<T extends FieldValues>
-	extends Omit<
-		LeoFreshPickerWithSearchProps,
-		"setSelectedValue" | "selectedValue"
-	> {
+export interface LeoFreshPickerFeldFormProps<
+	T extends FieldValues,
+> extends Omit<
+	LeoFreshPickerWithSearchProps,
+	"setSelectedValue" | "selectedValue"
+> {
 	name: Path<T>;
 	error: FieldError | undefined;
 	control: Control<T, any>;
@@ -44,13 +45,14 @@ export function LeoFreshPickerSearchFormField<T extends FieldValues>({
 				borderWidth: 1,
 				padding: 2,
 				borderRadius: 10,
-			}}>
+			}}
+		>
 			<Controller
 				defaultValue={defaultValue}
 				control={control}
 				render={({ field: { onChange, value } }) => (
 					<PaperSelect
-						label='Select Values'
+						label="Select Values"
 						value={value ?? ""}
 						onSelection={(_value: any) => {
 							// onChange();
@@ -61,7 +63,7 @@ export function LeoFreshPickerSearchFormField<T extends FieldValues>({
 						errorText={error?.message}
 						multiEnable={false}
 						theme={theme}
-						textInputMode='outlined'
+						textInputMode="outlined"
 						searchText={searchText}
 						textInputOutlineStyle={{
 							borderRadius: 10,
@@ -72,8 +74,8 @@ export function LeoFreshPickerSearchFormField<T extends FieldValues>({
 							borderColor: theme.colors.outline,
 							borderRadius: 10,
 						}}
-						dialogCloseButtonText='close'
-						dialogDoneButtonText='save'
+						dialogCloseButtonText="close"
+						dialogDoneButtonText="save"
 					/>
 				)}
 				name={name}

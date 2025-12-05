@@ -8,8 +8,8 @@ import {
 	PathValue,
 } from "react-hook-form";
 import {
-	KeyboardTypeOptions,
-	StyleProp,
+	type KeyboardTypeOptions,
+	type StyleProp,
 	Text,
 	TextStyle,
 	View,

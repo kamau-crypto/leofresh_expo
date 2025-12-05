@@ -14,17 +14,23 @@ export function useGetSalesProducts() {
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsLoading(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
 		const retrieveSellableItems = async () => {
-			const response: SalesItems[] = await products.retrieveSellingItemPrices();
-			const itemsToPurchase = response.filter(
-				iT => iT.item_group === ItemGroup.Products || "Leofresh Products"
-			);
-			if (response) {
-				setItems(itemsToPurchase);
+			try {
+				const response: SalesItems[] =
+					await products.retrieveSellingItemPrices();
+				const itemsToPurchase = response.filter(
+					(iT) => iT.item_group === ItemGroup.Products || "Leofresh Products"
+				);
+				if (response) {
+					setItems(itemsToPurchase);
+					setIsLoading(false);
+				}
+			} catch (error) {
+				// Error already handled by service layer
 				setIsLoading(false);
 			}
 		};
@@ -41,18 +47,23 @@ export function useGetPurchaseProducts() {
 
 	const refetch = useCallback(() => {
 		setIsFetching(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
-		setIsFetching(prev => !prev);
+		setIsFetching((prev) => !prev);
 		const retrieveItemsToPurchase = async () => {
-			const response = await products.retrieveBuyingItemPrices();
-			const sellableItems = response.filter(
-				iT => iT.item_group === ItemGroup.Products
-			);
-			if (response) {
-				setItems(sellableItems);
+			try {
+				const response = await products.retrieveBuyingItemPrices();
+				const sellableItems = response.filter(
+					(iT) => iT.item_group === ItemGroup.Products
+				);
+				if (response) {
+					setItems(sellableItems);
+					setIsFetching(false);
+				}
+			} catch (error) {
+				// Error already handled by service layer
 				setIsFetching(false);
 			}
 		};

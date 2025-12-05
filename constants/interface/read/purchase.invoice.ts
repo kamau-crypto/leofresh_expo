@@ -1,5 +1,3 @@
-
-
 export interface ReadCreatedPurchaseInvoice {
 	name: string;
 	owner: string;

@@ -13,6 +13,7 @@ export interface StockReconciliationItem {
 	item_name: string;
 	warehouse: string;
 	item_code: string;
+	image: string;
 	qty: number;
 	valuation_rate: number;
 }

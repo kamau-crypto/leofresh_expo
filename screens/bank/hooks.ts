@@ -68,7 +68,7 @@ export function useRetrieveBankAccounts() {
 	const bankAccounts = useMemo(() => {
 		let accounts: { label: string; value: string }[] = [];
 		if (bankAccount.length > 0) {
-			const listAccounts = bankAccount.map(bk => ({
+			const listAccounts = bankAccount.map((bk) => ({
 				label: bk.account_name,
 				value: bk.account,
 			}));

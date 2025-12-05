@@ -1,11 +1,11 @@
-import { HillFreshKeyBoardView } from "@/components";
+import { LeoFreshKeyBoardView } from "@/components";
 import { CreateSales } from "@/screens/salesInvoice/form/CreateSales";
 import React from "react";
 
 export default function AddSales() {
 	return (
-		<HillFreshKeyBoardView>
+		<LeoFreshKeyBoardView>
 			<CreateSales />
-		</HillFreshKeyBoardView>
+		</LeoFreshKeyBoardView>
 	);
 }

@@ -1,4 +1,4 @@
-import { HillFreshMenuOptions, useHillFreshTheme } from "@/components";
+import { LeoFreshMenuOptions, useLeoFreshTheme } from "@/components";
 import { NotFound } from "@/components/illustrations";
 import { appColors, ResultInvoice } from "@/constants";
 import { SalesInvoice } from "@/services";
@@ -36,7 +36,7 @@ function CreateSalesFab() {
 	return (
 		<TouchableOpacity onPress={() => router.push("/(protected)/add-sales")}>
 			<FAB
-				icon='plus'
+				icon="plus"
 				color={appColors.colors.onPrimary}
 				style={{ ...styles.fab, backgroundColor: appColors.colors.primary }}
 				onPress={() => router.push("/(protected)/add-sales")}
@@ -55,7 +55,7 @@ function SalesInvoiceFlatList() {
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsRefreshing(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
@@ -81,7 +81,7 @@ function SalesInvoiceFlatList() {
 
 	const DATA = useMemo(() => {
 		if (salesInvoices.length > 1) {
-			return salesInvoices.map(s => ({
+			return salesInvoices.map((s) => ({
 				...s,
 			}));
 		}
@@ -98,14 +98,16 @@ function SalesInvoiceFlatList() {
 							justifyContent: "center",
 							alignItems: "center",
 							paddingTop: "50%",
-						}}>
+						}}
+					>
 						<NotFound />
 						<Text
-							variant='titleMedium'
+							variant="titleMedium"
 							style={{
 								padding: 8,
 								textAlign: "center",
-							}}>
+							}}
+						>
 							No Sales Invoices found for {profile!.customer}
 						</Text>
 						<Text style={{ textAlign: "center" }}>
@@ -121,7 +123,8 @@ function SalesInvoiceFlatList() {
 						backgroundColor: appColors.colors.primaryContainer,
 						padding: 10,
 					}}
-					variant='titleLarge'>
+					variant="titleLarge"
+				>
 					Sales Invoices
 				</Text>
 			)}
@@ -129,18 +132,14 @@ function SalesInvoiceFlatList() {
 			refreshControl={
 				<RefreshControl
 					refreshing={refreshing}
-					onRefresh={() => setFetchTrigger(prevTrigger => prevTrigger + 1)}
+					onRefresh={() => setFetchTrigger((prevTrigger) => prevTrigger + 1)}
 				/>
 			}
 			data={DATA}
 			renderItem={({ item }) => (
-				<Invoice
-					items={item}
-					order={orders}
-					refetch={refetch}
-				/>
+				<Invoice items={item} order={orders} refetch={refetch} />
 			)}
-			keyExtractor={item => item.name}
+			keyExtractor={(item) => item.name}
 		/>
 	);
 }
@@ -155,7 +154,7 @@ function Invoice({
 	order: SalesInvoice;
 	refetch: () => void;
 }) {
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 	const [openItemsModal, setOpenItemsModal] = useState(false);
 	const [invoiceItems, setInvoiceItems] = useState<number>(0);
 	const [visible, setVisible] = React.useState(false);
@@ -167,17 +166,17 @@ function Invoice({
 		refetch: refetch,
 	});
 
-	const openMenu = () => setVisible(prev => !prev);
+	const openMenu = () => setVisible((prev) => !prev);
 
 	const closeMenu = () => setVisible(false);
 
 	const handleCardPress = useCallback((name: string) => {
 		setInvoiceName(name);
-		setOpenItemsModal(prev => !prev);
+		setOpenItemsModal((prev) => !prev);
 	}, []);
 
 	const hideItemsDialog = () => {
-		setOpenItemsModal(prev => !prev);
+		setOpenItemsModal((prev) => !prev);
 	};
 	const setRetrievedItems = useCallback((items: number) => {
 		setInvoiceItems(items);
@@ -189,23 +188,25 @@ function Invoice({
 				width: "100%",
 				padding: 10,
 				paddingHorizontal: 20,
-			}}>
+			}}
+		>
 			<Card
 				onPress={() => handleCardPress(items.name)}
-				style={{ backgroundColor: theme.colors.primaryContainer }}>
+				style={{ backgroundColor: theme.colors.primaryContainer }}
+			>
 				{/* <Card.Actions style={{ position: "absolute", right: 0 }}></Card.Actions> */}
 				<Card.Title
 					title={items.name}
 					titleStyle={{ fontWeight: "bold", fontSize: 16 }}
-					right={props => (
-						<HillFreshMenuOptions
+					right={(props) => (
+						<LeoFreshMenuOptions
 							menuItems={options}
 							visible={visible}
 							closeMenu={closeMenu}
 							Anchor={() => (
 								<IconButton
 									{...props}
-									icon='dots-vertical'
+									icon="dots-vertical"
 									onPress={openMenu}
 								/>
 							)}
@@ -213,7 +214,8 @@ function Invoice({
 					)}
 				/>
 				<Card.Content
-					style={{ display: "flex", flexDirection: "column", rowGap: 10 }}>
+					style={{ display: "flex", flexDirection: "column", rowGap: 10 }}
+				>
 					<View style={styles.cardItems}>
 						<Text style={{ fontWeight: "bold" }}>{items.customer}</Text>
 						<Text style={{ fontWeight: "bold" }}>{items.company}</Text>

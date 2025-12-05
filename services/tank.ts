@@ -8,7 +8,7 @@ import {
 	ReadTankReading,
 	tankReadings,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -35,7 +35,7 @@ export class Tanks extends FrappeInstance {
 			return tank.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({ message: "Failed to get tank. " + msg });
+			throw new LeofreshError({ message: "Failed to get tank. " + msg });
 		}
 	}
 	//available within a shop
@@ -51,7 +51,7 @@ export class Tanks extends FrappeInstance {
 			return tank.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Failed to get Tank Details. " + msg,
 			});
 		}
@@ -70,7 +70,7 @@ export class Tanks extends FrappeInstance {
 			return res.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Failed to get the Latest Tank Readings. " + msg,
 			});
 		}
@@ -82,7 +82,7 @@ export class Tanks extends FrappeInstance {
 			return res.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Failed to create Tank Reading. " + msg,
 			});
 		}
@@ -98,7 +98,7 @@ export class Tanks extends FrappeInstance {
 			return res.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Failed to fetch Tank Reading Type. " + msg,
 			});
 		}

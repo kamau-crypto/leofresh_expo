@@ -10,9 +10,9 @@ type ProjectsStore = {
 	updateProjects: (p: ProjectKeysFields) => void;
 };
 
-export const useProjectStore = create<ProjectsStore>(set => ({
+export const useProjectStore = create<ProjectsStore>((set) => ({
 	project: undefined,
-	updateProjects: project =>
+	updateProjects: (project) =>
 		set(() => ({
 			project: project,
 		})),

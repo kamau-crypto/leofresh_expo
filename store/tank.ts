@@ -12,9 +12,9 @@ type CustomerTank = {
 	setTank: (tanks: ReadCustomerTank[]) => void;
 };
 
-export const useCustomerTankStore = create<CustomerTank>(set => ({
+export const useCustomerTankStore = create<CustomerTank>((set) => ({
 	tank: undefined,
-	setTank: tanks =>
+	setTank: (tanks) =>
 		set(() => ({
 			tank: tanks,
 		})),
@@ -28,18 +28,20 @@ type CustomerTankReading = {
 	setTankReading: (readings: ReadTankReading[]) => void;
 };
 
-export const useCustomerTankReadingStore = create<CustomerTankReading>(set => ({
-	isLoading: false,
-	tankReading: undefined,
-	setIsLoading: v =>
-		set(() => ({
-			isLoading: v,
-		})),
-	setTankReading: readings =>
-		set(() => ({
-			tankReading: readings,
-		})),
-}));
+export const useCustomerTankReadingStore = create<CustomerTankReading>(
+	(set) => ({
+		isLoading: false,
+		tankReading: undefined,
+		setIsLoading: (v) =>
+			set(() => ({
+				isLoading: v,
+			})),
+		setTankReading: (readings) =>
+			set(() => ({
+				tankReading: readings,
+			})),
+	})
+);
 //
 //Store to hold the tank Details for a certain store
 type CustomerTankDetails = {
@@ -47,10 +49,12 @@ type CustomerTankDetails = {
 	setTankDetails: (details: ReadTankDetails[]) => void;
 };
 
-export const useCustomerTankDetailsStore = create<CustomerTankDetails>(set => ({
-	tankDetails: undefined,
-	setTankDetails: tnkDetails =>
-		set(() => ({
-			tankDetails: tnkDetails,
-		})),
-}));
+export const useCustomerTankDetailsStore = create<CustomerTankDetails>(
+	(set) => ({
+		tankDetails: undefined,
+		setTankDetails: (tnkDetails) =>
+			set(() => ({
+				tankDetails: tnkDetails,
+			})),
+	})
+);

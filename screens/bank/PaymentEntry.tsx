@@ -1,11 +1,10 @@
 import {
-	HillFreshFieldForm,
-	HillFreshPickerFormField,
-	useSession,
+	LeoFreshFieldForm,
+	LeoFreshPickerFormField,
 	useSnackbar,
 } from "@/components";
+import { NoBankingAnimation } from "@/components/illustrations";
 import { appColors, JournalAccounts, ReadPOSProfile } from "@/constants";
-import { useNamingSeries } from "@/hooks/naming_series";
 import { JournalEntry } from "@/services";
 import { Banking } from "@/services/banking";
 import { useProfileStore } from "@/store/profile";
@@ -22,19 +21,15 @@ import { create_banking_entry, CreateBankingRecord } from "./schema";
 
 export function PaymentEntry() {
 	const bank = new Banking({ docType: "Journal Entry" });
-	const naming_series = useNamingSeries({ classObject: bank });
 	const { profile } = useProfileStore();
 	const { bankAccounts, isLoading: retrieving } = useRetrieveBankAccounts();
-	const { session } = useSession();
 
 	if (retrieving) {
 		return (
 			<View
-				style={{ padding: 4, backgroundColor: appColors.colors.onSecondary }}>
-				<ActivityIndicator
-					animating={true}
-					size={"small"}
-				/>
+				style={{ padding: 4, backgroundColor: appColors.colors.onSecondary }}
+			>
+				<ActivityIndicator animating={true} size={"small"} />
 			</View>
 		);
 	}
@@ -42,9 +37,8 @@ export function PaymentEntry() {
 	if (bankAccounts.length < 1) {
 		return (
 			<View>
-				<Text
-					style={styles.headerText}
-					variant='titleMedium'>
+				<NoBankingAnimation />
+				<Text style={styles.headerText} variant="titleMedium">
 					No Registered Banks were found
 				</Text>
 			</View>
@@ -53,7 +47,6 @@ export function PaymentEntry() {
 
 	return (
 		<PaymentEntryForm
-			naming_series={naming_series}
 			bankAccounts={bankAccounts}
 			profile={profile!}
 			bank={bank}
@@ -65,9 +58,7 @@ function PaymentEntryForm({
 	profile,
 	bankAccounts,
 	bank,
-	naming_series,
 }: {
-	naming_series: string;
 	profile: ReadPOSProfile;
 	bankAccounts: {
 		label: string;
@@ -104,7 +95,6 @@ function PaymentEntryForm({
 	}, [profile]);
 
 	const defaultValues: CreateBankingRecord = {
-		naming_series: naming_series,
 		cheque_date: format(new Date(), "yyyy-MM-dd"),
 		cheque_no: "",
 		voucher_type: "Bank Entry",
@@ -181,16 +171,14 @@ function PaymentEntryForm({
 	return (
 		<>
 			<View>
-				<Text
-					style={styles.headerText}
-					variant='titleMedium'>
+				<Text style={styles.headerText} variant="titleMedium">
 					Banking Cash Payments for {profile ? profile.customer : "unknown"}
 				</Text>
 			</View>
 			<>
 				<View style={styles.selectorStyling}>
-					<Text variant='labelLarge'>Pick the bank to deposit cash to</Text>
-					<HillFreshPickerFormField
+					<Text variant="labelLarge">Pick the bank to deposit cash to</Text>
+					<LeoFreshPickerFormField
 						control={control}
 						error={errors.accounts && errors.accounts[1]?.account}
 						items={bankAccounts}
@@ -198,28 +186,29 @@ function PaymentEntryForm({
 					/>
 				</View>
 				<View>
-					<HillFreshFieldForm
+					<LeoFreshFieldForm
 						control={control}
 						error={errors.cheque_no}
 						name={`cheque_no`}
 						dense
-						labelText='Bank Slip Number'
+						labelText="Bank Slip Number"
 					/>
 				</View>
 				<View>
-					<HillFreshFieldForm
+					<LeoFreshFieldForm
 						control={control}
 						error={errors.amount}
 						name={`amount`}
 						dense
-						labelText='Amount to bank'
+						labelText="Amount to bank"
 					/>
 				</View>
 				<Button
 					loading={isLoading}
 					disabled={isLoading}
 					onPress={handleSubmit(handleBankTransfer)}
-					mode='contained'>
+					mode="contained"
+				>
 					Submit
 				</Button>
 			</>

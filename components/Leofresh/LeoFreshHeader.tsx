@@ -23,16 +23,15 @@ export function LeoFreshHeader() {
 			<View style={styles.cartUser}>
 				{user && user.type !== "Agent" ? (
 					<TouchableOpacity
-						onPress={() => router.replace("/(protected)/(tabs)/cart")}>
+						onPress={() => router.replace("/(protected)/(tabs)/cart")}
+					>
 						<View style={{ flexDirection: "row", position: "relative" }}>
 							<NotificationHeaderCart />
 						</View>
 					</TouchableOpacity>
 				) : null}
 				<TouchableOpacity onPress={() => router.push("/(protected)/settings")}>
-					<Link
-						href='/(protected)/settings'
-						asChild>
+					<Link href="/(protected)/settings" asChild>
 						<Image
 							style={styles.userIcon}
 							source={require("@/assets/leofresh/shop-attendant.png")}
@@ -58,24 +57,13 @@ function NotificationHeaderCart() {
 	) {
 		return (
 			<>
-				<Icon
-					source='cart'
-					size={30}
-				/>
-				<Badge
-					size={10}
-					style={{ bottom: "70%", right: "10%" }}
-				/>
+				<Icon source="cart" size={30} />
+				<Badge size={10} style={{ bottom: "70%", right: "10%" }} />
 			</>
 		);
 	}
 
-	return (
-		<Icon
-			source='cart'
-			size={30}
-		/>
-	);
+	return <Icon source="cart" size={30} />;
 }
 
 const styles = StyleSheet.create({

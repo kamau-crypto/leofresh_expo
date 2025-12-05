@@ -1,4 +1,5 @@
 export * from "./company";
+export * from "./delivery.note";
 export * from "./item";
 export * from "./journal.entry";
 export * from "./material.request";

@@ -1,5 +1,5 @@
 import { FrappeCreateRequirement, SalesOrderEnum } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -45,7 +45,7 @@ export class SalesOrder
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Sales Order Naming series not found. " + msg,
 			});
 		}
@@ -63,7 +63,7 @@ export class SalesOrder
 			return orders.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw new LeofreshError({
 				message: "Could not retrieve Sales Orders. " + msg,
 			});
 		}
