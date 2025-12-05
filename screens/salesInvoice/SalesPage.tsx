@@ -1,11 +1,12 @@
 import { LeoFreshMenuOptions, useLeoFreshTheme } from "@/components";
 import { NotFound } from "@/components/illustrations";
 import { appColors, ResultInvoice } from "@/constants";
+import { useListSalesInvoices } from "@/hooks/sales.invoice";
 import { SalesInvoice } from "@/services";
 import { useProfileStore } from "@/store/profile";
 import { useResultStore } from "@/store/result";
 import { useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
 	FlatList,
 	RefreshControl,
@@ -50,28 +51,30 @@ function SalesInvoiceFlatList() {
 	const orders = new SalesInvoice({ docType: "Sales Invoice" });
 	const { limit } = useResultStore();
 	const { profile } = useProfileStore();
-	const [refreshing, setIsRefreshing] = useState<boolean>(true);
-	const [salesInvoices, setSalesInvoices] = useState<ResultInvoice[]>([]);
-	const [fetchTrigger, setFetchTrigger] = useState(0);
-	const refetch = useCallback(() => {
-		setIsRefreshing(true);
-		setFetchTrigger((prevTrigger) => prevTrigger + 1);
-	}, []);
+	const { isLoading, refetch, salesInvoices, isRefetching } =
+		useListSalesInvoices();
+	// const [refreshing, setIsRefreshing] = useState<boolean>(true);
+	// const [salesInvoices, setSalesInvoices] = useState<ResultInvoice[]>([]);
+	// const [fetchTrigger, setFetchTrigger] = useState(0);
+	// const refetch = useCallback(() => {
+	// 	setIsRefreshing(true);
+	// 	setFetchTrigger((prevTrigger) => prevTrigger + 1);
+	// }, []);
 
-	useEffect(() => {
-		const retrieveSales = async () => {
-			const data = await orders.retrieveSalesInvoices({
-				page_length: limit,
-				project: profile!.project,
-			});
-			if (data) {
-				setIsRefreshing(false);
-				setSalesInvoices(data);
-			}
-		};
+	// useEffect(() => {
+	// 	const retrieveSales = async () => {
+	// 		const data = await orders.retrieveSalesInvoices({
+	// 			page_length: limit,
+	// 			project: profile!.project,
+	// 		});
+	// 		if (data) {
+	// 			setIsRefreshing(false);
+	// 			setSalesInvoices(data);
+	// 		}
+	// 	};
 
-		retrieveSales();
-	}, [fetchTrigger, profile]);
+	// 	retrieveSales();
+	// }, [fetchTrigger, profile]);
 
 	useFocusEffect(
 		useCallback(() => {
@@ -80,12 +83,11 @@ function SalesInvoiceFlatList() {
 	);
 
 	const DATA = useMemo(() => {
-		if (salesInvoices.length > 1) {
-			return salesInvoices.map((s) => ({
-				...s,
-			}));
-		}
-		return salesInvoices;
+		if (!salesInvoices) return [];
+
+		return salesInvoices.map((s) => ({
+			...s,
+		}));
 	}, [salesInvoices]);
 
 	return (
@@ -130,10 +132,7 @@ function SalesInvoiceFlatList() {
 			)}
 			style={{ height: "100%", width: "100%" }}
 			refreshControl={
-				<RefreshControl
-					refreshing={refreshing}
-					onRefresh={() => setFetchTrigger((prevTrigger) => prevTrigger + 1)}
-				/>
+				<RefreshControl refreshing={isRefetching} onRefresh={() => refetch()} />
 			}
 			data={DATA}
 			renderItem={({ item }) => (

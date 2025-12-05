@@ -56,6 +56,7 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 				({ customer, company, user_emails }) => ({
 					_id: customer,
 					value: `${customer} - ${company}`,
+					selected: profile?.customer === customer,
 					disabled: !(
 						user_emails.includes(user!.email) ||
 						user_emails.includes(user!.full_name)
@@ -63,9 +64,14 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 				})
 			);
 			setShops({
-				value: "",
+				value: profile?.customer ?? "",
 				list: shopsList,
-				selectedList: [{ _id: "", value: "" }],
+				selectedList: [
+					{
+						_id: profile?.customer ?? "",
+						value: profile?.customer ?? "",
+					},
+				],
 				error: "Pick a shop to oversee to proceed",
 			});
 		}
@@ -116,7 +122,7 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 					arrayList={shops.list}
 					selectedArrayList={shops.selectedList}
 					multiEnable={false}
-					value={shops.value}
+					value={profile?.customer ?? shops.value}
 					onSelection={(value: SelectedItem): void => {
 						setShops({
 							...shops,

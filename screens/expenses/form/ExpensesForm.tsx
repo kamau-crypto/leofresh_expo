@@ -33,6 +33,8 @@ export function ExpensesForm() {
 	const { show } = useSnackbar();
 
 	const { allAccounts, allExpenseAccnts } = useMemo(() => {
+		if (!profile || !expenses || expenses.length < 1)
+			return { allAccounts: [], allExpenseAccnts: [] };
 		let allAccounts: JournalAccounts[] = [];
 		if (profile && expenses && expenses.length > 1)
 			allAccounts = [

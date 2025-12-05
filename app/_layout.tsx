@@ -1,9 +1,14 @@
 import { SessionProvider, ThemeProvider, useLeoFreshTheme } from "@/components";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+	focusManager,
+	QueryClient,
+	QueryClientProvider,
+} from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";
+import { AppState, AppStateStatus, Platform } from "react-native";
 import { PaperProvider } from "react-native-paper";
 import { registerTranslation } from "react-native-paper-dates";
 import { SnackBarProvider } from "../components/context/SnackBarContext";
@@ -20,6 +25,18 @@ export const unstable_settings = {
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
+
+function onAppStateChange(status: AppStateStatus) {
+	if (Platform.OS !== "web") {
+		focusManager.setFocused(status === "active");
+	}
+}
+
+// Inside your RootLayout or main App component:
+useEffect(() => {
+	const subscription = AppState.addEventListener("change", onAppStateChange);
+	return () => subscription.remove();
+}, []);
 
 export default function RootLayout() {
 	const [loaded, error] = useFonts({

@@ -1,3 +1,4 @@
+import { useSession } from "@/components";
 import { Warehouse } from "@/services";
 import { useProfileStore } from "@/store/profile";
 import { useProjectStore } from "@/store/project";
@@ -7,84 +8,114 @@ import {
 	useWarehousesStore,
 	useWarehouseStore,
 } from "@/store/warehouse";
-import { useCallback, useEffect, useState } from "react";
+import { LeofreshError } from "@/utils/customError";
+import { extractFrappeErrorMessage } from "@/utils/error_handler";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { queryKeys } from "./queryKeys";
 
 export function useGetWarehouse() {
-	const { updateWarehouse } = useWarehouseStore();
+	const updateWarehouse = useWarehouseStore((state) => state.updateWarehouse);
 	const { project } = useProjectStore();
+	const { user } = useSession();
 	const { limit } = useResultStore();
-	const wh = new Warehouse({ docType: "Warehouse" });
 
-	useEffect(() => {
-		const retrieveWarehouse = async () => {
+	const { data, error, refetch } = useQuery({
+		queryKey: [queryKeys.warehouse.SINGLE, project?.customer],
+		queryFn: async () => {
+			const wh = new Warehouse({ docType: "Warehouse" });
 			const warehouseResult = await wh.retrive_customer_warehouse({
 				page_length: limit,
 				customer: project!.customer,
 			});
-			updateWarehouse({ ...warehouseResult });
-		};
-		retrieveWarehouse();
-	}, [project]);
+			return warehouseResult;
+		},
+		enabled: !!project && !!user?.email,
+		refetchOnWindowFocus: true,
+		refetchOnMount: true,
+	});
+
+	if (error) {
+		throw new LeofreshError({
+			message: extractFrappeErrorMessage(error),
+		});
+	}
+
+	useEffect(() => {
+		if (data) {
+			updateWarehouse(data);
+		}
+	}, [data]);
 }
 
 export function useGetWarehouses() {
-	const { updateWarehouses } = useWarehousesStore();
+	const updateWarehouses = useWarehousesStore(
+		(state) => state.updateWarehouses
+	);
 	const { profile } = useProfileStore();
 	const { limit } = useResultStore();
-	const [isLoading, setIsLoading] = useState<boolean>(true);
-	// const { limit } = useResultStore();
 	const wh = new Warehouse({
 		docType: "Warehouse",
 	});
 
-	const [fetchTrigger, setFetchTrigger] = useState(0);
-	const refetch = useCallback(() => {
-		setIsLoading(true);
-		setFetchTrigger((prevTrigger) => prevTrigger + 1);
-	}, []);
-
-	useEffect(() => {
-		const retrieveWarehouses = async () => {
+	const { data, error, refetch } = useQuery({
+		queryKey: [queryKeys.warehouse.ALL],
+		queryFn: async () => {
 			const allWarehouses = await wh.retrieveWarehouses({
 				page_length: limit,
 			});
-			setIsLoading(false);
-			updateWarehouses(allWarehouses);
-		};
-		retrieveWarehouses();
-	}, [profile, fetchTrigger]);
+			return allWarehouses;
+		},
+		enabled: !!profile,
+		refetchOnWindowFocus: true,
+		refetchOnMount: true,
+	});
+
+	if (error) {
+		throw new LeofreshError({
+			message: extractFrappeErrorMessage(error),
+		});
+	}
+
+	useEffect(() => {
+		if (data) {
+			updateWarehouses(data);
+		}
+	}, [data]);
 
 	return { refetch };
 }
 
 export function useGetStockLevels() {
-	const { updateItems } = useWarehouseItemStore();
+	const updateItems = useWarehouseItemStore((state) => state.updateItems);
 	const { profile } = useProfileStore();
-	const { limit } = useResultStore();
-	const [isLoading, setIsLoading] = useState<boolean>(true);
-	// const { limit } = useResultStore();
-	const wh = new Warehouse({
-		docType: "Bin",
+
+	const { data, error, refetch, isLoading } = useQuery({
+		queryKey: [queryKeys.warehouse.STOCK_LEVELS, profile?.warehouse_name],
+		queryFn: async () => {
+			const wh = new Warehouse({
+				docType: "Bin",
+			});
+			const allItems = await wh.retrieveStockQuantities({
+				warehouse: profile!.warehouse_name,
+			});
+			return allItems;
+		},
+		enabled: !!profile,
+		refetchOnMount: true,
 	});
 
-	const [fetchTrigger, setFetchTrigger] = useState(0);
-	const refetch = useCallback(() => {
-		setIsLoading(true);
-		setFetchTrigger((prevTrigger) => prevTrigger + 1);
-	}, []);
+	if (error) {
+		throw new LeofreshError({
+			message: extractFrappeErrorMessage(error),
+		});
+	}
 
 	useEffect(() => {
-		if (profile) {
-			const retrieveWarehouses = async () => {
-				const allItems = await wh.retrieveStockQuantities({
-					warehouse: profile.warehouse_name,
-				});
-				updateItems(allItems);
-				setIsLoading(false);
-			};
-			retrieveWarehouses();
+		if (data) {
+			updateItems(data);
 		}
-	}, [profile, fetchTrigger]);
+	}, [data]);
 
 	return { refetch, isLoading };
 }

@@ -1,9 +1,3 @@
-/**
- * Query keys for TanStack Query
- * Organized by feature for easy cache invalidation and management
- * Using simple constants to avoid frequent spread operator usage
- */
-
 export const queryKeys = {
 	// Tank-related queries
 	tank: {
@@ -20,6 +14,11 @@ export const queryKeys = {
 		LISTS: "CUSTOMER_LISTS" as const,
 		DETAILS: "CUSTOMER_DETAILS" as const,
 		TANKS: "CUSTOMER_TANKS" as const,
+	},
+
+	suppliers: {
+		ALL: "ALL_SUPPLIERS" as const,
+		DETAILS: "SUPPLIER_DETAILS" as const,
 	},
 
 	// Profile-related queries
@@ -50,6 +49,25 @@ export const queryKeys = {
 	meter: {
 		ALL: "ALL_METERS" as const,
 		READINGS: "METER_READINGS" as const,
+	},
+	warehouse: {
+		SINGLE: "WAREHOUSE" as const,
+		ALL: "ALL_WAREHOUSES" as const,
+		STOCK_LEVELS: "WAREHOUSE_STOCK_LEVELS" as const,
+	},
+
+	products: {
+		SALES: "SALES_PRODUCTS" as const,
+		PURCHASE: "PURCHASE_PRODUCTS" as const,
+	},
+	expense: {
+		ALL: "ALL_EXPENSES" as const,
+		ACCOUNTS: "EXPENSE_ACCOUNTS" as const,
+	},
+	salesInvoice: {
+		ALL: "ALL_SALES_INVOICES" as const,
+		DETAILS: "SALES_INVOICE_DETAILS" as const,
+		CREATE: "CREATE_SALES_INVOICE" as const,
 	},
 } as const;
 

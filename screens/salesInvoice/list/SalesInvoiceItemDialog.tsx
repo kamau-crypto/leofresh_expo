@@ -1,9 +1,10 @@
-import { CreatedSalesInvoice, SalesInvoiceItem } from "@/constants";
+import { NotFound } from "@/components/illustrations";
+import { SalesInvoiceItem } from "@/constants";
+import { useGetSalesInvoice } from "@/hooks/sales.invoice";
 import { CustomChip } from "@/screens/internalOrder/list/Chip";
-import { SalesInvoice } from "@/services";
 import { formatToLocalCurrency } from "@/utils/format";
 import { format } from "date-fns";
-import React, { useEffect, useState } from "react";
+import React, { useMemo } from "react";
 import { ScrollView, StyleProp, View, ViewStyle } from "react-native";
 import {
 	ActivityIndicator,
@@ -20,30 +21,42 @@ export function SalesInvoiceItemDialog({
 	inv_name: string;
 	invoiceItems: (items: number) => void;
 }) {
-	const [invItems, setInvItems] = useState<CreatedSalesInvoice | undefined>(
-		undefined
-	);
+	// const [invItems, setInvItems] = useState<CreatedSalesInvoice | undefined>(
+	// 	undefined
+	// );
 
-	const salesInv = new SalesInvoice({ docType: "Sales Invoice" });
+	// const salesInv = new SalesInvoice({ docType: "Sales Invoice" });
 
-	useEffect(() => {
-		const retrieveInvDetails = async () => {
-			if (inv_name.length > 1) {
-				const invDetails = await salesInv.retrieveSalesInvoice({
-					name: inv_name,
-				});
-				if (invDetails) {
-					setInvItems(invDetails);
-					invoiceItems(invDetails.items.length);
-				}
-			}
-		};
+	// useEffect(() => {
+	// 	const retrieveInvDetails = async () => {
+	// 		if (inv_name.length > 1) {
+	// 			const invDetails = await salesInv.retrieveSalesInvoice({
+	// 				name: inv_name,
+	// 			});
+	// 			if (invDetails) {
+	// 				setInvItems(invDetails);
+	// 				invoiceItems(invDetails.items.length);
+	// 			}
+	// 		}
+	// 	};
 
-		retrieveInvDetails();
-	}, [inv_name]);
+	// 	retrieveInvDetails();
+	// }, [inv_name]);
+
+	const { salesInvoice, isLoading } = useGetSalesInvoice({ inv_name });
+
+	const invItems = useMemo(() => {
+		if (!salesInvoice) return undefined;
+		invoiceItems(salesInvoice.items.length);
+		return salesInvoice;
+	}, [salesInvoice]);
+
+	if (isLoading) {
+		return <ActivityIndicator size={"small"} />;
+	}
 
 	if (!invItems) {
-		return <ActivityIndicator size={"small"} />;
+		return <NotFound />;
 	}
 
 	return (

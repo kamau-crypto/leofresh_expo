@@ -1,20 +1,44 @@
-import { Supplier, TypedSupplier } from "@/services";
+import { Supplier } from "@/services";
 import { useResultStore } from "@/store/result";
-import { useEffect, useState } from "react";
+import { LeofreshError } from "@/utils/customError";
+import { extractFrappeErrorMessage } from "@/utils/error_handler";
+import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "./queryKeys";
 
 export function useGetSuppliers() {
-	const supplier = new Supplier({ docType: "Supplier" });
 	const { limit } = useResultStore();
-	const [allSuppliers, setAllSuppliers] = useState<TypedSupplier[]>([]);
-	useEffect(() => {
-		const retrieveSuppliers = async () => {
+
+	const {
+		data: allSuppliers,
+		error,
+		refetch,
+		isLoading,
+	} = useQuery({
+		queryKey: [queryKeys.suppliers.ALL],
+		queryFn: async () => {
+			const supplier = new Supplier({ docType: "Supplier" });
 			const suppliers = await supplier.getAllSuppliers({ limit });
-			if (suppliers) {
-				setAllSuppliers(suppliers);
-			}
-		};
-		retrieveSuppliers();
-	}, [limit]);
+			return suppliers;
+		},
+		enabled: !!limit,
+		refetchOnMount: true,
+	});
+
+	// const [allSuppliers, setAllSuppliers] = useState<TypedSupplier[]>([]);
+	// useEffect(() => {
+	// 	const retrieveSuppliers = async () => {
+	// 		if (suppliers) {
+	// 			setAllSuppliers(suppliers);
+	// 		}
+	// 	};
+	// 	retrieveSuppliers();
+	// }, [limit]);
+
+	if (error) {
+		throw new LeofreshError({
+			message: extractFrappeErrorMessage(error),
+		});
+	}
 
 	return { suppliers: allSuppliers };
 }
