@@ -1,5 +1,5 @@
 import { CreateStockMovementEntry } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { ZodType, z } from "zod";
 
 export const createStockMovementEntry: ZodType<CreateStockMovementEntry> =
@@ -30,10 +30,10 @@ export const createStockMovementEntry: ZodType<CreateStockMovementEntry> =
 					basic_rate: z.coerce.number(),
 				})
 			)
-			.transform(items => {
-				const hasValidQuantity = items.some(item => item.qty > 0);
+			.transform((items) => {
+				const hasValidQuantity = items.some((item) => item.qty > 0);
 				if (!hasValidQuantity) {
-					throw new HillFreshError({
+					throw new LeofreshError({
 						message: "At least one item must have quantity greater than 1",
 					});
 				}

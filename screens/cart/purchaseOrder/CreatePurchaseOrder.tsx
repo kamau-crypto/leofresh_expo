@@ -41,7 +41,7 @@ export const CreatePurchaseOrderViaCart = React.memo(
 
 		// Initialize form with calculated amounts
 		const allItems = useMemo(() => {
-			const items = cartItems.items.map(item => {
+			const items = cartItems.items.map((item) => {
 				// const newTotal = item * item.qty;
 				return { ...item };
 			});
@@ -86,7 +86,7 @@ export const CreatePurchaseOrderViaCart = React.memo(
 
 			const currentItems = methods.getValues("items");
 			const updatedItems = currentItems.filter(
-				i => i.item_name !== item.item_name
+				(i) => i.item_name !== item.item_name
 			);
 			methods.setValue("items", updatedItems);
 
@@ -133,11 +133,13 @@ export const CreatePurchaseOrderViaCart = React.memo(
 					justifyContent: "center",
 					gap: 5,
 					backgroundColor: appColors.colors.onPrimary,
-				}}>
+				}}
+			>
 				<View style={{ padding: 30 }}>
 					<Text
-						variant='titleLarge'
-						style={{ textAlign: "center", fontWeight: "bold" }}>
+						variant="titleLarge"
+						style={{ textAlign: "center", fontWeight: "bold" }}
+					>
 						Supplier : {cartItems.supplier}
 					</Text>
 				</View>
@@ -162,15 +164,16 @@ export const CreatePurchaseOrderViaCart = React.memo(
 				</FormProvider>
 				{watchedItems?.length === 0 && (
 					<View style={{ padding: 20, alignItems: "center" }}>
-						<Text variant='titleMedium'>Your cart is empty</Text>
+						<Text variant="titleMedium">Your cart is empty</Text>
 					</View>
 				)}
 				<View style={{ paddingBottom: 30 }}>
 					<Button
 						loading={isLoading}
-						mode='contained'
+						mode="contained"
 						disabled={!hasItems}
-						onPress={handleSubmit(handleMakePurchaseOrder)}>
+						onPress={handleSubmit(handleMakePurchaseOrder)}
+					>
 						{hasItems ? "Place Order" : "No Items to Order"}
 					</Button>
 				</View>

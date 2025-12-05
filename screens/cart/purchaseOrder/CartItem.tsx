@@ -1,4 +1,4 @@
-import { useHillFreshTheme } from "@/components";
+import { useLeoFreshTheme } from "@/components";
 import { CreatePurchaseOrderItem } from "@/constants";
 import { formatToLocalCurrency } from "@/utils/format";
 import React from "react";
@@ -15,7 +15,7 @@ export const CartItem = React.memo(
 		onEdit: (item: CreatePurchaseOrderItem) => void;
 		onDelete: (item: CreatePurchaseOrderItem) => void;
 	}) => {
-		const { theme } = useHillFreshTheme();
+		const { theme } = useLeoFreshTheme();
 		return (
 			<View
 				style={{
@@ -27,7 +27,8 @@ export const CartItem = React.memo(
 					alignItems: "center",
 					width: "100%",
 					backgroundColor: theme.colors.onSecondary,
-				}}>
+				}}
+			>
 				<View
 					style={{
 						display: "flex",
@@ -37,22 +38,17 @@ export const CartItem = React.memo(
 						justifyContent: "center",
 						columnGap: 5,
 						marginLeft: 10,
-					}}>
-					<Text
-						variant='titleMedium'
-						style={{ fontWeight: "bold" }}>
+					}}
+				>
+					<Text variant="titleMedium" style={{ fontWeight: "bold" }}>
 						{item.item_name}
 					</Text>
-					<Text variant='titleMedium'>X</Text>
-					<Text
-						variant='titleMedium'
-						style={{ fontWeight: "bold" }}>
+					<Text variant="titleMedium">X</Text>
+					<Text variant="titleMedium" style={{ fontWeight: "bold" }}>
 						{item.qty}
 					</Text>
-					<Text variant='titleMedium'>=</Text>
-					<Text
-						variant='titleMedium'
-						style={{ fontWeight: "bold" }}>
+					<Text variant="titleMedium">=</Text>
+					<Text variant="titleMedium" style={{ fontWeight: "bold" }}>
 						{formatToLocalCurrency(
 							Math.round(item.amount * item.conversion_factor)
 						)}
@@ -64,7 +60,8 @@ export const CartItem = React.memo(
 						width: "25%",
 						paddingHorizontal: 5,
 						justifyContent: "center",
-					}}>
+					}}
+				>
 					<IconButton
 						size={30}
 						icon={"pencil-circle"}

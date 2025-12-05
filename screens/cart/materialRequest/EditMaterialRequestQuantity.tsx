@@ -62,29 +62,26 @@ export function EditMaterialRequestQuantityModal({
 		<Modal
 			visible={isVisible}
 			onDismiss={handleCancel}
-			contentContainerStyle={styles.container}>
+			contentContainerStyle={styles.container}
+		>
 			<View style={styles.modalContent}>
-				<Text
-					variant='headlineSmall'
-					style={styles.title}>
+				<Text variant="headlineSmall" style={styles.title}>
 					Edit {item.item_name} Quantity
 				</Text>
 				<View style={styles.rateContainer}>
-					<Text variant='bodyLarge'>Quantity: </Text>
-					<Text
-						variant='bodyLarge'
-						style={styles.rate}>
+					<Text variant="bodyLarge">Quantity: </Text>
+					<Text variant="bodyLarge" style={styles.rate}>
 						{`${item.qty} ${item.uom}`}
 						{item.qty > 1 ? "s" : null}
 					</Text>
 				</View>
 
 				<TextInput
-					label='Quantity'
+					label="Quantity"
 					value={quantity}
 					onChangeText={setQuantity}
-					keyboardType='numeric'
-					mode='outlined'
+					keyboardType="numeric"
+					mode="outlined"
 					style={styles.input}
 				/>
 
@@ -104,16 +101,10 @@ export function EditMaterialRequestQuantityModal({
 				</View> */}
 
 				<View style={styles.buttonContainer}>
-					<Button
-						mode='outlined'
-						onPress={handleCancel}
-						style={styles.button}>
+					<Button mode="outlined" onPress={handleCancel} style={styles.button}>
 						Cancel
 					</Button>
-					<Button
-						mode='contained'
-						onPress={handleSave}
-						style={styles.button}>
+					<Button mode="contained" onPress={handleSave} style={styles.button}>
 						Save
 					</Button>
 				</View>

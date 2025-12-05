@@ -1,4 +1,8 @@
-import { CreateMaterialRequest, GetPurchaseOrderItem, PurchaseOrderDetails } from "@/constants";
+import {
+	CreateMaterialRequest,
+	GetPurchaseOrderItem,
+	PurchaseOrderDetails,
+} from "@/constants";
 import { z, ZodType } from "zod";
 
 export interface CreatePurchaseInvoice {
@@ -10,11 +14,10 @@ export interface CreatePurchaseInvoice {
 	items: CreatePurchaseInvoiceItem[];
 }
 
-interface CreatePurchaseInvoiceItem
-	extends Pick<
-		GetPurchaseOrderItem,
-		"qty" | "uom" | "rate" | "item_name" | "item_code" | "name"
-	> {}
+interface CreatePurchaseInvoiceItem extends Pick<
+	GetPurchaseOrderItem,
+	"qty" | "uom" | "rate" | "item_name" | "item_code" | "name"
+> {}
 // For Purchase Invoice
 // export const createPurchaseInvoiceSchema: ZodType<CreatePurchaseInvoice> =
 // 	z.object({
@@ -44,7 +47,7 @@ interface CreatePurchaseInvoiceItem
 // 			.transform(items => {
 // 				const hasValidQuantity = items.some(item => item.qty > 0);
 // 				if (!hasValidQuantity) {
-// 					throw new HillFreshError({
+// 					throw new LeoreshError({
 // 						message: "At least one item must have quantity greater than 1",
 // 					});
 // 				}
