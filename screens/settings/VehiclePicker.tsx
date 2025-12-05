@@ -1,0 +1,76 @@
+import { LeoFreshSelectorWSearch } from "@/components";
+import { useListVehicles } from "@/hooks/vehicle";
+import { useVehicleStore } from "@/store/vehicle";
+import { useRouter } from "expo-router";
+import { useCallback, useMemo, useState } from "react";
+import { View } from "react-native";
+import { Text } from "react-native-paper";
+import {
+	type ListItem,
+	type SelectedItem,
+} from "react-native-paper-select/lib/typescript/interface/paperSelect.interface";
+import { settingsStyles } from "./styles";
+
+export function VehiclePicker() {
+	const { updateVehicle } = useVehicleStore();
+	const { vehicles } = useListVehicles();
+	const [value, setValue] = useState("");
+	const router = useRouter();
+	const [selectedList, setSelectedList] = useState<ListItem[]>([]);
+	const [error, setError] = useState("Pick a Delivery Vehicle to proceed");
+
+	// Memoize the vehicle list transformation
+	const listedVehicles = useMemo(() => {
+		return vehicles.map(({ make, number_plate }) => ({
+			_id: number_plate,
+			value: `${make} - ${number_plate}`,
+		}));
+	}, [vehicles]);
+
+	const handleVehicleSelection = useCallback(
+		(item: SelectedItem): void => {
+			const selectedVehicle = vehicles.find(
+				(v) => v.number_plate === item.selectedList[0]._id
+			);
+
+			if (selectedVehicle) {
+				updateVehicle({
+					make: selectedVehicle.make,
+					number_plate: selectedVehicle.number_plate,
+				});
+
+				setValue(item.selectedList[0].value);
+				setSelectedList(item.selectedList);
+				setError("");
+				setTimeout(() => {
+					router.replace("/(protected)/(tabs)/driver");
+				}, 100);
+			} else {
+				setError("Vehicle not found");
+			}
+		},
+		[vehicles, updateVehicle]
+	);
+
+	return (
+		<View style={{ ...settingsStyles.heading, gap: 8, elevation: 1 }}>
+			<Text variant="bodyMedium" style={{ textAlign: "center" }}>
+				Pick a Delivery Vehicle to continue
+			</Text>
+			<LeoFreshSelectorWSearch
+				label="Delivery Vehicle"
+				arrayList={listedVehicles}
+				selectedArrayList={selectedList}
+				multiEnable={false}
+				hideSearchBox={true}
+				value={value}
+				onSelection={handleVehicleSelection}
+			/>
+			{error ? (
+				<Text variant="bodySmall" style={{ color: "red" }}>
+					{error}
+				</Text>
+			) : null}
+		</View>
+	);
+}
