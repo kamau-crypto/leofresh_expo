@@ -3,17 +3,18 @@ module.exports = function (api) {
 
 	return {
 		presets: [
-			["babel-preset-expo",
-			{
-				unstable_transformImportMeta: true,
-				jsxRuntime: "automatic",
-			},]
+			[
+				"babel-preset-expo",
+				{
+					unstable_transformImportMeta: true,
+					jsxRuntime: "automatic",
+				},
+			],
 		],
 		plugins: [
+			"@babel/plugin-transform-flow-strip-types",
 			// Only keep essential plugins
 			"react-native-paper/babel",
-			// Uncomment only if using reanimated
-			// "react-native-reanimated/plugin",
 		],
 		env: {
 			production: {
