@@ -12,11 +12,16 @@ import {
 import { settingsStyles } from "./styles";
 
 export function VehiclePicker() {
-	const { updateVehicle } = useVehicleStore();
+	const { updateVehicle, vehicle } = useVehicleStore();
 	const { vehicles } = useListVehicles();
-	const [value, setValue] = useState("");
+	const [value, setValue] = useState(() => vehicle?.number_plate ?? "");
 	const router = useRouter();
-	const [selectedList, setSelectedList] = useState<ListItem[]>([]);
+	const [selectedList, setSelectedList] = useState<ListItem[]>([
+		{
+			_id: vehicle?.number_plate ?? "",
+			value: `${vehicle ? vehicle.make : ""} - ${vehicle?.number_plate ?? ""}`,
+		},
+	]);
 	const [error, setError] = useState("Pick a Delivery Vehicle to proceed");
 
 	// Memoize the vehicle list transformation

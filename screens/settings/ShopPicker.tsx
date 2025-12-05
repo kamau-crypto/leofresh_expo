@@ -96,19 +96,6 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 	};
 	return (
 		<>
-			{/* <View style={{ ...settingsStyles.heading, gap: 10 }}>
-				<Text
-					variant='titleMedium'
-					style={{ textAlign: "center" }}>
-					Pick a shop to over see
-				</Text>
-				<LeoFreshPicker
-					style={settingsStyles.picker}
-					selectedValue={profile ? profile.customer : ""}
-					items={items ?? [{ label: "None", value: "none" }]}
-					setSelectedValue={handlePickerUpdates}
-				/>
-			</View> */}
 			<View style={{ ...settingsStyles.heading, gap: 8, elevation: 1 }}>
 				<Text variant="titleMedium" style={{ textAlign: "center" }}>
 					Pick a shop to oversee
