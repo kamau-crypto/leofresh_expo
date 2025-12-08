@@ -107,7 +107,12 @@ export class FrappeInstance {
 	 * Platform-specific error display
 	 */
 	private showPlatformError(message: string) {
+		let isAlertOpened = false;
 		if (Platform.OS === "android") {
+			if (isAlertOpened) {
+				return;
+			}
+			isAlertOpened = true;
 			Alert.alert(
 				"Authentication Error",
 				message,
@@ -121,6 +126,7 @@ export class FrappeInstance {
 					cancelable: true,
 				}
 			);
+			isAlertOpened = false;
 			// ToastAndroid.show(message, ToastAndroid.SHORT);
 		}
 		// Add iOS/web specific error handling here if needed
@@ -144,7 +150,12 @@ export class FrappeInstance {
 	private redirectToLogin(
 		message: string = "Cannot proceed with the action. Login and try again"
 	) {
+		let isAlertOpened = false;
 		if (Platform.OS === "android") {
+			if (isAlertOpened) {
+				return;
+			}
+			isAlertOpened = true;
 			Alert.alert(
 				"Authentication Error",
 				message,
@@ -160,6 +171,7 @@ export class FrappeInstance {
 					userInterfaceStyle: "unspecified",
 				}
 			);
+			isAlertOpened = false;
 		}
 	}
 
