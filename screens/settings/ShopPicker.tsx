@@ -105,7 +105,7 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 						throw new Error("Function not implemented.");
 					}}
 					hideSearchBox={false}
-					label={"Pick a shop to oversee"}
+					label={profile?.customer ? "" : "Pick a shop to oversee"}
 					arrayList={shops.list}
 					selectedArrayList={shops.selectedList}
 					multiEnable={false}

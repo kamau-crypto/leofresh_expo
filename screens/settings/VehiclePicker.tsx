@@ -2,7 +2,7 @@ import { LeoFreshSelectorWSearch } from "@/components";
 import { useListVehicles } from "@/hooks/vehicle";
 import { useVehicleStore } from "@/store/vehicle";
 import { useRouter } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import { Text } from "react-native-paper";
 import {
@@ -22,7 +22,16 @@ export function VehiclePicker() {
 			value: `${vehicle ? vehicle.make : ""} - ${vehicle?.number_plate ?? ""}`,
 		},
 	]);
-	const [error, setError] = useState("Pick a Delivery Vehicle to proceed");
+	const [error, setError] = useState<string | null>(
+		"Pick a Delivery Vehicle to proceed"
+	);
+
+	useEffect(() => {
+		if (vehicle) {
+			setValue(vehicle.number_plate);
+			setError(null);
+		}
+	}, [vehicle]);
 
 	// Memoize the vehicle list transformation
 	const listedVehicles = useMemo(() => {
@@ -48,7 +57,7 @@ export function VehiclePicker() {
 				setSelectedList(item.selectedList);
 				setError("");
 				setTimeout(() => {
-					router.replace("/(protected)/(tabs)/driver");
+					router.replace("/(protected)/(tabs)/delivery_note");
 				}, 100);
 			} else {
 				setError("Vehicle not found");
@@ -63,7 +72,7 @@ export function VehiclePicker() {
 				Pick a Delivery Vehicle to continue
 			</Text>
 			<LeoFreshSelectorWSearch
-				label="Delivery Vehicle"
+				label={value.trim().length > 1 ? "" : "Select a Vehicle"}
 				arrayList={listedVehicles}
 				selectedArrayList={selectedList}
 				multiEnable={false}
