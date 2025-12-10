@@ -2,6 +2,7 @@ import { LeoFreshMenuOptions } from "@/components";
 import { appColors, DeliveryNoteList } from "@/constants";
 import { useVehicleStore } from "@/store/vehicle";
 import { formatToLocalCurrency, formatToLocalDate } from "@/utils/format";
+import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Animated, View } from "react-native";
 import { Card, Chip, Icon, IconButton, Text } from "react-native-paper";
@@ -19,6 +20,7 @@ export function DeliveryNoteItem({
 	});
 	const [visible, setVisible] = useState(false);
 	const { vehicle } = useVehicleStore();
+	const router = useRouter();
 
 	// Animation state
 	const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -54,6 +56,10 @@ export function DeliveryNoteItem({
 		},
 	});
 
+	const handleShow = () => {
+		router.push(`/delivery_note/${item.name}`);
+	};
+
 	return (
 		<Animated.View
 			style={{
@@ -63,6 +69,7 @@ export function DeliveryNoteItem({
 			}}
 		>
 			<Card
+				onPressIn={handleShow}
 				elevation={1}
 				style={{
 					borderRadius: 10,
