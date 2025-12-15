@@ -9,20 +9,22 @@ import {
 } from "react-hook-form";
 import { Text, View } from "react-native";
 import { PaperSelect } from "react-native-paper-select";
+import { SelectedItem } from "react-native-paper-select/lib/typescript/interface/paperSelect.interface";
 import { useLeoFreshTheme } from "../context";
 import { LeoFreshPickerWithSearchProps } from "./LeoFreshSelectorWSearch";
 
-export interface LeoFreshPickerFeldFormProps<
+export interface LeoFreshPickerFieldFormProps<
 	T extends FieldValues,
 > extends Omit<
 	LeoFreshPickerWithSearchProps,
-	"setSelectedValue" | "selectedValue"
+	"setSelectedValue" | "selectedValue" | "setValue" | "onSelection"
 > {
 	name: Path<T>;
 	error: FieldError | undefined;
 	control: Control<T, any>;
 	placeholder?: string;
 	defaultValue?: PathValue<T, Path<T>>;
+	setValue: (name: Path<T>, value: PathValue<T, Path<T>>) => void;
 }
 
 export function LeoFreshPickerSearchFormField<T extends FieldValues>({
@@ -34,15 +36,13 @@ export function LeoFreshPickerSearchFormField<T extends FieldValues>({
 	selectedArrayList,
 	searchText,
 	setValue,
-}: LeoFreshPickerFeldFormProps<T>) {
+	label,
+}: LeoFreshPickerFieldFormProps<T>) {
 	const { theme } = useLeoFreshTheme();
 	return (
 		<View
 			style={{
 				margin: "2%",
-				borderColor: theme.colors.outline,
-				borderStyle: "solid",
-				borderWidth: 1,
 				padding: 2,
 				borderRadius: 10,
 			}}
@@ -52,11 +52,10 @@ export function LeoFreshPickerSearchFormField<T extends FieldValues>({
 				control={control}
 				render={({ field: { onChange, value } }) => (
 					<PaperSelect
-						label="Select Values"
+						label={value ? "" : (label ?? "Select Values")}
 						value={value ?? ""}
-						onSelection={(_value: any) => {
-							// onChange();
-							// setValue;
+						onSelection={(_value: SelectedItem) => {
+							setValue(name, _value.selectedList[0]._id as any);
 						}}
 						arrayList={[...arrayList]}
 						selectedArrayList={selectedArrayList}
