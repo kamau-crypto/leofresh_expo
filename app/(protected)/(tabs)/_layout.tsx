@@ -156,10 +156,8 @@ export default function TabLayout() {
 						),
 					}}
 				/>
-				{/* Hidden routes - not shown in tab bar */}
-				{/* Conditionally shown routes based on user roles */}
 				<Tabs.Screen
-					name="driver"
+					name="delivery_note"
 					options={{
 						// Only show to Drivers and Fleet Managers
 						href: isDriver || isFleetManager ? undefined : null,
