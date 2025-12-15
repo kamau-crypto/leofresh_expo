@@ -1,19 +1,26 @@
 import { LeoFreshKeyBoardView, useLeoFreshTheme } from "@/components";
 import { LoginPage } from "@/screens/LoginPage";
 import React from "react";
-import { Animated, ScrollView, StyleSheet, View } from "react-native";
+import {
+	Animated,
+	ScrollView,
+	StyleSheet,
+	View,
+	useWindowDimensions,
+} from "react-native";
 import { Text } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function login() {
 	const { top } = useSafeAreaInsets();
 	const { theme } = useLeoFreshTheme();
+	const { height, width } = useWindowDimensions();
 	// Add a safe area view for the app to tackle edge to edge display problems.
 	return (
 		<LeoFreshKeyBoardView
 			style={{
-				width: "100%",
-				height: "100%",
+				width: width,
+				height: height,
 				backgroundColor: theme.colors.background,
 				paddingTop: top,
 			}}
@@ -28,11 +35,13 @@ export default function login() {
 					Login to Leofresh
 				</Text>
 			</View>
-			<Animated.View style={{ flex: 1, width: "100%" }}>
+			<Animated.View style={{ flex: 1, width: "100%", paddingBottom: 20 }}>
 				<ScrollView
 					contentContainerStyle={{
 						...styles.container,
+						height: height - styles.header.height,
 						backgroundColor: theme.colors.background,
+						paddingBottom: styles.header.height,
 					}}
 				>
 					<LoginPage />
@@ -44,8 +53,9 @@ export default function login() {
 
 const styles = StyleSheet.create({
 	container: {
+		display: "flex",
+		flexDirection: "column",
 		width: "100%",
-		alignItems: "center",
 		justifyContent: "center",
 	},
 	header: {
@@ -59,5 +69,6 @@ const styles = StyleSheet.create({
 	},
 	heading: {
 		fontWeight: "bold",
+		fontSize: 20,
 	},
 });
