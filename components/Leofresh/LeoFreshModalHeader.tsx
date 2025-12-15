@@ -37,6 +37,7 @@ const styles = StyleSheet.create({
 	text: {
 		width: "80%",
 		textAlign: "center",
+		fontSize: 20,
 		fontWeight: "700",
 		fontFamily: "SpaceMono",
 	},

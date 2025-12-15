@@ -102,13 +102,6 @@ export function LoginPage() {
 				<Link href="/forgot-password" asChild style={styles.links}>
 					<Text variant="titleMedium">Forgot password</Text>
 				</Link>
-				{/* <Text variant='bodyLarge'>OR</Text>
-				<Link
-					href='/login-via-code'
-					asChild
-					style={styles.links}>
-					<Text variant='titleMedium'>Login with Code</Text>
-				</Link> */}
 				<Text>version : {version}</Text>
 				<Text>Server : {appConfig.PUBLIC_URL}</Text>
 			</View>
@@ -118,12 +111,8 @@ export function LoginPage() {
 
 const styles = StyleSheet.create({
 	form: {
-		width: "100%",
-		display: "flex",
-		flexDirection: "column",
 		alignContent: "center",
 		padding: "10%",
-		paddingBottom: "20%",
 		rowGap: "4%",
 	},
 	image: {

@@ -53,17 +53,22 @@ export function ForgotPassword() {
 
 	return (
 		<ScrollView
+			showsVerticalScrollIndicator={false}
 			contentContainerStyle={{
-				width: "auto",
-				display: "flex",
-				flexDirection: "column",
+				height: "50%",
 				justifyContent: "center",
-				height: "80%",
-				rowGap: 20,
+				gap: 20,
 				paddingHorizontal: 10,
 			}}
 		>
-			<Text style={{ textAlign: "center", padding: 8 }} variant="bodyLarge">
+			<Text
+				style={{
+					textAlign: "center",
+					padding: 8,
+					fontFamily: "Quicksand",
+				}}
+				variant="bodyLarge"
+			>
 				To Reset your password, use your login email. {"\n"} The password will
 				be sent to the phone number
 				{<Icon source={"inbox-arrow-down"} size={20} />} linked to your account.
