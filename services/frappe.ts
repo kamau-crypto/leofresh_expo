@@ -1,5 +1,4 @@
 import { CreatePurchaseInvoices, ReadWarehouseList } from "@/constants";
-import { AuthenticationError } from "@/utils/AuthenticationError";
 import { appConfig } from "@/utils/config";
 import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
@@ -13,6 +12,9 @@ export class FrappeInstance {
 	private mainClient: AxiosInstance;
 	private buyingClient: AxiosInstance;
 	private sellingClient: AxiosInstance;
+	private isAlertOpened: boolean = false;
+	private lastAlertTime: number = 0;
+	private readonly ALERT_DEBOUNCE_MS = 1000; // Prevent alerts within 1 second of each other
 
 	constructor() {
 		// Initialize clients first, then set up token
@@ -68,14 +70,14 @@ export class FrappeInstance {
 				// For auth errors, redirect and throw special AuthenticationError
 				if (status === 401 || status === 403) {
 					this.redirectToLogin("Authentication failed. Please login again.");
-					return Promise.reject(
-						new AuthenticationError("Authentication required")
-					);
+					// return Promise.reject(
+					// 	new AuthenticationError("Authentication required")
+					// );
 				}
 
 				// For other errors, handle normally
 				this.handleApiError(error);
-				return Promise.reject(error);
+				// return Promise.reject(error);
 			}
 		);
 
@@ -87,7 +89,6 @@ export class FrappeInstance {
 	 */
 	private handleApiError(error: AxiosError) {
 		const status = error.response?.status;
-
 		switch (status) {
 			// Auth errors are handled in the interceptor
 			case 404:
@@ -97,6 +98,7 @@ export class FrappeInstance {
 				this.showPlatformError("Server error occurred");
 				break;
 			default:
+				// Add the platform error selector here...
 				if (!error.response) {
 					this.showPlatformError("Network error. Check your connection.");
 				}
@@ -104,31 +106,9 @@ export class FrappeInstance {
 	}
 
 	/**
-	 * Platform-specific error display
+	 * Platform-specific error display. This is a toast message that can be developed once or more....
 	 */
 	private showPlatformError(message: string) {
-		let isAlertOpened = false;
-		if (Platform.OS === "android") {
-			if (isAlertOpened) {
-				return;
-			}
-			isAlertOpened = true;
-			Alert.alert(
-				"Authentication Error",
-				message,
-				[
-					{
-						text: "Login",
-						onPress: () => this.redirectToLogin(),
-					},
-				],
-				{
-					cancelable: true,
-				}
-			);
-			isAlertOpened = false;
-			// ToastAndroid.show(message, ToastAndroid.SHORT);
-		}
 		// Add iOS/web specific error handling here if needed
 		// For now, we could throw a custom error or use a cross-platform solution
 		throw new LeofreshError({ message });
@@ -145,24 +125,34 @@ export class FrappeInstance {
 	}
 
 	/**
-	 * Redirect to login with optional message
+	 * Redirect to login with optional message. THis is useful for status codes 401 and 403
 	 */
 	private redirectToLogin(
 		message: string = "Cannot proceed with the action. Login and try again"
 	) {
-		let isAlertOpened = false;
 		if (Platform.OS === "android") {
-			if (isAlertOpened) {
+			// Check if alert is already open OR if we're within debounce period
+			const now = Date.now();
+			if (
+				this.isAlertOpened ||
+				now - this.lastAlertTime < this.ALERT_DEBOUNCE_MS
+			) {
 				return;
 			}
-			isAlertOpened = true;
+
+			this.isAlertOpened = true;
+			this.lastAlertTime = now;
+
 			Alert.alert(
 				"Authentication Error",
 				message,
 				[
 					{
 						text: "Login",
-						onPress: () => router.replace("/login"),
+						onPress: () => {
+							this.isAlertOpened = false;
+							router.replace("/login");
+						},
 						isPreferred: true,
 					},
 				],
@@ -171,7 +161,9 @@ export class FrappeInstance {
 					userInterfaceStyle: "unspecified",
 				}
 			);
-			isAlertOpened = false;
+		} else {
+			// For iOS/web, just redirect immediately
+			router.replace("/login");
 		}
 	}
 
