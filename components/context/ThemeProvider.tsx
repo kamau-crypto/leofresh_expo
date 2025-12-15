@@ -103,7 +103,7 @@ export const useLeoFreshTheme = (): ThemeContextType => {
 	const context = useContext(ThemeContext);
 
 	if (!context) {
-		throw new LeofreshError({
+		throw LeofreshError.notify({
 			message: "useTheme must be used within a Theme Provider",
 		});
 	}

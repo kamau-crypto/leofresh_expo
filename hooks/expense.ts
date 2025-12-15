@@ -1,8 +1,6 @@
 import { Expense } from "@/services/expense";
 import { useProfileStore } from "@/store/profile";
 import { useResultStore } from "@/store/result";
-import { LeofreshError } from "@/utils/customError";
-import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "./queryKeys";
 
@@ -24,12 +22,6 @@ export function useRetrieveExpenseAccounts() {
 		refetchOnMount: true,
 	});
 
-	if (error) {
-		throw new LeofreshError({
-			message: extractFrappeErrorMessage(error),
-		});
-	}
-
 	return { refetch, expenses: data, isLoading };
 }
 
@@ -37,7 +29,7 @@ export function useListExpenses() {
 	const { profile } = useProfileStore();
 	const { limit } = useResultStore();
 
-	const { data, error, refetch, isLoading, isRefetching } = useQuery({
+	const { data, refetch, isLoading, isRefetching } = useQuery({
 		queryKey: [queryKeys.expense.ALL, profile],
 		queryFn: async () => {
 			const expenses = new Expense({
@@ -52,11 +44,5 @@ export function useListExpenses() {
 		refetchOnMount: true,
 	});
 
-	if (error) {
-		throw new LeofreshError({
-			message: extractFrappeErrorMessage(error),
-		});
-	}
-
-	return { refetch, expenses: data, isLoading, error, isRefetching };
+	return { refetch, expenses: data, isLoading, isRefetching };
 }

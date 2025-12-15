@@ -34,7 +34,7 @@ export class PurchaseReceipt
 			return { naming_series: naming_series.data.data[0].naming_series };
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Could not retrieve Purchase Receipt Naming series" + msg,
 			});
 		}
@@ -47,7 +47,7 @@ export class PurchaseReceipt
 			return res.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Failed to create Purchase Receipt " + msg,
 			});
 		}
@@ -65,7 +65,7 @@ export class PurchaseReceipt
 			return res.data.message;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Submitting Purchase Receipt Failed. " + msg,
 			});
 		}

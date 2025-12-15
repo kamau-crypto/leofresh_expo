@@ -95,7 +95,7 @@ export function SalesInvoiceItemDialog({
 				<CustomChip
 					text={`Mpesa : ${formatToLocalCurrency(invItems.mpesa_amount)}`}
 				/>
-				<CustomChip
+			<CustomChip
 					text={` Cash : ${formatToLocalCurrency(invItems.cash_amount)} `}
 				/>
 				<Divider style={{ height: 4 }} />

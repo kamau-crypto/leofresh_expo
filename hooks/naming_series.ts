@@ -21,7 +21,7 @@ export function useNamingSeries({ classObject }: { classObject: any }) {
 			getNamingSeries();
 		}, [classObject]);
 	} else {
-		throw new LeofreshError({ message: "Missing Class Implementation" });
+		throw LeofreshError.notify({ message: "Missing Class Implementation" });
 	}
 
 	return namingSeries;

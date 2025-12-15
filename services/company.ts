@@ -29,7 +29,7 @@ export class Project extends FrappeInstance {
 			const errorMessage = extractFrappeErrorMessage(error);
 
 			if (Platform.OS !== "web") {
-				throw new LeofreshError({ message: errorMessage });
+				throw LeofreshError.notify({ message: errorMessage });
 			}
 		}
 	}

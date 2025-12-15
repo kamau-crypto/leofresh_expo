@@ -26,7 +26,7 @@ export function useListSalesInvoices() {
 	});
 
 	if (error) {
-		throw new LeofreshError({
+		throw LeofreshError.notify({
 			message:
 				"Sales Invoices not retrieved " + extractFrappeErrorMessage(error),
 		});
@@ -57,7 +57,7 @@ export function useGetSalesInvoice({ inv_name }: { inv_name: string }) {
 	});
 
 	if (error) {
-		throw new LeofreshError({
+		throw LeofreshError.notify({
 			message:
 				"Sales Invoice not retrieved " + extractFrappeErrorMessage(error),
 		});

@@ -34,7 +34,7 @@ export class Warehouse extends FrappeInstance {
 			return whses.data.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: `Failed to fetch LeoFresh Errors ${msg}`,
 			});
 		}
@@ -58,7 +58,7 @@ export class Warehouse extends FrappeInstance {
 			return stockQuantities.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: `Failed to retrieve the stock at warehouse ${msg}`,
 			});
 		}
@@ -86,7 +86,7 @@ export class Warehouse extends FrappeInstance {
 			return warehouses.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new LeofreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 }

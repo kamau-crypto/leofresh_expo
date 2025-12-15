@@ -41,7 +41,7 @@ export class Supplier extends FrappeInstance {
 			return response.data.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Failed to get all suppliers. " + msg,
 			});
 		}

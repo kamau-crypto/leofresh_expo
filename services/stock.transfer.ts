@@ -33,7 +33,7 @@ export class StockTransfer
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: `Stock Transfer Naming Series Not found. ` + msg,
 			});
 		}
@@ -46,7 +46,7 @@ export class StockTransfer
 			return res.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Failed to Create Stock Transfer" + msg,
 			});
 		}
@@ -59,7 +59,7 @@ export class StockTransfer
 			return submitStock.data.message;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Stock Movement Not Successful. " + msg,
 			});
 		}

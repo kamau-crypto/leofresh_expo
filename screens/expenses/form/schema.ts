@@ -7,7 +7,7 @@ export interface CreateJournalEntryRecord extends CreateJournalEntry {
 
 export const create_journal_entry: ZodType<CreateJournalEntryRecord> = z.object(
 	{
-		naming_series: z.string(),
+		naming_series: z.string().optional(),
 		voucher_type: z.string(),
 		posting_date: z.string(),
 		company: z.string(),

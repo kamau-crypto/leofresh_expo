@@ -51,11 +51,11 @@ export async function loginUser({
 			};
 		} else {
 			const msg = extractFrappeErrorMessage(response.data.message.message);
-			throw new LeofreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	} catch (e: any) {
 		const message = extractFrappeErrorMessage(e);
-		throw new LeofreshError({ message });
+		throw LeofreshError.notify({ message });
 	}
 }
 

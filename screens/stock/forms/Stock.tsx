@@ -57,7 +57,7 @@ const stock_items_schema: ZodType<CreateStockReconciliation> = z.object({
 		.transform((items) => {
 			const hasValidQuantity = items.some((item) => item.qty > 0);
 			if (!hasValidQuantity) {
-				throw new LeofreshError({
+				throw LeofreshError.notify({
 					message: "Atleast one Stock Item must have a quantity greater than 1",
 				});
 			}

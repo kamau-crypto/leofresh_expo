@@ -35,7 +35,7 @@ export class StockReconciliation
 			return stock.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({ message: "Failed to post stock. " + msg });
+			throw LeofreshError.notify({ message: "Failed to post stock. " + msg });
 		}
 	}
 
@@ -51,7 +51,7 @@ export class StockReconciliation
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Stock Reconciliation Naming series not found. " + msg,
 			});
 		}
@@ -71,7 +71,7 @@ export class StockReconciliation
 			return submit.data.message;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({ message: "Failed to submit stock. " + msg });
+			throw LeofreshError.notify({ message: "Failed to submit stock. " + msg });
 		}
 	}
 
@@ -95,7 +95,7 @@ export class StockReconciliation
 			return stock_items.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Failed to retrieve last stock. " + msg,
 			});
 		}

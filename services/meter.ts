@@ -33,7 +33,7 @@ export class Meter extends FrappeInstance implements FrappeCreateRequirement {
 			return readings.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 	async retrieveNamingSeries() {
@@ -48,7 +48,7 @@ export class Meter extends FrappeInstance implements FrappeCreateRequirement {
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Meter series not found. " + msg,
 			});
 		}
@@ -62,7 +62,7 @@ export class Meter extends FrappeInstance implements FrappeCreateRequirement {
 			return reading.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Could not Add Meter Readings " + msg,
 			});
 		}

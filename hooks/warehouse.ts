@@ -36,7 +36,7 @@ export function useGetWarehouse() {
 	});
 
 	if (error) {
-		throw new LeofreshError({
+		throw LeofreshError.notify({
 			message: extractFrappeErrorMessage(error),
 		});
 	}
@@ -72,7 +72,7 @@ export function useGetWarehouses() {
 	});
 
 	if (error) {
-		throw new LeofreshError({
+		throw LeofreshError.notify({
 			message: extractFrappeErrorMessage(error),
 		});
 	}
@@ -106,7 +106,7 @@ export function useGetStockLevels() {
 	});
 
 	if (error) {
-		throw new LeofreshError({
+		throw LeofreshError.notify({
 			message: extractFrappeErrorMessage(error),
 		});
 	}

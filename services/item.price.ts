@@ -56,7 +56,7 @@ export class ItemPrice
 
 			// For other errors, throw LeofreshError
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 
@@ -78,7 +78,7 @@ export class ItemPrice
 
 			// For other errors, throw LeofreshError
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "ItemPrice Naming series not found " + msg,
 			});
 		}
@@ -106,7 +106,7 @@ export class ItemPrice
 
 			// For other errors, throw LeofreshError
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 }

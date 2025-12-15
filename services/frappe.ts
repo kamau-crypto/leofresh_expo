@@ -111,7 +111,7 @@ export class FrappeInstance {
 	private showPlatformError(message: string) {
 		// Add iOS/web specific error handling here if needed
 		// For now, we could throw a custom error or use a cross-platform solution
-		throw new LeofreshError({ message });
+		throw LeofreshError.notify({ message });
 	}
 
 	/**
@@ -226,7 +226,7 @@ export class FrappeInstance {
 				}
 			);
 		} catch (error) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message:
 					"Failed to submit " +
 					doc.doctype +
@@ -256,7 +256,7 @@ export class FrappeInstance {
 				});
 			return response.data.message;
 		} catch (error) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message:
 					"Failed to cancel " +
 					doctype +
@@ -283,7 +283,7 @@ export class FrappeInstance {
 
 			return response.data.message.data;
 		} catch (error: any) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: error.message || "Failed to retrieve warehouses",
 			});
 		}
@@ -309,7 +309,7 @@ export class FrappeInstance {
 				);
 			return response.data.message;
 		} catch (error) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Could not get Purchase Invoice data",
 			});
 		}

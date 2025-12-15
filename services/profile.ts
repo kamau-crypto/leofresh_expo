@@ -35,7 +35,7 @@ export class POSProfile extends FrappeInstance {
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
 
-			throw new LeofreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 }

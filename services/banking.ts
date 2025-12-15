@@ -51,7 +51,7 @@ export class Banking extends FrappeInstance {
 		} catch (e: any) {
 			const errorMessage = extractFrappeErrorMessage(e);
 
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Payment not created " + errorMessage,
 			});
 		}
@@ -70,7 +70,7 @@ export class Banking extends FrappeInstance {
 		} catch (e: any) {
 			const errorMessage = extractFrappeErrorMessage(e);
 
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Payment not added successfully " + errorMessage,
 			});
 		}
@@ -84,7 +84,7 @@ export class Banking extends FrappeInstance {
 		} catch (error: any) {
 			const errorMessage = extractFrappeErrorMessage(error);
 
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Failed to retrieve the Payment Entry " + errorMessage,
 			});
 		}
@@ -103,7 +103,7 @@ export class Banking extends FrappeInstance {
 	// 		console.log("Naming Series", naming_series);
 	// 		return { naming_series: naming_series.data.data[0].naming_series };
 	// 	} catch (e: any) {
-	// 		throw new LeoFreshError({
+	// 		throw LeofreshError.notify({
 	// 			message: "Payment Entry Naming series not found",
 	// 		});
 	// 	}
@@ -122,7 +122,7 @@ export class Banking extends FrappeInstance {
 		} catch (e: any) {
 			const errorMessage = extractFrappeErrorMessage(e);
 
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Could not retrieve Bank Accounts " + errorMessage,
 			});
 		}

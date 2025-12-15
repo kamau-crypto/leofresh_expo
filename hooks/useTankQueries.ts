@@ -23,7 +23,9 @@ export function useCustomerTanks() {
 		queryKey: [queryKeys.customer.TANKS, profile?.customer],
 		queryFn: async () => {
 			if (!profile?.customer) {
-				throw new LeofreshError({ message: "No customer profile available" });
+				throw LeofreshError.notify({
+					message: "No customer profile available",
+				});
 			}
 			const tankClass = new Tanks({ docType: "Tank" });
 			return await tankClass.getTank({ tank_name: profile.customer });
@@ -56,7 +58,7 @@ export function useTankDetails(tankName?: string) {
 		queryKey: [queryKeys.tank.DETAILS, effectiveTankName],
 		queryFn: async () => {
 			if (!effectiveTankName) {
-				throw new LeofreshError({ message: "No tank name available" });
+				throw LeofreshError.notify({ message: "No tank name available" });
 			}
 			const tankClass = new Tanks({ docType: "Tank" });
 			return await tankClass.getTankDetails({ tank_name: effectiveTankName });
@@ -89,7 +91,7 @@ export function useLatestTankReading(tankName?: string) {
 		queryKey: [queryKeys.tank.LATEST_READING, effectiveTankName],
 		queryFn: async () => {
 			if (!effectiveTankName) {
-				throw new LeofreshError({ message: "No tank  readings available" });
+				throw LeofreshError.notify({ message: "No tank  readings available" });
 			}
 			const tankClass = new Tanks({ docType: "Tank Reading" });
 			return await tankClass.getLatestTankReading({ tank: effectiveTankName });

@@ -43,7 +43,7 @@ export const createPurchaseInvoiceSchema: ZodType<CreatePurchaseInvoice> =
 			.transform((items) => {
 				const hasValidQuantity = items.some((item) => item.qty > 0);
 				if (!hasValidQuantity) {
-					throw new LeofreshError({
+					throw LeofreshError.notify({
 						message: "At least one item must have quantity greater than 1",
 					});
 				}

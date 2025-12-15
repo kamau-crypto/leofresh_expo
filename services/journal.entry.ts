@@ -33,7 +33,7 @@ export class JournalEntry extends FrappeInstance {
 			return res.data.data;
 		} catch (error) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: `${failureEv}` + msg,
 			});
 		}
@@ -53,7 +53,7 @@ export class JournalEntry extends FrappeInstance {
 			return res.data.message;
 		} catch (error) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: `${failureEv}` + msg,
 			});
 		}

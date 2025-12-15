@@ -16,10 +16,10 @@ export async function userForgotPassword({ email }: { email: string }) {
 		if (response.data.message.success_key === 1) {
 			return response.data.message;
 		} else {
-			throw new LeofreshError({ message: response.data.message.message });
+			throw LeofreshError.notify({ message: response.data.message.message });
 		}
 	} catch (e: any) {
-		throw new LeofreshError({ message: e.message });
+		throw LeofreshError.notify({ message: e.message });
 	}
 }
 
@@ -42,9 +42,9 @@ export async function userChangePassword({
 		if (response.data.message.success_key === 1) {
 			return response.data.message;
 		} else {
-			throw new LeofreshError({ message: response.data.message.message });
+			throw LeofreshError.notify({ message: response.data.message.message });
 		}
 	} catch (e: any) {
-		throw new LeofreshError({ message: e.message });
+		throw LeofreshError.notify({ message: e.message });
 	}
 }

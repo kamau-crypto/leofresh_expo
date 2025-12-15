@@ -25,7 +25,7 @@ export class PurchaseInvoice extends FrappeInstance {
 			return res.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Could not create the purchase Invoice. " + msg,
 			});
 		}
@@ -46,7 +46,7 @@ export class PurchaseInvoice extends FrappeInstance {
 			return res.data.message;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Could not submit Purchase Invoice. " + msg,
 			});
 		}

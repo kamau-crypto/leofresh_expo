@@ -34,7 +34,7 @@ export class SalesInvoice extends SalesOrder {
 			JSON.parse(
 				e.response.data._server_messages,
 				function (this: any, _key: string, _value: any) {
-					throw new LeofreshError({
+					throw LeofreshError.notify({
 						message:
 							"Sales Invoice not created " +
 							JSON.parse(this[0])
@@ -52,7 +52,7 @@ export class SalesInvoice extends SalesOrder {
 				await this.salesInvoiceInstance.get(`${this.salesDocType}/${name}`);
 			return order.data.data;
 		} catch (e: any) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Sales Invoices not retrieved " + extractFrappeErrorMessage(e),
 			});
 		}
@@ -64,7 +64,7 @@ export class SalesInvoice extends SalesOrder {
 			const response = await this.frappeSubmit({ doc: order });
 			return response.data;
 		} catch (e: any) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Sales Invoice not submitted " + extractFrappeErrorMessage(e),
 			});
 		}
@@ -75,7 +75,7 @@ export class SalesInvoice extends SalesOrder {
 			const res = await this.frappeCancel({ doctype: this.salesDocType, name });
 			return res;
 		} catch (e: any) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Sales Invoice not cancelled " + extractFrappeErrorMessage(e),
 			});
 		}
@@ -92,7 +92,7 @@ export class SalesInvoice extends SalesOrder {
 				});
 			return naming_series.data.data;
 		} catch (e: any) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: extractFrappeErrorMessage(e),
 			});
 		}
@@ -104,7 +104,7 @@ export class SalesInvoice extends SalesOrder {
 				await this.salesInvoiceInstance.delete(`${this.salesDocType}/${name}`);
 			return res.data.data;
 		} catch (e: any) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Failed to delete Sales Invoice ",
 			});
 		}
@@ -135,7 +135,7 @@ export class SalesInvoice extends SalesOrder {
 			return orders.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Sales Invoices Not created" + msg,
 			});
 		}

@@ -50,7 +50,7 @@ export const createMaterialRequestSchema: ZodType<CreateMaterialRequest> =
 // 			.transform(items => {
 // 				const hasValidQuantity = items.some(item => item.qty > 0);
 // 				if (!hasValidQuantity) {
-// 					throw new LeoFreshError({
+// 					throw LeofreshError.notify({
 // 						message: "At least one item must have quantity greater than 1",
 // 					});
 // 				}

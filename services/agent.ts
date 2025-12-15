@@ -8,7 +8,7 @@ export class Agent extends FrappeInstance {
 	async retrieveCustomerDetails() {
 		try {
 		} catch (e: any) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Customer with such a name does not exist",
 			});
 		}

@@ -1,7 +1,6 @@
 import { useSnackbar } from "@/components";
 import { DeliveryNoteService } from "@/services";
 import { useUserStore } from "@/store/user";
-import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "./queryKeys";
 
@@ -50,7 +49,7 @@ export function useListDeliverNotes({ filters }: { filters?: string[][] }) {
 export function useGetDeliveryNote({ name }: { name: string }) {
 	const { user } = useUserStore();
 
-	const { data, isLoading, error, refetch, isRefetching } = useQuery({
+	const { data, isLoading, refetch, isRefetching } = useQuery({
 		queryKey: [queryKeys.deliveryNotes.DETAILS, name, user?.email],
 		queryFn: async () => {
 			const deliveryNoteService = new DeliveryNoteService({
@@ -111,9 +110,6 @@ export function useUpdateDeliveryNote() {
 		onError: async (error) => {
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.deliveryNotes.ALL, user?.email],
-			});
-			await showSnackbar({
-				message: extractFrappeErrorMessage(error),
 			});
 		},
 		retry: false,

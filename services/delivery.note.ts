@@ -38,7 +38,7 @@ export class DeliveryNoteService extends FrappeInstance {
 				});
 			return response.data.data;
 		} catch (error) {
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: extractFrappeErrorMessage(error),
 			});
 		}
@@ -50,7 +50,7 @@ export class DeliveryNoteService extends FrappeInstance {
 				await this.deliveryNoteInstance.get(`${this.docType}/${name}`);
 			return response.data.data;
 		} catch (error) {
-			throw new LeofreshError({ message: extractFrappeErrorMessage(error) });
+			throw LeofreshError.notify({ message: extractFrappeErrorMessage(error) });
 		}
 	}
 
@@ -93,7 +93,7 @@ export class DeliveryNoteService extends FrappeInstance {
 				await this.frappeSubmit({ doc: updatedDeliveryNote.data.data });
 			return submitDeliverNote.data.data;
 		} catch (error) {
-			throw new LeofreshError({ message: extractFrappeErrorMessage(error) });
+			throw LeofreshError.notify({ message: extractFrappeErrorMessage(error) });
 		}
 	}
 }

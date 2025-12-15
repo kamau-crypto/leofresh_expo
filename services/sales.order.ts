@@ -45,7 +45,7 @@ export class SalesOrder
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Sales Order Naming series not found. " + msg,
 			});
 		}
@@ -63,7 +63,7 @@ export class SalesOrder
 			return orders.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Could not retrieve Sales Orders. " + msg,
 			});
 		}

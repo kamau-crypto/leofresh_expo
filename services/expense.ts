@@ -30,7 +30,7 @@ export class Expense extends FrappeInstance implements FrappeCreateRequirement {
 			return naming_series.data.data;
 		} catch (e: any) {
 			const errorMessage = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Journal Entry series not found " + errorMessage,
 			});
 		}
@@ -56,7 +56,7 @@ export class Expense extends FrappeInstance implements FrappeCreateRequirement {
 		} catch (error: any) {
 			const errorMessage = extractFrappeErrorMessage(error);
 
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Expense accounts not found " + errorMessage,
 			});
 		}
@@ -80,7 +80,7 @@ export class Expense extends FrappeInstance implements FrappeCreateRequirement {
 			return expenses.data.message.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Could Not Retrieve Expenses " + msg,
 			});
 		}

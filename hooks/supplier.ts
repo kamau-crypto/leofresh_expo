@@ -24,18 +24,8 @@ export function useGetSuppliers() {
 		refetchOnMount: true,
 	});
 
-	// const [allSuppliers, setAllSuppliers] = useState<TypedSupplier[]>([]);
-	// useEffect(() => {
-	// 	const retrieveSuppliers = async () => {
-	// 		if (suppliers) {
-	// 			setAllSuppliers(suppliers);
-	// 		}
-	// 	};
-	// 	retrieveSuppliers();
-	// }, [limit]);
-
 	if (error) {
-		throw new LeofreshError({
+		throw LeofreshError.notify({
 			message: extractFrappeErrorMessage(error),
 		});
 	}

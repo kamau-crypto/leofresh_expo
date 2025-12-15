@@ -25,7 +25,7 @@ export class ItemsForSale extends FrappeInstance {
 			return items.data.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new LeofreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 	async retrieveNamingSeries() {
@@ -40,7 +40,7 @@ export class ItemsForSale extends FrappeInstance {
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new LeofreshError({
+			throw LeofreshError.notify({
 				message: "Items For Sales Naming series not found " + msg,
 			});
 		}
