@@ -8,14 +8,14 @@ export default function DeliveryNoteLayout() {
 				name="[id]"
 				options={{
 					title: "Delivery Note Details",
-					presentation: "formSheet",
-					gestureDirection: "vertical",
+					presentation: "pageSheet",
+					gestureEnabled: false, // Prevent swipe-to-dismiss during signing
 					animation: "slide_from_bottom",
-					sheetGrabberVisible: true, // Using custom grabber
+					sheetGrabberVisible: true,
 					sheetInitialDetentIndex: 0,
-					sheetAllowedDetents: [0.85],
+					sheetAllowedDetents: [0.85], // More space for signature
 					sheetCornerRadius: 24,
-					sheetExpandsWhenScrolledToEdge: true,
+					sheetExpandsWhenScrolledToEdge: false, // CRITICAL: Prevents gesture conflicts
 					sheetElevation: 24,
 					sheetLargestUndimmedDetentIndex: 0,
 					contentStyle: {
