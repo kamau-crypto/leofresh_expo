@@ -11,6 +11,8 @@ import { SnackBarActionProps } from "@/constants";
 //a parameter. such that each method has a parameter for error handling. This approach is tedious
 
 export class LeofreshError extends Error {
+	action?: SnackBarActionProps;
+
 	constructor({
 		message,
 		action,
@@ -18,13 +20,37 @@ export class LeofreshError extends Error {
 		message: string;
 		action?: SnackBarActionProps;
 	}) {
-		// Pass message to Error constructor first
 		super(message);
-
-		// Set the error name for better debugging
 		this.name = "LeofreshError";
+		this.action = action;
 
-		// Show the snackbar notification
-		showSnackBar({ message: message, action: action });
+		// Defer to avoid blocking error construction
+		queueMicrotask(() => {
+			try {
+				showSnackBar({ message, action });
+			} catch (err) {
+				console.error("Snackbar display failed:", err);
+			}
+		});
+	}
+
+	/**
+	 * Show error notification without throwing
+	 * Use this when you want to display an error but continue execution
+	 */
+	static notify({
+		message,
+		action,
+	}: {
+		message: string;
+		action?: SnackBarActionProps;
+	}): void {
+		queueMicrotask(() => {
+			try {
+				showSnackBar({ message, action });
+			} catch (err) {
+				console.error("Snackbar display failed:", err);
+			}
+		});
 	}
 }
