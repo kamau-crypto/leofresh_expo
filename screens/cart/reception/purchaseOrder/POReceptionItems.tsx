@@ -1,4 +1,8 @@
-import { useSnackbar } from "@/components";
+import {
+	LeoFreshFieldForm,
+	LeoFreshPickerFormField,
+	useSnackbar,
+} from "@/components";
 import {
 	appColors,
 	CreatePurchaseReceipt,
@@ -54,6 +58,12 @@ export function PurchaseOrderReceptionItems({
 				name,
 			})
 		);
+		if (!suppliers) {
+			return {
+				itemsToView,
+				prodSuppliers: [],
+			};
+		}
 		const prodSuppliers = suppliers.map(({ supplier_name }) => ({
 			label: supplier_name,
 			value: supplier_name,
