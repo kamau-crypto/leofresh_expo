@@ -1,8 +1,5 @@
-import {
-	LeoFreshFieldForm,
-	LeoFreshPickerFormField,
-	useSnackbar,
-} from "@/components";
+import { LeoFreshFieldForm, useSnackbar } from "@/components";
+import { LeoFreshPickerSearchFormField } from "@/components/Leofresh/LeoFreshPickerFormWithSearch";
 import { appColors, commonStyles, JournalAccounts } from "@/constants";
 import { useRetrieveExpenseAccounts } from "@/hooks/expense";
 import { JournalEntry } from "@/services";
@@ -57,6 +54,7 @@ export function ExpensesForm() {
 		const allExpenseAccnts = expenses!.map((e) => ({
 			label: e.name,
 			value: e.name,
+			_id: e.name,
 		}));
 		return { allAccounts, allExpenseAccnts };
 	}, [profile, expenses]);
@@ -158,7 +156,7 @@ export function ExpensesForm() {
 				</Text>
 			</View>
 			<View style={styles.selectorStyling}>
-				<Text>Pay From</Text>
+				<Text style={styles.labelText}>Pay From</Text>
 				<LeoFreshFieldForm
 					name={`accounts.${0}.account`}
 					disabled={true}
@@ -166,10 +164,6 @@ export function ExpensesForm() {
 					defaultValue={allAccounts[0].account}
 					error={errors.accounts && errors.accounts[0]?.account}
 				/>
-				{/* <TextInput
-					disabled={true}
-					value={allAccounts[0].account}
-				/> */}
 			</View>
 			<View style={styles.selectorStyling}>
 				<SafeAreaProvider>
@@ -188,7 +182,7 @@ export function ExpensesForm() {
 							disableFullscreenUI={true}
 							textAlign="center"
 							locale="en"
-							label="Expense Date"
+							label={getValues("posting_date") ? "" : "Expense Date"}
 							value={date}
 							onChange={updateDate}
 							inputMode="start"
@@ -204,17 +198,22 @@ export function ExpensesForm() {
 				</SafeAreaProvider>
 			</View>
 			<View style={styles.selectorStyling}>
-				<Text>Select the Expense Account</Text>
-				{/* [ ] Replace with the Picker with Search */}
-				<LeoFreshPickerFormField
+				<Text style={styles.labelText}>Select the Expense Account</Text>
+				<LeoFreshPickerSearchFormField
 					control={control}
-					items={allExpenseAccnts}
 					name={`accounts.${1}.account`}
+					searchText="Search for the expense Account"
+					arrayList={allExpenseAccnts}
 					error={errors.accounts && errors.accounts[1]?.account}
+					label={"Select the Expense Account"}
+					value={getValues(`accounts.${1}.account`)}
+					selectedArrayList={[]}
+					multiEnable={false}
+					setValue={setValue}
 				/>
 			</View>
 			<View style={styles.selectorStyling}>
-				<Text>Description</Text>
+				<Text style={styles.labelText}>Description</Text>
 				<LeoFreshFieldForm
 					name="user_remark"
 					multiline
@@ -223,7 +222,7 @@ export function ExpensesForm() {
 				/>
 			</View>
 			<View style={styles.selectorStyling}>
-				<Text>Receipt No</Text>
+				<Text style={styles.labelText}>Receipt No</Text>
 				<LeoFreshFieldForm
 					name="receipt_no"
 					control={control}
@@ -268,6 +267,8 @@ const styles = StyleSheet.create({
 		borderRadius: 15,
 	},
 	headerText: {
+		fontSize: 16,
+		margin: 10,
 		padding: 6,
 		textAlign: "center",
 	},
@@ -280,5 +281,9 @@ const styles = StyleSheet.create({
 		textAlign: "center",
 		fontWeight: "bold",
 		backgroundColor: appColors.colors.onPrimary,
+	},
+	labelText: {
+		marginHorizontal: 10,
+		marginBottom: -4,
 	},
 });
