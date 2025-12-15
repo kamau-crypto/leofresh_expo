@@ -69,6 +69,10 @@ export const queryKeys = {
 		DETAILS: "SALES_INVOICE_DETAILS" as const,
 		CREATE: "CREATE_SALES_INVOICE" as const,
 	},
+	orders: {
+		PURCHASE_ORDERS: "PURCHASE_ORDERS" as const,
+		MATERIAL_REQUESTS: "MATERIAL_REQUESTS" as const,
+	},
 } as const;
 
 /**
