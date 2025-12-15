@@ -1,11 +1,10 @@
-import { LeoFreshMenuOptions } from "@/components";
 import { appColors, DeliveryNoteList } from "@/constants";
 import { useVehicleStore } from "@/store/vehicle";
 import { formatToLocalCurrency, formatToLocalDate } from "@/utils/format";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Animated, View } from "react-native";
-import { Card, Chip, Icon, IconButton, Text } from "react-native-paper";
+import { Card, Chip, Icon, Text } from "react-native-paper";
 import { useCompileChipStyle, useCompileDeliveryNoteOptions } from "./hooks";
 
 export function DeliveryNoteItem({
@@ -69,7 +68,7 @@ export function DeliveryNoteItem({
 			}}
 		>
 			<Card
-				onPressIn={handleShow}
+				onPress={handleShow}
 				elevation={1}
 				style={{
 					borderRadius: 10,
@@ -86,20 +85,6 @@ export function DeliveryNoteItem({
 						justifyContent: "space-between",
 					}}
 					title={item.customer}
-					right={(props) => (
-						<LeoFreshMenuOptions
-							menuItems={options}
-							visible={visible}
-							closeMenu={() => setVisible((prev) => !prev)}
-							Anchor={() => (
-								<IconButton
-									{...props}
-									icon="dots-vertical"
-									onPress={() => handleShowOptions()}
-								/>
-							)}
-						/>
-					)}
 				/>
 				<Card.Content
 					style={{ display: "flex", flexDirection: "column", rowGap: 10 }}
