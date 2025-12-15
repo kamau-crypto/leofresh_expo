@@ -1,4 +1,4 @@
-import { useLeoFreshTheme, useSnackbar } from "@/components";
+import { LeoFreshFieldForm, useLeoFreshTheme, useSnackbar } from "@/components";
 import { userChangePassword } from "@/hooks/password";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
@@ -87,13 +87,13 @@ export function ChangePassword() {
 			<Text variant="titleLarge" style={{ textAlign: "center" }}>
 				Change Password
 			</Text>
-			<LeoeshFieldForm
+			<LeoFreshFieldForm
 				control={control}
 				labelText="Email"
 				error={errors.email}
 				name="email"
 			/>
-			<LeoreshFieldForm
+			<LeoFreshFieldForm
 				control={control}
 				error={errors.oldPassword}
 				labelText="Old Password"
@@ -133,11 +133,7 @@ export function ChangePassword() {
 				</View>
 			)}
 
-			<Button
-				// loading= {}
-				onPress={handleSubmit(handleChangePassword)}
-				mode="contained"
-			>
+			<Button onPress={handleSubmit(handleChangePassword)} mode="contained">
 				Change Password
 			</Button>
 		</View>
