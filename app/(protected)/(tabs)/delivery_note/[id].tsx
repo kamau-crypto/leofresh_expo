@@ -1,7 +1,7 @@
 import { appColors } from "@/constants";
+import { DeliveryNoteDetailsSheet } from "@/screens/delivery_note";
 import { useLocalSearchParams } from "expo-router";
-import { ScrollView, StyleSheet, View } from "react-native";
-import { Text } from "react-native-paper";
+import { StyleSheet, View } from "react-native";
 
 export default function DeliveryNoteDetails() {
 	const { id } = useLocalSearchParams();
@@ -10,14 +10,7 @@ export default function DeliveryNoteDetails() {
 			<View style={styles.grabberContainer}>
 				<View style={styles.grabber}></View>
 			</View>
-			<ScrollView
-				style={{
-					marginTop: 20,
-					paddingHorizontal: 10,
-				}}
-			>
-				<Text>Delivery Note Details for Delivery Note {id}</Text>
-			</ScrollView>
+			<DeliveryNoteDetailsSheet name={id as string} />
 		</View>
 	);
 }
