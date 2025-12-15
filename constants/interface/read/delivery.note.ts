@@ -15,15 +15,15 @@ export interface DeliveryNoteList {
 export interface GetDeliveryNoteDetails {
 	name: string;
 	owner: string;
-	creation: Date;
-	modified: Date;
+	creation: string;
+	modified: string;
 	modified_by: string;
 	docstatus: number;
 	idx: number;
 	naming_series: string;
 	customer: string;
 	customer_name: string;
-	posting_date: Date;
+	posting_date: string;
 	posting_time: string;
 	set_posting_time: number;
 	company: string;
@@ -68,6 +68,7 @@ export interface GetDeliveryNoteDetails {
 	installation_status: string;
 	per_returned: number;
 	lr_date: string;
+	delivery_signature?: string;
 	po_no: string;
 	amount_eligible_for_commission: number;
 	commission_rate: number;

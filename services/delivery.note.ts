@@ -58,10 +58,12 @@ export class DeliveryNoteService extends FrappeInstance {
 		name,
 		driver_name,
 		vehicle_no,
+		signature,
 	}: {
 		name: string;
 		driver_name: string;
 		vehicle_no: string;
+		signature: string;
 	}) {
 		try {
 			const getDeliveryNote = await this.getDeliverNote({ name });
@@ -78,6 +80,7 @@ export class DeliveryNoteService extends FrappeInstance {
 				posting_time: deliveryNotePostTime,
 				driver_name: driver_name,
 				vehicle_no: vehicle_no,
+				delivery_signature: signature,
 			};
 
 			const updatedDeliveryNote: AxiosResponse<{
