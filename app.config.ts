@@ -83,6 +83,19 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			"expo-font",
 			{
 				fonts: ["./assets/fonts/Quicksand.ttf"],
+				android: {
+					fonts: [
+						{
+							fontFamily: "Quicksand",
+							fontDefinitions: [
+								{
+									path: "./assets/fonts/Quicksand.ttf",
+									weight: 400,
+								},
+							],
+						},
+					],
+				},
 			},
 		],
 		"expo-web-browser",
