@@ -145,13 +145,6 @@ function RootLayoutNav() {
 					fullScreenGestureShadowEnabled: true,
 				}}
 			/>
-			<Stack.Screen
-				name="modal"
-				options={{
-					presentation: "modal",
-					fullScreenGestureShadowEnabled: true,
-				}}
-			/>
 		</Stack>
 	);
 }

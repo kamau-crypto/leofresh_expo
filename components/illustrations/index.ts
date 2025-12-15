@@ -4,4 +4,3 @@ export * from "./ItemNotFound";
 export * from "./NoBanking";
 export * from "./NoInvoice";
 export * from "./NotFound";
-export * from "./WaterTank";

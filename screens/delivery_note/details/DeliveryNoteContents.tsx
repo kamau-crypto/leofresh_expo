@@ -30,17 +30,6 @@ export function DeliveryNoteContents({
 	});
 	const { markasDelivered, isPending } = useUpdateDeliveryNote();
 
-	// const handleSignature = useCallback((signature: string) => {
-	// 	if (!signature) {
-	// 		setError("signature", {
-	// 			type: "manual",
-	// 			message: "Signature cannot be empty",
-	// 		});
-	// 		return;
-	// 	}
-	// 	clearErrors("signature");
-	// 	router.push("/(protected)/(tabs)/delivery_note");
-	// }, []);
 
 	const handleSign = useCallback(async (data: { signature: string }) => {
 		console.log("Submitting signature:", data.signature);
