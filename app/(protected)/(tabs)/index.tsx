@@ -44,7 +44,7 @@ export default function HomeScreen() {
 		// 3. If user is a driver, redirect to driver route
 		if (isDriver) {
 			hasNavigated.current = true;
-			return router.replace("/(protected)/(tabs)/driver");
+			return router.replace("/(protected)/(tabs)/delivery_note");
 		}
 
 		// 4. If user is a fleet manager, stay on this page (no redirect)
