@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Animated, View } from "react-native";
 import { Card, Chip, Icon, Text } from "react-native-paper";
-import { useCompileChipStyle, useCompileDeliveryNoteOptions } from "./hooks";
+import { useCompileChipStyle } from "./hooks";
 
 export function DeliveryNoteItem({
 	item,
@@ -43,17 +43,6 @@ export function DeliveryNoteItem({
 			}),
 		]).start();
 	}, [fadeAnim, translateY, index]);
-
-	const handleShowOptions = () => {
-		setVisible((prev) => !prev);
-	};
-	const { options } = useCompileDeliveryNoteOptions({
-		item,
-		vehicle_no: vehicle?.number_plate ?? "NO NUMBER",
-		hideMenuOption: async (visibility) => {
-			await setVisible(visibility);
-		},
-	});
 
 	const handleShow = () => {
 		router.push(`/delivery_note/${item.name}`);

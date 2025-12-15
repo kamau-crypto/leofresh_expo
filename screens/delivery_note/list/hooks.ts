@@ -1,9 +1,4 @@
-import type { MenuItemProps } from "@/components";
-import type { DeliveryNoteList } from "@/constants";
 import { appColors } from "@/constants/theme";
-import { useUpdateDeliveryNote } from "@/hooks/delivery.note";
-import { useUserStore } from "@/store/user";
-import { useMemo } from "react";
 
 type ChipVariant =
 	| "warning"
@@ -70,7 +65,7 @@ export function useCompileChipStyle({
 		Draft: "warning",
 
 		// Submitted/Active states
-		"To Bill": "info",
+		"To Bill": "warning",
 		Completed: "success",
 		Delivered: "success",
 
@@ -90,47 +85,4 @@ export function useCompileChipStyle({
 
 	// Check if status string has a mapped variant
 	return getChipColors(statusVariantMap[status]);
-}
-
-export function useCompileDeliveryNoteOptions({
-	item,
-	vehicle_no,
-	hideMenuOption,
-}: {
-	item: DeliveryNoteList;
-	vehicle_no: string;
-	hideMenuOption: (visibility: boolean) => void;
-}): { options: MenuItemProps[] } {
-	const { user } = useUserStore();
-
-	const { markasDelivered } = useUpdateDeliveryNote();
-
-	const { options } = useMemo(() => {
-		const options: MenuItemProps[] = [
-			{
-				title: "Mark As Delivered",
-				leadingIcon: "note-check",
-				onPress: async () => {
-					try {
-						await markasDelivered({
-							name: item.name,
-							driver_name: user?.full_name || user?.email || "Guest",
-							vehicle_no: vehicle_no,
-						});
-						hideMenuOption(false);
-					} catch (error) {
-						hideMenuOption(false);
-						// Error is handled in onError callback of useUpdateDeliveryNote
-					}
-				},
-				disabled: item.docstatus === 1 || item.docstatus === 2,
-			},
-		];
-
-		return { options };
-	}, [item, markasDelivered, user, vehicle_no]);
-
-	return {
-		options,
-	};
 }
