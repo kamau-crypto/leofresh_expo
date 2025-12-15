@@ -58,6 +58,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 	const baseFont = {
 		fontFamily: "Quicksand",
 		fontWeight: "700",
+		fontSize: 14,
+		lineHeight: 21,
+		letterSpacing: 0.5,
+		fontStyle: "normal",
 	} as const;
 
 	const baseVariants = configureFonts({ config: baseFont });
