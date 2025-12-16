@@ -4,6 +4,7 @@ import {
 	useProductsToSellStore,
 } from "@/store/products";
 import { useProfileStore } from "@/store/profile";
+import { useUserStore } from "@/store/user";
 import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { useQuery } from "@tanstack/react-query";
@@ -11,6 +12,7 @@ import { useEffect } from "react";
 import { queryKeys } from "./queryKeys";
 // export function
 export function useGetSalesProducts() {
+	const { user } = useUserStore();
 	const { profile } = useProfileStore();
 	const { setItems } = useProductsToSellStore();
 
@@ -21,7 +23,7 @@ export function useGetSalesProducts() {
 			const sellableItems = await products.retrieveSellingItemPrices();
 			return sellableItems;
 		},
-		enabled: !!profile,
+		enabled: !!profile && !!user,
 		refetchOnMount: true,
 	});
 
@@ -35,6 +37,7 @@ export function useGetSalesProducts() {
 export function useGetPurchaseProducts() {
 	const { setItems } = useProductsToPurchaseStore();
 	const { profile } = useProfileStore();
+	const { user } = useUserStore();
 
 	const { data, error, refetch, isLoading } = useQuery({
 		queryKey: [queryKeys.products.PURCHASE, profile?.warehouse_name],
@@ -43,7 +46,7 @@ export function useGetPurchaseProducts() {
 			const sellableItems = await products.retrieveBuyingItemPrices();
 			return sellableItems;
 		},
-		enabled: !!profile,
+		enabled: !!profile && !!user,
 		refetchOnMount: true,
 	});
 
