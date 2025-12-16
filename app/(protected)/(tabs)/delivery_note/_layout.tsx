@@ -11,6 +11,7 @@ export default function DeliveryNoteLayout() {
 				name="[id]"
 				options={{
 					title: "Delivery Note Details",
+					headerShown: false,
 					presentation: "pageSheet",
 					gestureEnabled: false, // Prevent swipe-to-dismiss during signing
 					animation: "slide_from_bottom",
