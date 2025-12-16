@@ -6,7 +6,7 @@ import { SalesInvoice } from "@/services";
 import { useProfileStore } from "@/store/profile";
 import { useResultStore } from "@/store/result";
 import { useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useMemo } from "react";
 import {
 	FlatList,
 	RefreshControl,
@@ -16,10 +16,6 @@ import {
 } from "react-native";
 import { Card, FAB, IconButton, Text } from "react-native-paper";
 import { useGenerateSalesInvMenuItems } from "./list/hooks/hooks";
-import {
-	OrderItemsDialog,
-	SalesInvoiceItemDialog,
-} from "./list/SalesInvoiceItemDialog";
 import { CompileChipStatus } from "./list/StatusChip";
 
 export function SalesPage() {
@@ -153,11 +149,12 @@ function Invoice({
 	order: SalesInvoice;
 	refetch: () => void;
 }) {
+	const router = useRouter();
 	const { theme } = useLeoFreshTheme();
-	const [openItemsModal, setOpenItemsModal] = useState(false);
-	const [invoiceItems, setInvoiceItems] = useState<number>(0);
+	// const [openItemsModal, setOpenItemsModal] = useState(false);
+	// const [invoiceItems, setInvoiceItems] = useState<number>(0);
 	const [visible, setVisible] = React.useState(false);
-	const [invoiceName, setInvoiceName] = useState("");
+	// const [invoiceName, setInvoiceName] = useState("");
 
 	const { options } = useGenerateSalesInvMenuItems({
 		item: items,
@@ -170,15 +167,7 @@ function Invoice({
 	const closeMenu = () => setVisible(false);
 
 	const handleCardPress = useCallback((name: string) => {
-		setInvoiceName(name);
-		setOpenItemsModal((prev) => !prev);
-	}, []);
-
-	const hideItemsDialog = () => {
-		setOpenItemsModal((prev) => !prev);
-	};
-	const setRetrievedItems = useCallback((items: number) => {
-		setInvoiceItems(items);
+		router.push(`/sales/${name}`);
 	}, []);
 
 	return (
@@ -193,10 +182,9 @@ function Invoice({
 				onPress={() => handleCardPress(items.name)}
 				style={{ backgroundColor: theme.colors.primaryContainer }}
 			>
-				{/* <Card.Actions style={{ position: "absolute", right: 0 }}></Card.Actions> */}
 				<Card.Title
 					title={items.name}
-					titleStyle={{ fontWeight: "bold", fontSize: 16 }}
+					titleStyle={{ fontWeight: "bold" }}
 					right={(props) => (
 						<LeoFreshMenuOptions
 							menuItems={options}
@@ -213,10 +201,12 @@ function Invoice({
 					)}
 				/>
 				<Card.Content
-					style={{ display: "flex", flexDirection: "column", rowGap: 10 }}
+					style={{ display: "flex", flexDirection: "column", rowGap: 5 }}
 				>
 					<View style={styles.cardItems}>
-						<Text style={{ fontWeight: "bold" }}>{items.customer}</Text>
+						<Text style={{ fontWeight: "bold" }}>
+							{items.customer ?? items.cost_center}
+						</Text>
 						<Text style={{ fontWeight: "bold" }}>{items.company}</Text>
 					</View>
 					<Text style={{ fontWeight: "bold", marginTop: 10 }}>
@@ -229,22 +219,6 @@ function Invoice({
 					<CompileChipStatus status={items.status} />
 				</Card.Content>
 			</Card>
-			<OrderItemsDialog
-				Component={() => (
-					<SalesInvoiceItemDialog
-						inv_name={invoiceName}
-						invoiceItems={setRetrievedItems}
-					/>
-				)}
-				hideDialog={hideItemsDialog}
-				visible={openItemsModal}
-				style={{
-					minHeight: "50%",
-					paddingHorizontal: 10,
-					paddingVertical: 20,
-					height: `${invoiceItems * 5 + 50}%`,
-				}}
-			/>
 		</View>
 	);
 }

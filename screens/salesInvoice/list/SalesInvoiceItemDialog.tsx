@@ -14,40 +14,11 @@ import {
 	Text,
 } from "react-native-paper";
 
-export function SalesInvoiceItemDialog({
-	inv_name,
-	invoiceItems,
-}: {
-	inv_name: string;
-	invoiceItems: (items: number) => void;
-}) {
-	// const [invItems, setInvItems] = useState<CreatedSalesInvoice | undefined>(
-	// 	undefined
-	// );
-
-	// const salesInv = new SalesInvoice({ docType: "Sales Invoice" });
-
-	// useEffect(() => {
-	// 	const retrieveInvDetails = async () => {
-	// 		if (inv_name.length > 1) {
-	// 			const invDetails = await salesInv.retrieveSalesInvoice({
-	// 				name: inv_name,
-	// 			});
-	// 			if (invDetails) {
-	// 				setInvItems(invDetails);
-	// 				invoiceItems(invDetails.items.length);
-	// 			}
-	// 		}
-	// 	};
-
-	// 	retrieveInvDetails();
-	// }, [inv_name]);
-
+export function SalesInvoiceItemDetails({ inv_name }: { inv_name: string }) {
 	const { salesInvoice, isLoading } = useGetSalesInvoice({ inv_name });
 
 	const invItems = useMemo(() => {
 		if (!salesInvoice) return undefined;
-		invoiceItems(salesInvoice.items.length);
 		return salesInvoice;
 	}, [salesInvoice]);
 
@@ -60,9 +31,9 @@ export function SalesInvoiceItemDialog({
 	}
 
 	return (
-		<ScrollView contentContainerStyle={{ flex: 1, width: "100%" }}>
+		<ScrollView contentContainerStyle={{ flex: 1, width: "100%", padding: 20 }}>
 			<Text style={{ textAlign: "center" }} variant="titleMedium">
-				SALES INVOICE DETAILS
+				Sales Invoice {invItems.name}
 			</Text>
 			<View
 				style={{
@@ -95,7 +66,7 @@ export function SalesInvoiceItemDialog({
 				<CustomChip
 					text={`Mpesa : ${formatToLocalCurrency(invItems.mpesa_amount)}`}
 				/>
-			<CustomChip
+				<CustomChip
 					text={` Cash : ${formatToLocalCurrency(invItems.cash_amount)} `}
 				/>
 				<Divider style={{ height: 4 }} />
