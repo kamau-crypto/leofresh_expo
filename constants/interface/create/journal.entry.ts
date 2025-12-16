@@ -9,7 +9,7 @@ export interface CreateJournalEntry {
 }
 
 export interface JournalAccounts {
-	account: string;
+	account?: string;
 	cost_center?: string;
 	project?: string;
 	debit_in_account_currency?: number;
