@@ -11,7 +11,7 @@ type ChipVariant =
 	| "default"
 	| "primary";
 
-function LeoFreshChip({
+export function LeoFreshChip({
 	text,
 	variant = "primary",
 }: {

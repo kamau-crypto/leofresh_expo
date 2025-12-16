@@ -8,4 +8,5 @@ export * from "./LeoFreshMenuOptions";
 export * from "./LeoFreshModalHeader";
 export * from "./LeoFreshPicker";
 export * from "./LeoFreshPickerForm";
+export * from "./LeoFreshPickerFormWithSearch";
 export * from "./LeoFreshSelectorWSearch";
