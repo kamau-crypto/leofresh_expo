@@ -35,7 +35,7 @@ export default function login() {
 					Login to Leofresh
 				</Text>
 			</View>
-			<Animated.View style={{ flex: 1, width: "100%", paddingBottom: 20 }}>
+			<Animated.View style={{ flex: 1, width: "100%", marginBottom: 40 }}>
 				<ScrollView
 					contentContainerStyle={{
 						...styles.container,
