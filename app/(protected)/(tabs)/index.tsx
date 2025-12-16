@@ -1,18 +1,11 @@
-import { ScrollView, StyleSheet } from "react-native";
-
-import { appColors } from "@/constants";
-import { Tanks } from "@/screens/home";
 import { useProfileStore } from "@/store/profile";
 
-import { ShopDetails } from "@/screens/home/Shop";
-import { StockLevels } from "@/screens/home/StockLevels";
+import { ShopPage } from "@/screens/home/ShopPage";
 import { useUserStore } from "@/store/user";
-import { useHeaderHeight } from "@react-navigation/elements";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useRef } from "react";
 
 export default function HomeScreen() {
-	const top = useHeaderHeight();
 	const { profile } = useProfileStore();
 	const { user } = useUserStore();
 
@@ -56,41 +49,9 @@ export default function HomeScreen() {
 		// (Users without profile are already redirected in step 1)
 	});
 
-	return (
-		<ScrollView
-			contentContainerStyle={{
-				paddingTop: top,
-				...styles.container,
-				paddingBottom: 10,
-			}}
-		>
-			<ShopDetails />
-			<Tanks />
-			<StockLevels />
-		</ScrollView>
-	);
-}
+	if (!user) {
+		return router.replace("/login");
+	}
 
-const styles = StyleSheet.create({
-	container: {
-		width: "100%",
-		alignItems: "center",
-		display: "flex",
-		flexDirection: "column",
-		justifyContent: "center",
-		rowGap: 20,
-	},
-	title: {
-		fontSize: 20,
-		fontWeight: "bold",
-		padding: 10,
-		textAlign: "center",
-	},
-	card: {
-		width: "80%",
-		borderRadius: 10,
-		padding: 4,
-		alignContent: "center",
-		backgroundColor: appColors.colors.surfaceVariant,
-	},
-});
+	return <ShopPage />;
+}

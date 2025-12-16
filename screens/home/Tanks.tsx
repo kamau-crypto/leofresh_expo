@@ -122,7 +122,10 @@ export function Tanks() {
 						<Text variant="bodyMedium" style={styles.description}>
 							Tank{tankDetails[0].tank_num > 1 ? "s" : null} Capacity (in Ltrs)
 						</Text>
-						<Text style={styles.text} variant="headlineSmall">
+						<Text
+							style={{ ...styles.text, paddingTop: 10 }}
+							variant="headlineSmall"
+						>
 							{(tankReading[0].volume ?? 0) * (tankDetails[0].tank_num ?? 0)}
 						</Text>
 					</View>
@@ -149,6 +152,7 @@ const styles = StyleSheet.create({
 	reading: {
 		display: "flex",
 		width: "100%",
+		marginTop: 6,
 		flexDirection: "column",
 		gap: 3,
 	},

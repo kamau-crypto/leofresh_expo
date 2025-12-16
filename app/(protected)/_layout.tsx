@@ -17,7 +17,7 @@ export default function ProtectedLayout() {
 		<Stack
 			screenOptions={{
 				headerShown: false,
-				headerTransparent: true,
+				headerTransparent: false,
 				statusBarHidden: false,
 				header: () => (
 					<View style={{ paddingTop: top }}>
@@ -28,7 +28,12 @@ export default function ProtectedLayout() {
 		>
 			<Stack.Screen
 				name="(tabs)"
-				options={{ headerShown: true, fullScreenGestureShadowEnabled: true }}
+				options={{
+					headerShown: true,
+					fullScreenGestureShadowEnabled: true,
+					statusBarStyle: "auto",
+					statusBarAnimation: "fade",
+				}}
 			/>
 			<Stack.Screen
 				name="add-expense"
