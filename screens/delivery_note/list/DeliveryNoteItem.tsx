@@ -4,7 +4,8 @@ import { formatToLocalCurrency, formatToLocalDate } from "@/utils/format";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Animated, View } from "react-native";
-import { Card, Chip, Icon, Text } from "react-native-paper";
+import { Card, Icon, Text } from "react-native-paper";
+import { DeliveryNoteChip } from "./DeliveryNoteChip";
 import { useCompileChipStyle } from "./hooks";
 
 export function DeliveryNoteItem({
@@ -114,12 +115,7 @@ export function DeliveryNoteItem({
 								{formatToLocalDate(item.modified)}
 							</Text>
 						</View>
-						<Chip
-							textStyle={textStyle}
-							style={{ backgroundColor, borderRadius: 20 }}
-						>
-							{item.status}
-						</Chip>
+						<DeliveryNoteChip text={item.status} />
 					</View>
 				</Card.Content>
 			</Card>
