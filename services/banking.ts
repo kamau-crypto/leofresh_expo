@@ -28,7 +28,6 @@ interface FrappeErrorResponse {
 	};
 }
 
-//purchase Invoice that was was not paid alongside all its corresponding details..
 export class Banking extends FrappeInstance {
 	private bankingInstance: AxiosInstance;
 	private docType: string;
@@ -39,7 +38,7 @@ export class Banking extends FrappeInstance {
 	}
 
 	//
-	//To make a payment, create, and submit a payment Entry. //Alternatively
+	// To make a payment, create, and submit a payment Entry. // Alternatively
 
 	async createPaymentEntry({ data }: { data: CreatePaymentEntry }) {
 		try {
@@ -89,25 +88,6 @@ export class Banking extends FrappeInstance {
 			});
 		}
 	}
-
-	// async retrieveNamingSeries() {
-	// 	try {
-	// 		const naming_series: AxiosResponse<{
-	// 			data: { naming_series: string };
-	// 		}> = await this.bankingInstance.get(this.docType, {
-	// 			params: {
-	// 				fields: JSON.stringify(["naming_series"]),
-	// 				limit: 1,
-	// 			},
-	// 		});
-	// 		console.log("Naming Series", naming_series);
-	// 		return { naming_series: naming_series.data.data[0].naming_series };
-	// 	} catch (e: any) {
-	// 		throw LeofreshError.notify({
-	// 			message: "Payment Entry Naming series not found",
-	// 		});
-	// 	}
-	// }
 
 	async retrieveCompanyBankAccounts({ company }: { company: string }) {
 		try {
