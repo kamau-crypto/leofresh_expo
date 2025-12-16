@@ -73,6 +73,12 @@ export const queryKeys = {
 		PURCHASE_ORDERS: "PURCHASE_ORDERS" as const,
 		MATERIAL_REQUESTS: "MATERIAL_REQUESTS" as const,
 	},
+	bank: {
+		BANK_ACCOUNTS: "BANK_ACCOUNTS" as const,
+	},
+	account: {
+		VAT_ACCOUNT: "VAT_ACCOUNT" as const,
+	},
 } as const;
 
 /**
@@ -94,6 +100,9 @@ export const mutationKeys = {
 	stock: {
 		CREATE_TRANSFER: "CREATE_STOCK_TRANSFER" as const,
 		CREATE_RECONCILIATION: "CREATE_STOCK_RECONCILIATION" as const,
+	},
+	bank: {
+		CREATE_BANKING: "CREATE_BANKING" as const,
 	},
 } as const;
 
