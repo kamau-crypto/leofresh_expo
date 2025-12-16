@@ -46,11 +46,7 @@ export class LeofreshError extends Error {
 		action?: SnackBarActionProps;
 	}): void {
 		queueMicrotask(() => {
-			try {
-				showSnackBar({ message, action });
-			} catch (err) {
-				console.error("Snackbar display failed:", err);
-			}
+			showSnackBar({ message, action });
 		});
 	}
 }
