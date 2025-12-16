@@ -1,4 +1,5 @@
 import { LeoFreshFieldForm, LeoFreshPickerFormField } from "@/components";
+import { LeoFreshPickerSearchFormField } from "@/components/Leofresh/LeoFreshPickerFormWithSearch";
 import { CreateStockMovementEntry } from "@/constants";
 import { useNamingSeries } from "@/hooks/naming_series";
 import { useCreateStockTransfer } from "@/hooks/useStockQueries";
@@ -53,6 +54,7 @@ export function Movement() {
 			const mvmntWarehouses = warehouses.map((wh) => ({
 				label: wh.name,
 				value: wh.name,
+				_id: wh.name,
 			}));
 			//remove the current's shop warehouse
 			const toWhs = mvmntWarehouses.filter(
@@ -148,11 +150,20 @@ export function Movement() {
 			<View style={styles.inputMiddle}>
 				<Text> Target Warehouse </Text>
 				<Text variant="labelMedium">Where the items are moving to</Text>
-				<LeoFreshPickerFormField
+				<LeoFreshPickerSearchFormField
 					control={control}
-					error={errors.target}
-					items={toWhs}
 					name="target"
+					label=""
+					multiEnable={false}
+					value={getValues("target")}
+					error={errors.target}
+					defaultValue={defaultValues.target}
+					searchText="Search warehouse"
+					setValue={setValue}
+					arrayList={toWhs}
+					selectedArrayList={
+						toWhs.filter((wh) => wh.value === watchTargetWarehouse) || []
+					}
 				/>
 			</View>
 			<View style={styles.inputMiddle}>
