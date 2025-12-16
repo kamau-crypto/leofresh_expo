@@ -12,41 +12,6 @@ export interface LeoFreshPickerWithSearchProps extends PaperSelectProps {
 	setValue?: (item: SelectedItem) => void;
 }
 
-// const [gender, setGender] = useState({
-// 	value: "",
-// 	list: [
-// 		{ _id: "1", value: "MALE" },
-// 		{ _id: "2", value: "FEMALE" },
-// 		{ _id: "3", value: "OTHERS", disabled: true },
-// 	],
-// 	selectedList: [],
-// 	error: "A choice must be set",
-// });
-// const [colors, setColors] = useState({
-// 	value: "",
-// 	list: [
-// 		{ _id: "1", value: "BLUE" },
-// 		{ _id: "2", value: "RED" },
-// 		{ _id: "3", value: "GREEN" },
-// 		{ _id: "4", value: "YELLOW" },
-// 		{ _id: "5", value: "BROWN" },
-// 		{ _id: "6", value: "BLACK" },
-// 		{ _id: "7", value: "WHITE" },
-// 		{ _id: "8", value: "CYAN" },
-// 	],
-// 	selectedList: [], //THe Updated array once a value is selected.
-// 	error: "", //The error to show upon start up of the application.
-// });
-//onSelection function pattern
-// (value: any) => {
-// 	setColors({
-// 		...colors,
-// 		value: value.text,
-// 		selectedList: value.selectedList,
-// 		error: "",
-// 	});
-// };
-
 export function LeoFreshSelectorWSearch({
 	arrayList,
 	errorText,
