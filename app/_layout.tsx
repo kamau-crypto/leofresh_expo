@@ -1,4 +1,5 @@
 import { SessionProvider, ThemeProvider, useLeoFreshTheme } from "@/components";
+import * as Sentry from "@sentry/react-native";
 import {
 	focusManager,
 	QueryClient,
@@ -12,6 +13,24 @@ import { AppState, AppStateStatus, Platform } from "react-native";
 import { PaperProvider } from "react-native-paper";
 import { registerTranslation } from "react-native-paper-dates";
 import { SnackBarProvider } from "../components/context/SnackBarContext";
+
+Sentry.init({
+	dsn: "https://44ec5e9f6c0a44f5c88180561313a4d9@o4510543744925696.ingest.de.sentry.io/4510543781363792",
+
+	// Adds more context data to events (IP address, cookies, user, etc.)
+	// For more information, visit: https://docs.sentry.io/platforms/react-native/data-management/data-collected/
+	sendDefaultPii: true,
+
+	// Enable Logs
+	enableLogs: true,
+	// Configure Session Replay
+	replaysSessionSampleRate: 0.1,
+	replaysOnErrorSampleRate: 1,
+	integrations: [Sentry.mobileReplayIntegration()],
+
+	// uncomment the line below to enable Spotlight (https://spotlightjs.com)
+	// spotlight: __DEV__,
+});
 
 export {
 	// Catch any errors thrown by the Layout component.
@@ -38,7 +57,7 @@ useEffect(() => {
 	return () => subscription.remove();
 }, []);
 
-export default function RootLayout() {
+export default Sentry.wrap(function RootLayout() {
 	const [loaded, error] = useFonts({
 		Quicksand: require("../assets/fonts/Quicksand.ttf"),
 	});
@@ -85,7 +104,7 @@ export default function RootLayout() {
 			<ThemedApp />
 		</ThemeProvider>
 	);
-}
+});
 
 function ThemedApp() {
 	const { theme } = useLeoFreshTheme();
