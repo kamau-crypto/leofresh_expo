@@ -31,7 +31,6 @@ export function DeliveryNoteContents({
 	const { markasDelivered, isPending } = useUpdateDeliveryNote();
 
 	const handleSign = useCallback(async (data: { signature: string }) => {
-		console.log("Submitting signature:", data.signature);
 		await markasDelivered({
 			name: delivery_data.name,
 			driver_name:
@@ -76,6 +75,7 @@ export function DeliveryNoteContents({
 									<Text style={styles.itemName}>{item.item_name}</Text>
 								</View>
 								<Text style={styles.itemQty}>{item.qty}</Text>
+								<View style={{ width: 4 }}></View>
 								<Text style={styles.itemQty}>
 									{item.qty > 1 ? item.uom + "s" : item.uom}
 								</Text>
@@ -83,13 +83,6 @@ export function DeliveryNoteContents({
 						))}
 
 						<View style={styles.divider} />
-
-						<View style={styles.totalRow}>
-							<Text style={styles.totalLabel}>Grand Total</Text>
-							<Text style={styles.totalValue}>
-								{delivery_data.currency} {delivery_data.total}
-							</Text>
-						</View>
 					</View>
 					<DeliveryNoteSignatureWrapper
 						setError={setError}

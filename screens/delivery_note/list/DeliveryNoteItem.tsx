@@ -1,12 +1,10 @@
 import { appColors, DeliveryNoteList } from "@/constants";
-import { useVehicleStore } from "@/store/vehicle";
-import { formatToLocalCurrency, formatToLocalDate } from "@/utils/format";
+import { formatToLocalDate } from "@/utils/format";
 import { useRouter } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Animated, View } from "react-native";
 import { Card, Icon, Text } from "react-native-paper";
 import { DeliveryNoteChip } from "./DeliveryNoteChip";
-import { useCompileChipStyle } from "./hooks";
 
 export function DeliveryNoteItem({
 	item,
@@ -15,11 +13,6 @@ export function DeliveryNoteItem({
 	item: DeliveryNoteList;
 	index: number;
 }) {
-	const { backgroundColor, textStyle } = useCompileChipStyle({
-		status: item.status,
-	});
-	const [visible, setVisible] = useState(false);
-	const { vehicle } = useVehicleStore();
 	const router = useRouter();
 
 	// Animation state
@@ -93,9 +86,6 @@ export function DeliveryNoteItem({
 							{item.total_qty > 1
 								? `${item.total_qty} items`
 								: `${item.total_qty} item`}
-						</Text>
-						<Text variant="bodyMedium">
-							{formatToLocalCurrency(item.net_total ?? 0)}
 						</Text>
 					</View>
 					<View

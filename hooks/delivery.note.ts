@@ -24,7 +24,6 @@ export function useListDeliverNotes({ filters }: { filters?: string[][] }) {
 						"cost_center",
 						"docstatus",
 						"total_qty",
-						"net_total",
 						"set_warehouse",
 						"modified",
 						"delivery_signature",

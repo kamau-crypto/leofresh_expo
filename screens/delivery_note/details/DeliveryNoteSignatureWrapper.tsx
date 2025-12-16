@@ -90,7 +90,7 @@ export function DeliveryNoteSignatureWrapper({
 const styles = StyleSheet.create({
 	image_container: {
 		minWidth: 300,
-		height: 150,
+		height: 180,
 		display: "flex",
 		flexDirection: "column",
 		justifyContent: "center",
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
 	},
 	image: {
 		width: 300,
-		height: 180,
+		height: 200,
 		paddingBottom: 20,
 	},
 	info_message: {
