@@ -7,14 +7,35 @@ import { router } from "expo-router";
 import { getItem } from "expo-secure-store";
 import { Alert, Platform } from "react-native";
 
+interface ErrorQueueItem {
+	status: number;
+	message: string;
+	timestamp: number;
+}
+
+interface RedirectInfo {
+	promise: Promise<void>;
+	resolve: () => void;
+	isCreating: boolean; // Lock flag
+}
+
 export class FrappeInstance {
 	private request_token?: string;
 	private mainClient: AxiosInstance;
 	private buyingClient: AxiosInstance;
 	private sellingClient: AxiosInstance;
-	private isAlertOpened: boolean = false;
-	private lastAlertTime: number = 0;
-	private readonly ALERT_DEBOUNCE_MS = 1000; // Prevent alerts within 1 second of each other
+
+	// Error queue management - store only unique status codes
+	private errorQueue: Map<number, ErrorQueueItem> = new Map();
+	private errorProcessTimeout: ReturnType<typeof setTimeout> | null = null;
+	private readonly ERROR_BATCH_DELAY_MS = 3000; // Wait 3 seconds to batch errors
+	private processingErrors: boolean = false;
+
+	// Track active redirect promises by status code with creation lock
+	private redirectPromises: Map<number, RedirectInfo> = new Map();
+
+	// Lock to prevent simultaneous promise creation
+	private creationLocks: Set<number> = new Set();
 
 	constructor() {
 		// Initialize clients first, then set up token
@@ -64,24 +85,204 @@ export class FrappeInstance {
 		// Response interceptor - handles errors globally
 		client.interceptors.response.use(
 			(response) => response,
-			(error: AxiosError) => {
+			async (error: AxiosError) => {
 				const status = error.response?.status;
 
-				// For auth errors, redirect and throw special AuthenticationError
+				if (!status) {
+					// Network error - handle separately
+					this.handleApiError(error);
+					return Promise.reject(error);
+				}
+
+				// For auth errors, use queue-based handling with lock
 				if (status === 401 || status === 403) {
-					this.redirectToLogin("Authentication failed. Please login again.");
-					// return Promise.reject(
-					// 	new AuthenticationError("Authentication required")
-					// );
+					await this.handleAuthError(
+						status,
+						"Authentication failed. Please login again."
+					);
+					return Promise.reject(error);
 				}
 
 				// For other errors, handle normally
 				this.handleApiError(error);
-				// return Promise.reject(error);
+				return Promise.reject(error);
 			}
 		);
 
 		return client;
+	}
+
+	/**
+	 * Handle authentication error with proper locking mechanism
+	 */
+	private async handleAuthError(
+		status: number,
+		message: string
+	): Promise<void> {
+		// Check if there's already a redirect info for this status
+		let redirectInfo = this.redirectPromises.get(status);
+
+		if (redirectInfo) {
+			// Promise already exists, wait for it
+			console.log(
+				`⏳ Waiting for existing ${status} redirect (${this.redirectPromises.size} active)`
+			);
+			await redirectInfo.promise;
+			return;
+		}
+
+		// Check if another interceptor is currently creating the promise
+		if (this.creationLocks.has(status)) {
+			// Wait a tiny bit and check again (another interceptor is creating it)
+			console.log(`🔒 Lock detected for ${status}, waiting...`);
+			await new Promise((resolve) => setTimeout(resolve, 10));
+
+			// Check again after the wait
+			redirectInfo = this.redirectPromises.get(status);
+			if (redirectInfo) {
+				console.log(`⏳ Found ${status} redirect after lock wait`);
+				await redirectInfo.promise;
+				return;
+			}
+		}
+
+		// Acquire lock
+		this.creationLocks.add(status);
+
+		try {
+			// Double-check after acquiring lock (another thread might have created it)
+			redirectInfo = this.redirectPromises.get(status);
+			if (redirectInfo) {
+				console.log(`⏳ Double-check: ${status} redirect already exists`);
+				await redirectInfo.promise;
+				return;
+			}
+
+			// Create the promise - we're the first one
+			console.log(`📥 Creating new redirect promise for ${status}`);
+
+			let resolveRedirect!: () => void;
+			const redirectPromise = new Promise<void>((resolve) => {
+				resolveRedirect = resolve;
+			});
+
+			const newRedirectInfo: RedirectInfo = {
+				promise: redirectPromise,
+				resolve: resolveRedirect,
+				isCreating: false,
+			};
+
+			// Store it immediately
+			this.redirectPromises.set(status, newRedirectInfo);
+
+			// Queue the error for display (only once)
+			this.queueAuthError(status, message);
+
+			// Wait for resolution
+			await redirectPromise;
+		} finally {
+			// Release lock
+			this.creationLocks.delete(status);
+		}
+	}
+
+	/**
+	 * Queue an authentication error for display (non-async, just queues)
+	 */
+	private queueAuthError(status: number, message: string): void {
+		// Only add error to queue if this status code isn't already queued
+		if (!this.errorQueue.has(status)) {
+			this.errorQueue.set(status, {
+				status,
+				message,
+				timestamp: Date.now(),
+			});
+			console.log(
+				`📥 Queued error ${status} for display (Unique errors: ${this.errorQueue.size})`
+			);
+
+			// Clear existing timeout and set new one
+			if (this.errorProcessTimeout) {
+				clearTimeout(this.errorProcessTimeout);
+			}
+
+			// Process errors after a delay to batch them
+			this.errorProcessTimeout = setTimeout(() => {
+				this.processErrorQueue();
+			}, this.ERROR_BATCH_DELAY_MS);
+		}
+	}
+
+	/**
+	 * Process all queued errors and show ONE alert per unique status code
+	 */
+	private processErrorQueue(): void {
+		if (this.errorQueue.size === 0 || this.processingErrors) {
+			return;
+		}
+
+		this.processingErrors = true;
+		console.log(`🔄 Processing ${this.errorQueue.size} unique error code(s)`);
+
+		// Get all unique errors from the Map
+		const errorsToProcess = Array.from(this.errorQueue.values());
+
+		// Clear the queue
+		this.errorQueue.clear();
+
+		// Show ONE alert per unique status code
+		errorsToProcess.forEach((error) => {
+			console.log(`🚨 Showing alert for status ${error.status}`);
+			this.showAuthAlert(error.status, error.message);
+		});
+
+		this.processingErrors = false;
+	}
+
+	/**
+	 * Show authentication alert and handle redirect
+	 */
+	private showAuthAlert(status: number, message: string): void {
+		if (Platform.OS === "android") {
+			Alert.alert(
+				"Authentication Error",
+				message,
+				[
+					{
+						text: "Login",
+						onPress: () => {
+							console.log(`✅ User clicked Login for status ${status}`);
+							this.cleanupAuthError(status);
+							router.replace("/login");
+						},
+						isPreferred: true,
+					},
+				],
+				{
+					cancelable: false,
+					userInterfaceStyle: "unspecified",
+				}
+			);
+		} else {
+			// For iOS/web, just redirect immediately
+			console.log(`✅ Redirecting to login (iOS/Web) for status ${status}`);
+			this.cleanupAuthError(status);
+			router.replace("/login");
+		}
+	}
+
+	/**
+	 * Cleanup after handling an auth error
+	 */
+	private cleanupAuthError(status: number): void {
+		const redirectInfo = this.redirectPromises.get(status);
+		if (redirectInfo) {
+			// Resolve the promise to unblock all waiting requests
+			redirectInfo.resolve();
+			// Remove from map
+			this.redirectPromises.delete(status);
+			console.log(`🧹 Cleaned up status ${status}`);
+		}
 	}
 
 	/**
@@ -111,7 +312,7 @@ export class FrappeInstance {
 	private showPlatformError(message: string) {
 		// Add iOS/web specific error handling here if needed
 		// For now, we could throw a custom error or use a cross-platform solution
-		throw LeofreshError.notify({ message });
+		LeofreshError.notify({ message });
 	}
 
 	/**
@@ -125,55 +326,16 @@ export class FrappeInstance {
 	}
 
 	/**
-	 * Redirect to login with optional message. THis is useful for status codes 401 and 403
-	 */
-	private redirectToLogin(
-		message: string = "Cannot proceed with the action. Login and try again"
-	) {
-		if (Platform.OS === "android") {
-			// Check if alert is already open OR if we're within debounce period
-			const now = Date.now();
-			if (
-				this.isAlertOpened ||
-				now - this.lastAlertTime < this.ALERT_DEBOUNCE_MS
-			) {
-				return;
-			}
-
-			this.isAlertOpened = true;
-			this.lastAlertTime = now;
-
-			Alert.alert(
-				"Authentication Error",
-				message,
-				[
-					{
-						text: "Login",
-						onPress: () => {
-							this.isAlertOpened = false;
-							router.replace("/login");
-						},
-						isPreferred: true,
-					},
-				],
-				{
-					cancelable: false,
-					userInterfaceStyle: "unspecified",
-				}
-			);
-		} else {
-			// For iOS/web, just redirect immediately
-			router.replace("/login");
-		}
-	}
-
-	/**
 	 * Initialize token from storage
 	 */
 	private async initializeToken() {
 		const token = this.getTokenFromStorage();
 		if (!token) {
-			this.redirectToLogin();
+			// Direct redirect without queuing on initialization
+			this.showAuthAlert(
+				401,
+				"Cannot proceed with the action. Login and try again"
+			);
 			return;
 		}
 		this.request_token = token;
@@ -184,7 +346,23 @@ export class FrappeInstance {
 	 */
 	public setToken(token: string) {
 		this.request_token = token;
-		// Token will be automatically added by interceptors on next request
+		// Reset all error tracking when new token is set
+		this.errorQueue.clear();
+		this.processingErrors = false;
+
+		// Resolve all pending redirects
+		this.redirectPromises.forEach((redirectInfo) => {
+			redirectInfo.resolve();
+		});
+		this.redirectPromises.clear();
+		this.creationLocks.clear();
+
+		if (this.errorProcessTimeout) {
+			clearTimeout(this.errorProcessTimeout);
+			this.errorProcessTimeout = null;
+		}
+
+		console.log("🔄 Token updated, all redirects cleared");
 	}
 
 	/**
@@ -192,7 +370,7 @@ export class FrappeInstance {
 	 */
 	public clearToken() {
 		this.request_token = undefined;
-		this.redirectToLogin("Session expired. Please login again.");
+		this.showAuthAlert(401, "Session expired. Please login again.");
 	}
 
 	// Public API methods using the configured clients
@@ -226,7 +404,7 @@ export class FrappeInstance {
 				}
 			);
 		} catch (error) {
-			throw LeofreshError.notify({
+			LeofreshError.notify({
 				message:
 					"Failed to submit " +
 					doc.doctype +
@@ -235,6 +413,7 @@ export class FrappeInstance {
 					" " +
 					extractFrappeErrorMessage(error),
 			});
+			throw error;
 		}
 	}
 
@@ -256,7 +435,7 @@ export class FrappeInstance {
 				});
 			return response.data.message;
 		} catch (error) {
-			throw LeofreshError.notify({
+			LeofreshError.notify({
 				message:
 					"Failed to cancel " +
 					doctype +
@@ -265,6 +444,7 @@ export class FrappeInstance {
 					" " +
 					extractFrappeErrorMessage(error),
 			});
+			throw error;
 		}
 	}
 
@@ -283,9 +463,10 @@ export class FrappeInstance {
 
 			return response.data.message.data;
 		} catch (error: any) {
-			throw LeofreshError.notify({
+			LeofreshError.notify({
 				message: error.message || "Failed to retrieve warehouses",
 			});
+			throw error;
 		}
 	}
 
@@ -309,9 +490,10 @@ export class FrappeInstance {
 				);
 			return response.data.message;
 		} catch (error) {
-			throw LeofreshError.notify({
+			LeofreshError.notify({
 				message: "Could not get Purchase Invoice data",
 			});
+			throw error;
 		}
 	}
 }
