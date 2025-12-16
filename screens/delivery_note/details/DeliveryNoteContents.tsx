@@ -30,7 +30,6 @@ export function DeliveryNoteContents({
 	});
 	const { markasDelivered, isPending } = useUpdateDeliveryNote();
 
-
 	const handleSign = useCallback(async (data: { signature: string }) => {
 		console.log("Submitting signature:", data.signature);
 		await markasDelivered({
@@ -76,8 +75,10 @@ export function DeliveryNoteContents({
 								<View style={{ flex: 1 }}>
 									<Text style={styles.itemName}>{item.item_name}</Text>
 								</View>
-								<Text style={styles.itemQty}>x{item.qty}</Text>
-								<Text style={styles.itemPrice}>{item.net_amount}</Text>
+								<Text style={styles.itemQty}>{item.qty}</Text>
+								<Text style={styles.itemQty}>
+									{item.qty > 1 ? item.uom + "s" : item.uom}
+								</Text>
 							</View>
 						))}
 
@@ -216,7 +217,8 @@ const styles = StyleSheet.create({
 		fontSize: 14,
 		color: "#64748B",
 		fontWeight: "600",
-		width: 40,
+		minWidth: 10,
+		maxWidth: 60,
 		textAlign: "center",
 	},
 	itemPrice: {
