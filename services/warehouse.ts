@@ -28,7 +28,7 @@ export class Warehouse extends FrappeInstance {
 				await this.warehouseInstance.get(this.DocType, {
 					params: {
 						fields: JSON.stringify(["name", "is_group", "parent_warehouse"]),
-						limit_page_length: page_length,
+						limit_page_length: page_length * 5,
 					},
 				});
 			return whses.data.data;
@@ -71,6 +71,7 @@ export class Warehouse extends FrappeInstance {
 		page_length: number;
 		customer: string;
 	}) {
+		// [ ] Fix this to show all warehouses
 		try {
 			const warehouseSimilarity = customer.replace(/\w+/, "");
 			const warehouses: AxiosResponse<IWarehouse> =
