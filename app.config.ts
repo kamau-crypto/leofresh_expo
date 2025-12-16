@@ -99,6 +99,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			},
 		],
 		"expo-web-browser",
+		[
+			"@sentry/react-native/expo",
+			{
+				organization: "kitan",
+				project: "leofresh-expo",
+				url: "https://sentry.io/",
+			},
+		],
 	],
 	experiments: {
 		typedRoutes: true,
@@ -115,5 +123,5 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	owner: "kamaupeter343",
 	runtimeVersion: {
 		policy: "appVersion",
-	},
+	}
 });
