@@ -78,9 +78,10 @@ export class LeofreshError extends Error {
 
 			// Capture to Sentry if enabled
 			if (captureInSentry) {
-				if (error) {
+				const errorToCapture = error || new Error(message);
+				if (errorToCapture instanceof Error) {
 					// If an error object is provided, capture as exception
-					captureException(error, {
+					captureException(errorToCapture, {
 						level: sentryContext?.level || "error",
 						tags: sentryContext?.tags,
 						extra: {
