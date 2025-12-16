@@ -25,6 +25,7 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 		value: string;
 		list: ListItem[];
 		selectedList: ListItem[];
+		_id: string;
 		error: string;
 	}>({
 		value: "",
@@ -35,6 +36,7 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 				value: `${profile && profile.company} Shops will be displayed here`,
 			},
 		],
+		_id: "",
 		selectedList: [],
 	});
 
@@ -72,6 +74,7 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 						value: profile?.customer ?? "",
 					},
 				],
+				_id: profile?.customer ?? "",
 				error: "Pick a shop to oversee to proceed",
 			});
 		}
