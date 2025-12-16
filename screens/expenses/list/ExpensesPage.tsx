@@ -44,15 +44,7 @@ function CreateExpenseFab() {
 }
 
 function ExpensesFlatList() {
-	// const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
-	// const [fetchTrigger, setFetchTrigger] = useState(0);
-	// const refetch = useCallback(() => {
-	// 	setIsRefreshing(true);
-	// 	setFetchTrigger((prevTriggeer) => prevTriggeer + 1);
-	// }, []);
 	const { profile } = useProfileStore();
-
-	// const expenses = new Expense({ docType: "Journal Entry" });
 
 	const {
 		refetch,
@@ -60,20 +52,6 @@ function ExpensesFlatList() {
 		isLoading,
 		isRefetching,
 	} = useListExpenses();
-
-	// useEffect(() => {
-	// 	if (profile) {
-	// 		const fetchExpenses = async () => {
-	// 			const exp = await expenses.retrieveExpenses({
-	// 				cost_center: profile!.cost_center,
-	// 				limit: limit!,
-	// 			});
-	// 			setIsRefreshing(false);
-	// 			setAllExpenses(exp);
-	// 		};
-	// 		fetchExpenses();
-	// 	}
-	// }, [fetchTrigger, profile]);
 
 	useFocusEffect(
 		useCallback(() => {
@@ -154,7 +132,7 @@ function ExpenseItem({ item }: { item: RetrievedJournalEntryData }) {
 				padding: 10,
 			}}
 		>
-			<Card style={{ backgroundColor: theme.colors.tertiaryContainer }}>
+			<Card style={{ backgroundColor: appColors.colors.primaryContainer }}>
 				<Card.Title title={!item.remark ? `Expense` : `${item.remark}`} />
 				<Card.Content>
 					<Text style={{ fontWeight: "bold" }}>
