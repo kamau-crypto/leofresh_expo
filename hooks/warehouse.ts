@@ -25,7 +25,7 @@ export function useGetWarehouse() {
 		queryFn: async () => {
 			const wh = new Warehouse({ docType: "Warehouse" });
 			const warehouseResult = await wh.retrive_customer_warehouse({
-				page_length: limit,
+				page_length: limit * 5,
 				customer: project!.customer,
 			});
 			return warehouseResult;
