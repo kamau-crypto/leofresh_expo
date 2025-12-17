@@ -99,15 +99,15 @@ export function useUpdateDeliveryNote() {
 			});
 		},
 		onSuccess: async (data) => {
-			(queryClient.invalidateQueries({
+			await queryClient.invalidateQueries({
 				queryKey: [queryKeys.deliveryNotes.ALL, user?.email],
-			}),
-				await showSnackbar({
-					message: `Delivery Note ${data.name} Marked as Delivered`,
-				}));
+			});
+			showSnackbar({
+				message: `Delivery Note ${data.name} Marked as Delivered`,
+			});
 		},
-		onError: async (error) => {
-			queryClient.invalidateQueries({
+		onError: async () => {
+			await queryClient.invalidateQueries({
 				queryKey: [queryKeys.deliveryNotes.ALL, user?.email],
 			});
 		},

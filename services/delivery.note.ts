@@ -89,9 +89,10 @@ export class DeliveryNoteService extends FrappeInstance {
 				...updateData,
 			});
 
-			const submitDeliverNote: AxiosResponse<{ data: GetDeliveryNoteDetails }> =
+			const submitDeliverNote: AxiosResponse<GetDeliveryNoteDetails> =
 				await this.frappeSubmit({ doc: updatedDeliveryNote.data.data });
-			return submitDeliverNote.data.data;
+			console.log("Submitted Delivery Note:", submitDeliverNote.data);
+			return submitDeliverNote.data;
 		} catch (error) {
 			throw LeofreshError.notify({ message: extractFrappeErrorMessage(error) });
 		}
