@@ -124,9 +124,6 @@ export class FrappeInstance {
 
 		if (redirectInfo) {
 			// Promise already exists, wait for it
-			console.log(
-				`⏳ Waiting for existing ${status} redirect (${this.redirectPromises.size} active)`
-			);
 			await redirectInfo.promise;
 			return;
 		}
@@ -134,13 +131,11 @@ export class FrappeInstance {
 		// Check if another interceptor is currently creating the promise
 		if (this.creationLocks.has(status)) {
 			// Wait a tiny bit and check again (another interceptor is creating it)
-			console.log(`🔒 Lock detected for ${status}, waiting...`);
 			await new Promise((resolve) => setTimeout(resolve, 10));
 
 			// Check again after the wait
 			redirectInfo = this.redirectPromises.get(status);
 			if (redirectInfo) {
-				console.log(`⏳ Found ${status} redirect after lock wait`);
 				await redirectInfo.promise;
 				return;
 			}
@@ -157,9 +152,6 @@ export class FrappeInstance {
 				await redirectInfo.promise;
 				return;
 			}
-
-			// Create the promise - we're the first one
-			console.log(`📥 Creating new redirect promise for ${status}`);
 
 			let resolveRedirect!: () => void;
 			const redirectPromise = new Promise<void>((resolve) => {
@@ -197,9 +189,6 @@ export class FrappeInstance {
 				message,
 				timestamp: Date.now(),
 			});
-			console.log(
-				`📥 Queued error ${status} for display (Unique errors: ${this.errorQueue.size})`
-			);
 
 			// Clear existing timeout and set new one
 			if (this.errorProcessTimeout) {
@@ -222,7 +211,6 @@ export class FrappeInstance {
 		}
 
 		this.processingErrors = true;
-		console.log(`🔄 Processing ${this.errorQueue.size} unique error code(s)`);
 
 		// Get all unique errors from the Map
 		const errorsToProcess = Array.from(this.errorQueue.values());
@@ -232,7 +220,6 @@ export class FrappeInstance {
 
 		// Show ONE alert per unique status code
 		errorsToProcess.forEach((error) => {
-			console.log(`🚨 Showing alert for status ${error.status}`);
 			this.showAuthAlert(error.status, error.message);
 		});
 
@@ -265,7 +252,6 @@ export class FrappeInstance {
 			);
 		} else {
 			// For iOS/web, just redirect immediately
-			console.log(`✅ Redirecting to login (iOS/Web) for status ${status}`);
 			this.cleanupAuthError(status);
 			router.replace("/login");
 		}
@@ -361,8 +347,6 @@ export class FrappeInstance {
 			clearTimeout(this.errorProcessTimeout);
 			this.errorProcessTimeout = null;
 		}
-
-		console.log("🔄 Token updated, all redirects cleared");
 	}
 
 	/**
