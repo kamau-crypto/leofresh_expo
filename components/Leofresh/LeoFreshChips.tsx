@@ -51,8 +51,8 @@ export function LeoFreshChip({
 			case "primary":
 			default:
 				return {
-					textColor: theme.colors.primary,
-					backgroundColor: theme.colors.onSecondary,
+					textColor: colors.primary,
+					backgroundColor: colors.tertiaryContainer,
 				};
 		}
 	};
