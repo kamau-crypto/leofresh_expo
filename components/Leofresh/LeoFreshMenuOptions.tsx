@@ -33,7 +33,7 @@ export function LeoFreshMenuOptions({
 	return (
 		<Menu
 			style={{
-				paddingTop: 10,
+				paddingTop: 5,
 				flexDirection: "row",
 				justifyContent: "center",
 				zIndex: 10,
