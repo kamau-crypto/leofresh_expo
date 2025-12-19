@@ -9,10 +9,10 @@ import {
 	PurchaseOrder,
 	ReturnedPurchaseOrder,
 } from "@/services";
+import { FlashList } from "@shopify/flash-list";
 import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
-	FlatList,
 	RefreshControl,
 	StyleSheet,
 	TouchableOpacity,
@@ -124,7 +124,7 @@ function PurchaseOrderFlatList() {
 	}, [purchaseOrders, materialRequests]);
 
 	return (
-		<FlatList
+		<FlashList
 			refreshControl={
 				<RefreshControl
 					refreshing={refreshing}
@@ -170,7 +170,7 @@ function PurchaseOrderFlatList() {
 				</Text>
 			)}
 			data={DATA}
-			style={{ height: "100%" }}
+			style={{ height: "100%", gap: 2 }}
 			renderItem={({ item }) => (
 				<PurchaseItem
 					refetch={refetch}

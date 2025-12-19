@@ -5,10 +5,10 @@ import { useListSalesInvoices } from "@/hooks/sales.invoice";
 import { SalesInvoice } from "@/services";
 import { useProfileStore } from "@/store/profile";
 import { useResultStore } from "@/store/result";
+import { FlashList } from "@shopify/flash-list";
 import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useMemo } from "react";
 import {
-	FlatList,
 	RefreshControl,
 	StyleSheet,
 	TouchableOpacity,
@@ -87,7 +87,7 @@ function SalesInvoiceFlatList() {
 	}, [salesInvoices]);
 
 	return (
-		<FlatList
+		<FlashList
 			ListEmptyComponent={() => (
 				<View style={{ flex: 1, height: "100%" }}>
 					<View
@@ -126,7 +126,7 @@ function SalesInvoiceFlatList() {
 					Sales Invoices
 				</Text>
 			)}
-			style={{ height: "100%", width: "100%" }}
+			style={{ height: "100%", width: "100%", gap: 3 }}
 			refreshControl={
 				<RefreshControl refreshing={isRefetching} onRefresh={() => refetch()} />
 			}
