@@ -105,7 +105,7 @@ export class LeofreshError extends Error {
  * Internal helper to capture exception to Sentry
  * Only sends to Sentry in production, logs in development
  */
-function captureException(
+export function captureException(
 	error: Error | unknown,
 	context?: {
 		level?: Sentry.SeverityLevel;

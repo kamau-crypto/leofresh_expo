@@ -1,3 +1,5 @@
+import { captureException } from "./customError";
+
 interface FrappeErrorResponse {
 	_server_messages?: string; // Often contains the primary error
 	exception?: string; // Full exception trace
@@ -39,7 +41,9 @@ export function extractFrappeErrorMessage(error: any): string {
 					}
 				}
 			} catch (e) {
-				console.log("Failed to parse _server_messages", e);
+				captureException(e, { level: "warning" });
+				// If parsing fails, fall back to raw string
+				return frappeError._server_messages;
 			}
 		}
 
