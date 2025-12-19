@@ -10,6 +10,7 @@ export interface AddPurchaseOrder {
 	buying_price_list: string;
 	items: PurchaseOrderItem[];
 	set_warehouse: string;
+	set_from_warehouse: string;
 }
 
 export interface PurchaseOrderItem extends Pick<
@@ -60,4 +61,7 @@ export const createPurchaseOrder: ZodType<AddPurchaseOrder> = z.object({
 			return items;
 		}),
 	set_warehouse: z.string(),
+	set_from_warehouse: z.string({
+		error: "The Warehouse of Origin is Needed to move the goods",
+	}),
 });

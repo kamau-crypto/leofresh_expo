@@ -23,6 +23,7 @@ import {
 	createPurchaseOrder,
 	PurchaseOrderItem,
 } from "./schema";
+import { WarehousesList } from "./WarehousesList";
 
 export const CreatePurchaseOrder = () => {
 	const { items: allItems } = useProductsToPurchaseStore();
@@ -99,6 +100,7 @@ export const CreatePurchaseOrder = () => {
 		buying_price_list: "Standard Buying",
 		set_warehouse: profile!.warehouse_name ?? "",
 		transaction_date: new Date(),
+		set_from_warehouse: profile!.warehouse_name ?? "",
 	};
 
 	const methods = useForm<AddPurchaseOrder>({
@@ -115,6 +117,7 @@ export const CreatePurchaseOrder = () => {
 		supplier,
 		items,
 		set_warehouse,
+		set_from_warehouse,
 	}: AddPurchaseOrder) => {
 		if (supplier.length < 1) {
 			methods.setFocus("supplier");
@@ -146,7 +149,9 @@ export const CreatePurchaseOrder = () => {
 			items: itemToSave.filter((i) => i.qty >= 1),
 			transaction_date: format(new Date(), "yyyy-MM-dd"),
 			set_warehouse,
+			set_from_warehouse,
 		};
+
 		removeItems();
 		setCart({ ...addToCart });
 		show({
@@ -162,7 +167,6 @@ export const CreatePurchaseOrder = () => {
 		<ScrollView
 			contentContainerStyle={{
 				justifyContent: "center",
-				height: "auto",
 				rowGap: 5,
 				padding: 8,
 			}}
@@ -170,6 +174,7 @@ export const CreatePurchaseOrder = () => {
 			<FormProvider {...methods}>
 				<LeoFreshSupplierPicker />
 				<DeliveryDatePicker />
+				<WarehousesList source_warehouse={profile?.source_warehouse ?? ""} />
 				<ItemsForSale itemToBuy={itemToBuy} />
 				<View style={{ paddingBottom: 20 }}>
 					<Button
@@ -244,6 +249,7 @@ function LeoFreshSupplierPicker() {
 	const { suppliers } = useGetSuppliers();
 
 	const DATA = useMemo(() => {
+		if (!suppliers) return [{ label: "No Supplier Found", value: "none" }];
 		if (suppliers.length > 1) {
 			const supData = suppliers.map((supplier) => ({
 				label: `${supplier.supplier_name}-${supplier.supplier_type}`,
