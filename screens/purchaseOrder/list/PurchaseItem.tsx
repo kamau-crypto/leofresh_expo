@@ -3,7 +3,8 @@ import { appColors } from "@/constants";
 import { MaterialRequest, PurchaseOrder } from "@/services";
 import { formatToLocalCurrency } from "@/utils/format";
 import { format } from "date-fns";
-import { useCallback, useState } from "react";
+import { useRouter } from "expo-router";
+import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Card, IconButton, Text } from "react-native-paper";
 import { CompileChipStatus } from "./Chip";
@@ -14,10 +15,7 @@ import {
 } from "./hooks/guard";
 import { useGenerateInternalProcMenuItems } from "./hooks/ord.item";
 import { useGeneratePurchaseOrderMenuItems } from "./hooks/po.item";
-import { MaterialRequestDetails } from "./MaterialRequestDetails";
-import { OrderItemsDialog } from "./OrderItemsDialog";
 import { Percent } from "./Percent";
-import { PurchaseOrderDetails } from "./PurchaseOrderDetails";
 
 export function PurchaseItem({
 	items,
@@ -58,38 +56,29 @@ function PurchaseOrderItem({
 	purchaseOrder: PurchaseOrder;
 	refetch: () => void;
 }) {
-	const [openItemsModal, setOpenItemsModal] = useState(false);
 	const [visible, setVisible] = useState(false);
-	const [_orderItems, setOrderItems] = useState<number>(0);
-
-	const { options } = useGeneratePurchaseOrderMenuItems({
-		item: items,
-		purchaseOrder,
-		refetch,
-	});
-
-	const setRetrievedItems = useCallback((items: number) => {
-		setOrderItems(items);
-	}, []);
+	const router = useRouter();
 
 	const openMenu = () => setVisible((prev) => !prev);
 
 	const closeMenu = () => setVisible(false);
 
-	const handleCardPress = useCallback(() => {
-		setOpenItemsModal((prev) => !prev);
-	}, []);
-
-	const hideItemsDialog = () => {
-		setOpenItemsModal((prev) => !prev);
+	const { options } = useGeneratePurchaseOrderMenuItems({
+		item: items,
+		purchaseOrder,
+		refetch,
+		closeMenu,
+	});
+	const handleCardPress = () => {
+		router.push(`/(protected)/(tabs)/purchases/${items.name}`);
 	};
 
 	return (
 		<View
 			style={{
 				width: "100%",
-				padding: 10,
-				paddingHorizontal: 20,
+				padding: 8,
+				paddingHorizontal: 15,
 			}}
 		>
 			<Card
@@ -98,7 +87,13 @@ function PurchaseOrderItem({
 			>
 				<Card.Title
 					title={items.name}
-					titleStyle={{ fontWeight: "bold", fontSize: 16 }}
+					titleStyle={{
+						fontWeight: "bold",
+						fontSize: 16,
+					}}
+					style={{
+						alignItems: "center",
+					}}
 					right={(props) => (
 						<LeoFreshMenuOptions
 							menuItems={options}
@@ -134,22 +129,6 @@ function PurchaseOrderItem({
 					<CompileChipStatus status={items.status} />
 				</Card.Content>
 			</Card>
-			<OrderItemsDialog
-				hideDialog={hideItemsDialog}
-				visible={openItemsModal}
-				Component={() => (
-					<PurchaseOrderDetails
-						po_order={items.name}
-						setOrderedItems={setRetrievedItems}
-					/>
-				)}
-				style={{
-					minHeight: "50%",
-					// height: `${orderItems > 0 ? orderItems * 8 + 20 : 50}%`,
-					paddingHorizontal: 10,
-					paddingVertical: 5,
-				}}
-			/>
 		</View>
 	);
 }
@@ -163,48 +142,47 @@ function MaterialRequestItem({
 	materialRequest: MaterialRequest;
 	refetch: () => void;
 }) {
-	const [openItemsModal, setOpenItemsModal] = useState(false);
+	const router = useRouter();
 	const [visible, setVisible] = useState(false);
-	const [orderItems, setOrderItems] = useState<number>(0);
 	const { theme } = useLeoFreshTheme();
 
+	const openMenu = () => setVisible((prev) => !prev);
+	const closeMenu = () => setVisible(false);
 	const { options } = useGenerateInternalProcMenuItems({
 		item: items,
 		materialRequest,
 		refetch,
+		closeMenu,
 	});
 
-	const setRetrievedItems = useCallback((items: number) => {
-		setOrderItems(items);
-	}, []);
-
-	const openMenu = () => setVisible((prev) => !prev);
-
-	const closeMenu = () => setVisible(false);
-
-	const handleCardPress = useCallback(() => {
-		setOpenItemsModal((prev) => !prev);
-	}, []);
-
-	const hideItemsDialog = () => {
-		setOpenItemsModal((prev) => !prev);
+	const handleCardPress = () => {
+		router.push(`/(protected)/material_requests/${items.name}`);
 	};
 
 	return (
 		<View
 			style={{
 				width: "100%",
-				padding: 10,
-				paddingHorizontal: 20,
+				maxHeight: "auto",
+				paddingHorizontal: 15,
+				padding: 8,
 			}}
 		>
 			<Card
-				style={{ backgroundColor: theme.colors.primaryContainer }}
+				style={{
+					backgroundColor: theme.colors.primaryContainer,
+				}}
 				onPress={handleCardPress}
 			>
 				<Card.Title
 					title={items.name}
-					titleStyle={{ fontWeight: "bold", fontSize: 16 }}
+					titleStyle={{
+						fontWeight: "bold",
+						flexDirection: "row",
+						fontSize: 16,
+						alignItems: "center",
+						alignContent: "center",
+					}}
 					right={(props) => (
 						<LeoFreshMenuOptions
 							menuItems={options}
@@ -220,19 +198,18 @@ function MaterialRequestItem({
 						/>
 					)}
 				/>
-				<Card.Content style={{ flexDirection: "column", rowGap: 10 }}>
+				<Card.Content style={{ flexDirection: "column", rowGap: 5 }}>
 					<Percent
 						per={items.per_ordered > 0 ? +items.per_ordered.toFixed(2) : 0}
 					/>
 					<View style={styles.cardItems}>
 						<Text style={{ fontWeight: "bold" }}>
-							From : {items.from_warehouse}
+							From : {items.from_warehouse.replace(/\s*-\s*[^-]*$/, "")}
 						</Text>
 						<Text style={{ fontWeight: "bold" }}>
-							{" "}
-							To : {items.set_warehouse}
+							To : {items.set_warehouse.replace(/\s*-\s*[^-]*$/, "")}
 						</Text>
-						<Text style={{ fontWeight: "bold" }}>
+						<Text style={{ fontWeight: "bold" }} variant="bodySmall">
 							{items.material_request_type}
 						</Text>
 					</View>
@@ -240,22 +217,6 @@ function MaterialRequestItem({
 					<CompileChipStatus status={items.status} />
 				</Card.Content>
 			</Card>
-			<OrderItemsDialog
-				hideDialog={hideItemsDialog}
-				visible={openItemsModal}
-				Component={() => (
-					<MaterialRequestDetails
-						req_name={items.name}
-						setItemsOrdered={setRetrievedItems}
-					/>
-				)}
-				style={{
-					minHeight: "50%",
-					// height: `${orderItems > 0 ? orderItems * 8 + 20 : 50}%`,
-					paddingHorizontal: 10,
-					paddingVertical: 5,
-				}}
-			/>
 		</View>
 	);
 }
@@ -267,5 +228,6 @@ const styles = StyleSheet.create({
 		fontWeight: "bold",
 		flexWrap: "wrap",
 		width: "100%",
+		marginBottom: 4,
 	},
 });
