@@ -27,6 +27,7 @@ export function useListDeliverNotes({ filters }: { filters?: string[][] }) {
 						"set_warehouse",
 						"modified",
 						"delivery_signature",
+						"vehicle_no",
 					],
 					filters: filters,
 					limit_start: 0,

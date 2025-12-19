@@ -6,6 +6,7 @@ export interface DeliveryNoteList {
 	status: string;
 	customer: string;
 	cost_center: string;
+	vehcle_no?: string;
 	total_qty: number;
 	set_warehouse: string;
 	modified: string;
