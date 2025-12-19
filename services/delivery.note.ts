@@ -1,10 +1,19 @@
 import { DeliveryNoteList, GetDeliveryNoteDetails } from "@/constants";
+import { appConfig } from "@/utils/config";
 import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
-import { AxiosInstance, AxiosResponse } from "axios";
+import axios, { AxiosInstance, AxiosResponse } from "axios";
 import { format } from "date-fns";
+import { getItem } from "expo-secure-store";
 import { FrappeInstance } from "./frappe";
 
+type DeliveryNoteFromMaterialRequest = {
+	name: string;
+	posting_date: string;
+	customer: string;
+	status: string;
+	grand_total: number;
+};
 export class DeliveryNoteService extends FrappeInstance {
 	private docType: string;
 	private deliveryNoteInstance: AxiosInstance;
@@ -91,10 +100,34 @@ export class DeliveryNoteService extends FrappeInstance {
 
 			const submitDeliverNote: AxiosResponse<GetDeliveryNoteDetails> =
 				await this.frappeSubmit({ doc: updatedDeliveryNote.data.data });
-			console.log("Submitted Delivery Note:", submitDeliverNote.data);
 			return submitDeliverNote.data;
 		} catch (error) {
 			throw LeofreshError.notify({ message: extractFrappeErrorMessage(error) });
+		}
+	}
+
+	async deliveryNoteLinkedMaterialRequest({ name }: { name: string }) {
+		try {
+			const response: AxiosResponse<{
+				message: { data: DeliveryNoteFromMaterialRequest[] };
+			}> = await axios.post(
+				appConfig.MATERIAL_REQUEST_DELIVERY_NOTES,
+				{
+					material_request: name,
+					limit: 20,
+				},
+				{
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `token ${getItem("auth_token")}`,
+					},
+				}
+			);
+			return response.data.message.data;
+		} catch (error) {
+			throw LeofreshError.notify({
+				message: extractFrappeErrorMessage(error),
+			});
 		}
 	}
 }
