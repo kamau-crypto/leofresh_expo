@@ -59,6 +59,27 @@ export default function ProtectedLayout() {
 					presentation: "fullScreenModal",
 				}}
 			/>
+			<Stack.Screen
+				name="material_requests/[id]"
+				options={{
+					title: "Material Request Details",
+					headerShown: false,
+					presentation: "formSheet",
+					gestureEnabled: false, // Prevent swipe-to-dismiss during signing
+					animation: "slide_from_bottom",
+					sheetGrabberVisible: true,
+					sheetInitialDetentIndex: 0,
+					sheetAllowedDetents: [0.4, 0.7], // More space for signature
+					sheetCornerRadius: 24,
+					sheetExpandsWhenScrolledToEdge: false, // CRITICAL: Prevents gesture conflicts
+					sheetElevation: 24,
+					sheetLargestUndimmedDetentIndex: -1,
+					contentStyle: {
+						backgroundColor: "transparent",
+						padding: 0,
+					},
+				}}
+			/>
 		</Stack>
 	);
 }
