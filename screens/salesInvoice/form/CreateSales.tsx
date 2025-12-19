@@ -232,7 +232,7 @@ export function CreateSales() {
 			current_reading: validData.bulk_water.current_water_reading,
 			previous_reading: validData.bulk_water.previous_water_reading,
 			quantity: validData.bulk_water.water_used,
-			status: "Enabled",
+			status: "Accepted",
 			tank: tank![0].tank,
 			variation: 0,
 			waste: validData.bulk_water.waste,

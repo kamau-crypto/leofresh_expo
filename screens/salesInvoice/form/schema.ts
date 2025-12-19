@@ -77,7 +77,7 @@ export const createSalesInvoiceSchema: ZodType<CreateSalesInvoice> = z.object({
 	party_account_currency: z.string({
 		error: "Party account currency is required",
 	}),
-	naming_series: z.string({ error: "Naming series is required" }),
+	naming_series: z.string({ error: "Naming series is required" }).optional(),
 	currency: z.string({ error: "Currency is required" }),
 	update_stock: z.number({ error: "Update stock is required" }),
 	due_date: z.string({ error: "Due date required" }),
