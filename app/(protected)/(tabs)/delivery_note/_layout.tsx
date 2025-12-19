@@ -21,7 +21,7 @@ export default function DeliveryNoteLayout() {
 					sheetCornerRadius: 24,
 					sheetExpandsWhenScrolledToEdge: false, // CRITICAL: Prevents gesture conflicts
 					sheetElevation: 24,
-					sheetLargestUndimmedDetentIndex: 0,
+					sheetLargestUndimmedDetentIndex: -1,
 					contentStyle: {
 						backgroundColor: "transparent",
 						padding: 0,
