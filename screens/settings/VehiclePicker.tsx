@@ -13,7 +13,7 @@ import { settingsStyles } from "./styles";
 
 export function VehiclePicker() {
 	const { updateVehicle, vehicle } = useVehicleStore();
-	const { vehicles } = useListVehicles();
+	const { data: vehicles, isLoading } = useListVehicles();
 	const [value, setValue] = useState(() => vehicle?.number_plate ?? "");
 	const router = useRouter();
 	const [selectedList, setSelectedList] = useState<ListItem[]>([
@@ -35,22 +35,25 @@ export function VehiclePicker() {
 
 	// Memoize the vehicle list transformation
 	const listedVehicles = useMemo(() => {
-		return vehicles.map(({ make, number_plate }) => ({
-			_id: number_plate,
-			value: `${make} - ${number_plate}`,
+		if (!vehicles) {
+			return [];
+		}
+		return vehicles.map(({ make, license_plate }) => ({
+			_id: license_plate,
+			value: `${make} - ${license_plate}`,
 		}));
 	}, [vehicles]);
 
 	const handleVehicleSelection = useCallback(
 		(item: SelectedItem): void => {
-			const selectedVehicle = vehicles.find(
-				(v) => v.number_plate === item.selectedList[0]._id
+			const selectedVehicle = vehicles?.find(
+				(v) => v.license_plate === item.selectedList[0]._id
 			);
 
 			if (selectedVehicle) {
 				updateVehicle({
 					make: selectedVehicle.make,
-					number_plate: selectedVehicle.number_plate,
+					number_plate: selectedVehicle.license_plate,
 				});
 
 				setValue(item.selectedList[0].value);

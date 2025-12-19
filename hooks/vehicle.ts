@@ -1,24 +1,18 @@
-import { useMemo } from "react";
+import { VehicleListService } from "@/services";
+import { useUserStore } from "@/store/user";
+import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "./queryKeys";
 
 export const useListVehicles = () => {
-	// Memoize the vehicles array to prevent re-creation on every render
-	const vehicles = useMemo(
-		() => [
-			{
-				make: "ISUZU",
-				number_plate: "KCD 090T",
-			},
-			{
-				make: "ISUZU",
-				number_plate: "KCD 091T",
-			},
-			{
-				make: "ISUZU",
-				number_plate: "KCD 092T",
-			},
-		],
-		[] // Empty dependency array - vehicles list is static
-	);
+	const { user } = useUserStore();
 
-	return { vehicles };
+	const { data, isLoading } = useQuery({
+		queryKey: [queryKeys.vehicles.LIST_VEHICLES, user?.email],
+		queryFn: async () => {
+			const vehicleService = new VehicleListService({ docType: "Vehicle" });
+			return await vehicleService.listVehicles();
+		},
+		enabled: !!user?.email || !!user?.full_name,
+	});
+	return { data, isLoading };
 };
