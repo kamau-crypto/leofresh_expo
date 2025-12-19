@@ -9,11 +9,18 @@ import { Link, useRouter } from "expo-router";
 import React from "react";
 import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
 import { Badge, Icon } from "react-native-paper";
+import { showSnackBar } from "../context";
 
 export function LeoFreshHeader() {
 	const router = useRouter();
 
 	const { user } = useUserStore();
+	const { removeItems: removePurchaseItems } = usePurchaseCartStore();
+	const { removeItems: removeMaterialReqItems } = useMaterialReqCartStore();
+	const { clearReceptionCart: clearMaterialReceptionCart } =
+		useMaterialReceptionStore();
+	const { clearReceptionCart: clearReceptionCart } = useReceptionStore();
+	const isDriver = user?.roles?.some((role) => role.role === "Delivery User");
 	return (
 		<View style={styles.header}>
 			<Image
@@ -21,9 +28,20 @@ export function LeoFreshHeader() {
 				source={require("@/assets/leofresh/logo.png")}
 			/>
 			<View style={styles.cartUser}>
-				{user && user.type !== "Agent" ? (
+				{user && user.type !== "Agent" && !isDriver ? (
 					<TouchableOpacity
 						onPress={() => router.replace("/(protected)/(tabs)/cart")}
+						onLongPress={() => {
+							showSnackBar({
+								message: "Clearing all cart items",
+							});
+							setTimeout(() => {
+								removePurchaseItems();
+								removeMaterialReqItems();
+								clearMaterialReceptionCart();
+								clearReceptionCart();
+							}, 100);
+						}}
 					>
 						<View style={{ flexDirection: "row", position: "relative" }}>
 							<NotificationHeaderCart />
