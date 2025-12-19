@@ -26,16 +26,20 @@ export class FrappeInstance {
 	private sellingClient: AxiosInstance;
 
 	// Error queue management - store only unique status codes
-	private errorQueue: Map<number, ErrorQueueItem> = new Map();
-	private errorProcessTimeout: ReturnType<typeof setTimeout> | null = null;
-	private readonly ERROR_BATCH_DELAY_MS = 3000; // Wait 3 seconds to batch errors
-	private processingErrors: boolean = false;
+	private static errorQueue: Map<number, ErrorQueueItem> = new Map();
+	private static errorProcessTimeout: ReturnType<typeof setTimeout> | null =
+		null;
+	private static readonly ERROR_BATCH_DELAY_MS = 3000; // Wait 3 seconds to batch errors
+	private static processingErrors: boolean = false;
 
 	// Track active redirect promises by status code with creation lock
-	private redirectPromises: Map<number, RedirectInfo> = new Map();
+	private static redirectPromises: Map<number, RedirectInfo> = new Map();
 
 	// Lock to prevent simultaneous promise creation
-	private creationLocks: Set<number> = new Set();
+	private static creationLocks: Set<number> = new Set();
+
+	// Global flag to prevent multiple alerts
+	private static isShowingAlert: boolean = false;
 
 	constructor() {
 		// Initialize clients first, then set up token
@@ -120,7 +124,7 @@ export class FrappeInstance {
 		message: string
 	): Promise<void> {
 		// Check if there's already a redirect info for this status
-		let redirectInfo = this.redirectPromises.get(status);
+		let redirectInfo = FrappeInstance.redirectPromises.get(status);
 
 		if (redirectInfo) {
 			// Promise already exists, wait for it
@@ -129,12 +133,12 @@ export class FrappeInstance {
 		}
 
 		// Check if another interceptor is currently creating the promise
-		if (this.creationLocks.has(status)) {
+		if (FrappeInstance.creationLocks.has(status)) {
 			// Wait a tiny bit and check again (another interceptor is creating it)
 			await new Promise((resolve) => setTimeout(resolve, 10));
 
 			// Check again after the wait
-			redirectInfo = this.redirectPromises.get(status);
+			redirectInfo = FrappeInstance.redirectPromises.get(status);
 			if (redirectInfo) {
 				await redirectInfo.promise;
 				return;
@@ -142,13 +146,12 @@ export class FrappeInstance {
 		}
 
 		// Acquire lock
-		this.creationLocks.add(status);
+		FrappeInstance.creationLocks.add(status);
 
 		try {
 			// Double-check after acquiring lock (another thread might have created it)
-			redirectInfo = this.redirectPromises.get(status);
+			redirectInfo = FrappeInstance.redirectPromises.get(status);
 			if (redirectInfo) {
-				console.log(`⏳ Double-check: ${status} redirect already exists`);
 				await redirectInfo.promise;
 				return;
 			}
@@ -165,7 +168,7 @@ export class FrappeInstance {
 			};
 
 			// Store it immediately
-			this.redirectPromises.set(status, newRedirectInfo);
+			FrappeInstance.redirectPromises.set(status, newRedirectInfo);
 
 			// Queue the error for display (only once)
 			this.queueAuthError(status, message);
@@ -174,7 +177,7 @@ export class FrappeInstance {
 			await redirectPromise;
 		} finally {
 			// Release lock
-			this.creationLocks.delete(status);
+			FrappeInstance.creationLocks.delete(status);
 		}
 	}
 
@@ -183,22 +186,22 @@ export class FrappeInstance {
 	 */
 	private queueAuthError(status: number, message: string): void {
 		// Only add error to queue if this status code isn't already queued
-		if (!this.errorQueue.has(status)) {
-			this.errorQueue.set(status, {
+		if (!FrappeInstance.errorQueue.has(status)) {
+			FrappeInstance.errorQueue.set(status, {
 				status,
 				message,
 				timestamp: Date.now(),
 			});
 
 			// Clear existing timeout and set new one
-			if (this.errorProcessTimeout) {
-				clearTimeout(this.errorProcessTimeout);
+			if (FrappeInstance.errorProcessTimeout) {
+				clearTimeout(FrappeInstance.errorProcessTimeout);
 			}
 
 			// Process errors after a delay to batch them
-			this.errorProcessTimeout = setTimeout(() => {
+			FrappeInstance.errorProcessTimeout = setTimeout(() => {
 				this.processErrorQueue();
-			}, this.ERROR_BATCH_DELAY_MS);
+			}, FrappeInstance.ERROR_BATCH_DELAY_MS);
 		}
 	}
 
@@ -206,30 +209,42 @@ export class FrappeInstance {
 	 * Process all queued errors and show ONE alert per unique status code
 	 */
 	private processErrorQueue(): void {
-		if (this.errorQueue.size === 0 || this.processingErrors) {
+		if (
+			FrappeInstance.errorQueue.size === 0 ||
+			FrappeInstance.processingErrors ||
+			FrappeInstance.isShowingAlert
+		) {
 			return;
 		}
 
-		this.processingErrors = true;
+		FrappeInstance.processingErrors = true;
 
 		// Get all unique errors from the Map
-		const errorsToProcess = Array.from(this.errorQueue.values());
+		const errorsToProcess = Array.from(FrappeInstance.errorQueue.values());
 
 		// Clear the queue
-		this.errorQueue.clear();
+		FrappeInstance.errorQueue.clear();
 
-		// Show ONE alert per unique status code
-		errorsToProcess.forEach((error) => {
-			this.showAuthAlert(error.status, error.message);
-		});
+		// Show only the FIRST alert - ignore the rest while one is showing
+		if (errorsToProcess.length > 0) {
+			const firstError = errorsToProcess[0];
+			this.showAuthAlert(firstError.status, firstError.message);
+		}
 
-		this.processingErrors = false;
+		FrappeInstance.processingErrors = false;
 	}
 
 	/**
 	 * Show authentication alert and handle redirect
 	 */
 	private showAuthAlert(status: number, message: string): void {
+		// Prevent multiple alerts from showing
+		if (FrappeInstance.isShowingAlert) {
+			return;
+		}
+
+		FrappeInstance.isShowingAlert = true;
+
 		if (Platform.OS === "android") {
 			Alert.alert(
 				"Authentication Error",
@@ -238,7 +253,7 @@ export class FrappeInstance {
 					{
 						text: "Login",
 						onPress: () => {
-							console.log(`✅ User clicked Login for status ${status}`);
+							FrappeInstance.isShowingAlert = false;
 							this.cleanupAuthError(status);
 							router.replace("/login");
 						},
@@ -252,6 +267,7 @@ export class FrappeInstance {
 			);
 		} else {
 			// For iOS/web, just redirect immediately
+			FrappeInstance.isShowingAlert = false;
 			this.cleanupAuthError(status);
 			router.replace("/login");
 		}
@@ -261,13 +277,12 @@ export class FrappeInstance {
 	 * Cleanup after handling an auth error
 	 */
 	private cleanupAuthError(status: number): void {
-		const redirectInfo = this.redirectPromises.get(status);
+		const redirectInfo = FrappeInstance.redirectPromises.get(status);
 		if (redirectInfo) {
 			// Resolve the promise to unblock all waiting requests
 			redirectInfo.resolve();
 			// Remove from map
-			this.redirectPromises.delete(status);
-			console.log(`🧹 Cleaned up status ${status}`);
+			FrappeInstance.redirectPromises.delete(status);
 		}
 	}
 
@@ -333,19 +348,20 @@ export class FrappeInstance {
 	public setToken(token: string) {
 		this.request_token = token;
 		// Reset all error tracking when new token is set
-		this.errorQueue.clear();
-		this.processingErrors = false;
+		FrappeInstance.errorQueue.clear();
+		FrappeInstance.processingErrors = false;
+		FrappeInstance.isShowingAlert = false;
 
 		// Resolve all pending redirects
-		this.redirectPromises.forEach((redirectInfo) => {
+		FrappeInstance.redirectPromises.forEach((redirectInfo) => {
 			redirectInfo.resolve();
 		});
-		this.redirectPromises.clear();
-		this.creationLocks.clear();
+		FrappeInstance.redirectPromises.clear();
+		FrappeInstance.creationLocks.clear();
 
-		if (this.errorProcessTimeout) {
-			clearTimeout(this.errorProcessTimeout);
-			this.errorProcessTimeout = null;
+		if (FrappeInstance.errorProcessTimeout) {
+			clearTimeout(FrappeInstance.errorProcessTimeout);
+			FrappeInstance.errorProcessTimeout = null;
 		}
 	}
 
