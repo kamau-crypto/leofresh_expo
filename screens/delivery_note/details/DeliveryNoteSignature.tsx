@@ -74,7 +74,6 @@ export function DeliveryNoteSignature({
 	};
 
 	const handleClear = () => {
-		console.log("Clearing signature");
 		ref.current?.clearSignature();
 		setSign("");
 		// Ensure scroll is enabled after clearing
@@ -85,7 +84,6 @@ export function DeliveryNoteSignature({
 	};
 
 	const handleEmpty = () => {
-		console.log("Signature is empty");
 		setSign("");
 		setError &&
 			setError("signature", {
