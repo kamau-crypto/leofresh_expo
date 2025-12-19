@@ -2,8 +2,6 @@ import { useSnackbar } from "@/components";
 import { appColors, CreateMaterialRequest, ItemGroup } from "@/constants";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { useNamingSeries } from "@/hooks/naming_series";
-import { MaterialRequest } from "@/services/material.request";
 import { useMaterialReqCartStore } from "@/store/cart";
 import { useProductsToPurchaseStore } from "@/store/products";
 import { useProfileStore } from "@/store/profile";
@@ -22,6 +20,7 @@ import {
 	CustomCreateMaterialRequest,
 	MaterialRequestItemWithImage,
 } from "./schema";
+import { WarehousesList } from "./WarehousesList";
 
 export function RequestMaterials() {
 	const { items: allItems } = useProductsToPurchaseStore();
@@ -29,8 +28,6 @@ export function RequestMaterials() {
 	const { show } = useSnackbar();
 	const { setCart, removeItems } = useMaterialReqCartStore();
 	const router = useRouter();
-	const materialReq = new MaterialRequest({ docType: "Material Request" });
-	const naming_series = useNamingSeries({ classObject: materialReq });
 
 	const itemToReq = useMemo(() => {
 		let validItems: MaterialRequestItemWithImage[] = [];
@@ -168,6 +165,7 @@ export function RequestMaterials() {
 		>
 			<FormProvider {...methods}>
 				<DeliveryDatePicker />
+				<WarehousesList source_warehouse={profile?.source_warehouse ?? ""} />
 				<ItemsForSale itemToBuy={itemToReq} />
 				<Button
 					style={{ padding: 4, marginTop: 10 }}
