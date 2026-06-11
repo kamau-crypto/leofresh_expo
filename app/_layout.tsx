@@ -11,7 +11,6 @@ import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";
 import { AppState, AppStateStatus, Platform } from "react-native";
 import { PaperProvider } from "react-native-paper";
-import { registerTranslation } from "react-native-paper-dates";
 import { SnackBarProvider } from "../components/context/SnackBarContext";
 
 Sentry.init({
@@ -60,28 +59,6 @@ useEffect(() => {
 export default Sentry.wrap(function RootLayout() {
 	const [loaded, error] = useFonts({
 		Quicksand: require("../assets/fonts/Quicksand.ttf"),
-	});
-
-	// translations for react native paper date picker
-	registerTranslation("en", {
-		save: "Save",
-		selectSingle: "Select date",
-		selectMultiple: "Select dates",
-		selectRange: "Select period",
-		notAccordingToDateFormat: (inputFormat) =>
-			`Date format must be ${inputFormat}`,
-		mustBeHigherThan: (date) => `Must be later then ${date}`,
-		mustBeLowerThan: (date) => `Must be earlier then ${date}`,
-		mustBeBetween: (startDate, endDate) =>
-			`Must be between ${startDate} - ${endDate}`,
-		dateIsDisabled: "Day is not allowed",
-		previous: "Previous",
-		hour: "",
-		minute: "",
-		next: "Next",
-		typeInDate: "Type in date",
-		pickDateFromCalendar: "Pick date from calendar",
-		close: "Close",
 	});
 
 	// Expo Router uses Error Boundaries to catch errors in the navigation tree.
