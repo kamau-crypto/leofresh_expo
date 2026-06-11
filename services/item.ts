@@ -1,5 +1,5 @@
 import { ItemFieldsEnum, PurchaseItem } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -25,7 +25,7 @@ export class ItemsForSale extends FrappeInstance {
 			return items.data.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 	async retrieveNamingSeries() {
@@ -40,7 +40,7 @@ export class ItemsForSale extends FrappeInstance {
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Items For Sales Naming series not found " + msg,
 			});
 		}

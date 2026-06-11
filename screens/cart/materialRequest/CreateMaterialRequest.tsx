@@ -34,7 +34,7 @@ export function CreateMaterialOrderItems({
 
 	// Initialize form with calculated amounts
 	const allItems = useMemo(() => {
-		const items = cartItems.items.map(item => {
+		const items = cartItems.items.map((item) => {
 			// const newTotal = item * item.qty;
 			return { ...item };
 		});
@@ -62,7 +62,7 @@ export function CreateMaterialOrderItems({
 
 		const currentItems = methods.getValues("items");
 		const updatedItems = currentItems.filter(
-			i => i.item_name !== item.item_name
+			(i) => i.item_name !== item.item_name
 		);
 		methods.setValue("items", updatedItems);
 
@@ -139,7 +139,8 @@ export function CreateMaterialOrderItems({
 				justifyContent: "center",
 				gap: 5,
 				backgroundColor: appColors.colors.onPrimary,
-			}}>
+			}}
+		>
 			<FormProvider {...methods}>
 				{watchedItems?.map((item, index) => (
 					<View
@@ -152,23 +153,24 @@ export function CreateMaterialOrderItems({
 							justifyContent: "space-between",
 							width: "100%",
 							backgroundColor: appColors.colors.onSecondary,
-						}}>
+						}}
+					>
 						<View
 							style={{
 								display: "flex",
 								flexDirection: "row",
 								columnGap: 10,
 								marginLeft: 30,
-							}}>
+							}}
+						>
 							<Text
-								variant='titleMedium'
-								style={{ fontWeight: "bold", maxWidth: "50%" }}>
+								variant="titleMedium"
+								style={{ fontWeight: "bold", maxWidth: "50%" }}
+							>
 								{item.item_name}
 							</Text>
-							<Text variant='titleMedium'>X </Text>
-							<Text
-								variant='titleMedium'
-								style={{ fontWeight: "bold" }}>
+							<Text variant="titleMedium">X </Text>
+							<Text variant="titleMedium" style={{ fontWeight: "bold" }}>
 								{`${item.qty} ${item.uom}`}
 								{item.qty > 1 ? "s" : null}
 							</Text>
@@ -179,7 +181,8 @@ export function CreateMaterialOrderItems({
 								flexDirection: "row",
 								padding: 5,
 								justifyContent: "flex-end",
-							}}>
+							}}
+						>
 							<IconButton
 								size={30}
 								icon={"pencil-circle"}
@@ -204,14 +207,15 @@ export function CreateMaterialOrderItems({
 			</FormProvider>
 			{watchedItems?.length === 0 && (
 				<View style={{ padding: 20, alignItems: "center" }}>
-					<Text variant='titleMedium'>Your cart is empty</Text>
+					<Text variant="titleMedium">Your cart is empty</Text>
 				</View>
 			)}
 			<Button
 				loading={isLoading}
-				mode='contained'
+				mode="contained"
 				disabled={!hasItems}
-				onPress={handleSubmit(handleMakePurchaseOrder)}>
+				onPress={handleSubmit(handleMakePurchaseOrder)}
+			>
 				{hasItems ? "Place Order" : "No Items to Order"}
 			</Button>
 		</View>

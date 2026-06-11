@@ -15,10 +15,7 @@ export function CurrentTime() {
 
 	return (
 		<View style={styles.container}>
-			<Icon
-				size={20}
-				source='clock-outline'
-			/>
+			<Icon size={20} source="clock-outline" />
 			<Text>{localTime}</Text>
 		</View>
 	);

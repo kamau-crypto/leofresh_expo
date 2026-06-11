@@ -11,12 +11,12 @@ interface ProductsToPurchase {
 	setItems: (allItems: PurchaseItems[]) => void;
 }
 
-export const useProductsToSellStore = create<ProductsToSell>(set => ({
+export const useProductsToSellStore = create<ProductsToSell>((set) => ({
 	items: undefined,
-	setItems: allItems => set(() => ({ items: allItems })),
+	setItems: (allItems) => set(() => ({ items: allItems })),
 }));
 
-export const useProductsToPurchaseStore = create<ProductsToPurchase>(set => ({
+export const useProductsToPurchaseStore = create<ProductsToPurchase>((set) => ({
 	items: undefined,
-	setItems: allItems => set(() => ({ items: allItems })),
+	setItems: (allItems) => set(() => ({ items: allItems })),
 }));

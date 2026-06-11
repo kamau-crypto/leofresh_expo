@@ -11,4 +11,3 @@ export interface DocTypeMetadata {
 	name: string;
 	fields: FieldMetadata[];
 }
-

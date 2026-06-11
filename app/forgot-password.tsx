@@ -1,12 +1,23 @@
-import { HillFreshModalHeader } from "@/components";
+import { LeoFreshModalHeader } from "@/components";
 import { ForgotPassword } from "@/screens/ForgotPassword";
+import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import { KeyboardAvoidingView } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function forgotPassword() {
+	const insets = useSafeAreaInsets();
+	const top = useNavigation();
+
 	return (
-		<KeyboardAvoidingView >
-			<HillFreshModalHeader heading='Forgot Password' />
+		<KeyboardAvoidingView
+			style={{
+				flex: 1,
+				paddingTop: insets.top,
+				overflow: "hidden",
+			}}
+		>
+			<LeoFreshModalHeader heading="Forgot Password" />
 			<ForgotPassword />
 		</KeyboardAvoidingView>
 	);

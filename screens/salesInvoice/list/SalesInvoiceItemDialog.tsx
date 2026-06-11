@@ -1,9 +1,10 @@
-import { CreatedSalesInvoice, SalesInvoiceItem } from "@/constants";
+import { NotFound } from "@/components/illustrations";
+import { SalesInvoiceItem } from "@/constants";
+import { useGetSalesInvoice } from "@/hooks/sales.invoice";
 import { CustomChip } from "@/screens/internalOrder/list/Chip";
-import { SalesInvoice } from "@/services";
 import { formatToLocalCurrency } from "@/utils/format";
 import { format } from "date-fns";
-import React, { useEffect, useState } from "react";
+import React, { useMemo } from "react";
 import { ScrollView, StyleProp, View, ViewStyle } from "react-native";
 import {
 	ActivityIndicator,
@@ -13,45 +14,26 @@ import {
 	Text,
 } from "react-native-paper";
 
-export function SalesInvoiceItemDialog({
-	inv_name,
-	invoiceItems,
-}: {
-	inv_name: string;
-	invoiceItems: (items: number) => void;
-}) {
-	const [invItems, setInvItems] = useState<CreatedSalesInvoice | undefined>(
-		undefined
-	);
+export function SalesInvoiceItemDetails({ inv_name }: { inv_name: string }) {
+	const { salesInvoice, isLoading } = useGetSalesInvoice({ inv_name });
 
-	const salesInv = new SalesInvoice({ docType: "Sales Invoice" });
+	const invItems = useMemo(() => {
+		if (!salesInvoice) return undefined;
+		return salesInvoice;
+	}, [salesInvoice]);
 
-	useEffect(() => {
-		const retrieveInvDetails = async () => {
-			if (inv_name.length > 1) {
-				const invDetails = await salesInv.retrieveSalesInvoice({
-					name: inv_name,
-				});
-				if (invDetails) {
-					setInvItems(invDetails);
-					invoiceItems(invDetails.items.length);
-				}
-			}
-		};
-
-		retrieveInvDetails();
-	}, [inv_name]);
-
-	if (!invItems) {
+	if (isLoading) {
 		return <ActivityIndicator size={"small"} />;
 	}
 
+	if (!invItems) {
+		return <NotFound />;
+	}
+
 	return (
-		<ScrollView contentContainerStyle={{ flex: 1, width: "100%" }}>
-			<Text
-				style={{ textAlign: "center" }}
-				variant='titleMedium'>
-				SALES INVOICE DETAILS
+		<ScrollView contentContainerStyle={{ flex: 1, width: "100%", padding: 20 }}>
+			<Text style={{ textAlign: "center" }} variant="titleMedium">
+				Sales Invoice {invItems.name}
 			</Text>
 			<View
 				style={{
@@ -60,8 +42,9 @@ export function SalesInvoiceItemDialog({
 					rowGap: 9,
 					paddingVertical: 5,
 					paddingHorizontal: 10,
-				}}>
-				{invItems.items.map(item => (
+				}}
+			>
+				{invItems.items.map((item) => (
 					<View key={item.name}>
 						<InvoiceItem item={item} />
 						<Divider bold={true} />
@@ -75,7 +58,8 @@ export function SalesInvoiceItemDialog({
 					columnGap: 2,
 					rowGap: 5,
 					flexWrap: "wrap",
-				}}>
+				}}
+			>
 				<CustomChip
 					text={` Total : ${formatToLocalCurrency(invItems.total)}`}
 				/>
@@ -119,7 +103,8 @@ function InvoiceItem({ item }: { item: SalesInvoiceItem }) {
 				alignItems: "center",
 				justifyContent: "space-around",
 				padding: 3,
-			}}>
+			}}
+		>
 			<Text>
 				{`${item.qty} ${item.stock_uom}`}
 				{item.qty > 1 ? "s" : null}
@@ -147,7 +132,8 @@ export const OrderItemsDialog = ({
 			<Dialog
 				style={{ display: "flex", maxHeight: "95%" }}
 				visible={visible}
-				onDismiss={hideDialog}>
+				onDismiss={hideDialog}
+			>
 				<Dialog.Content style={style}>
 					<ScrollView>
 						<Component />

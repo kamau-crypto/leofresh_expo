@@ -1,7 +1,7 @@
-import { HillFreshFieldForm } from "@/components";
+import { LeoFreshFieldForm } from "@/components";
 import { appColors } from "@/constants";
 import { formatToLocalCurrency } from "@/utils/format";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useFormContext } from "react-hook-form"; // Import the new hook
 import { StyleSheet, View } from "react-native";
 import { Icon, Text, TextInput } from "react-native-paper";
@@ -58,13 +58,13 @@ export const WaterReadingForm = () => {
 		<View style={styles.container}>
 			<View style={styles.input}>
 				<View>
-					<Text variant='titleMedium'>PMR</Text>
+					<Text variant="titleMedium">PMR</Text>
 					<Text> Previous Meter Reading</Text>
 				</View>
 				<TextInput
 					dense={true}
 					label={"PWR"}
-					mode='outlined'
+					mode="outlined"
 					style={{ width: 125, marginLeft: 20 }}
 					theme={{ roundness: 20, mode: "exact" }}
 					value={
@@ -75,7 +75,7 @@ export const WaterReadingForm = () => {
 			</View>
 			<View style={styles.input}>
 				<View>
-					<Text variant='titleMedium'>CMR</Text>
+					<Text variant="titleMedium">CMR</Text>
 					<Text>Current Meter Reading</Text>
 				</View>
 				<View
@@ -83,54 +83,51 @@ export const WaterReadingForm = () => {
 						display: "flex",
 						flexDirection: "row",
 						flexWrap: "wrap",
-					}}>
-					<HillFreshFieldForm
-						dense
+					}}
+				>
+					<LeoFreshFieldForm
 						style={{ width: 125, marginLeft: 20 }}
 						control={control}
 						valueAsNumber={true}
-						keyBoardType='number-pad'
-						name='bulk_water.current_water_reading'
+						keyBoardType="number-pad"
+						name="bulk_water.current_water_reading"
 						error={errors.bulk_water?.current_water_reading}
 					/>
 				</View>
 			</View>
 			<View style={styles.input}>
-				<Text variant='titleMedium'>Amount Dispensed</Text>
+				<Text variant="titleMedium">Amount Dispensed</Text>
 				<TextInput
 					dense={true}
-					mode='outlined'
+					mode="outlined"
 					style={{ width: "30%" }}
 					theme={{ roundness: 20, mode: "exact" }}
 					value={getValues("bulk_water.water_used")?.toString() ?? "0"}
 					editable={false}
-					keyboardType='numeric'
+					keyboardType="numeric"
 				/>
 			</View>
 			<View style={styles.input}>
-				<Text variant='titleMedium'>Rate</Text>
-				<HillFreshFieldForm
+				<Text variant="titleMedium">Rate</Text>
+				<LeoFreshFieldForm
 					dense
 					style={{ width: 100 }}
 					control={control}
 					error={errors.bulk_water?.rate}
-					name='bulk_water.rate'
+					name="bulk_water.rate"
 					valueAsNumber={true}
 					defaultValue={getValues("bulk_water.rate").toString()}
-					keyBoardType='numeric'
+					keyBoardType="numeric"
 				/>
 			</View>
 			<View style={styles.input}>
 				<View style={{ display: "flex", flexDirection: "row" }}>
-					<Icon
-						source={"delete"}
-						size={20}
-					/>
-					<Text variant='titleMedium'>4% Waste</Text>
+					<Icon source={"delete"} size={20} />
+					<Text variant="titleMedium">4% Waste</Text>
 				</View>
 				<TextInput
 					dense={true}
-					mode='outlined'
+					mode="outlined"
 					style={{ width: "30%" }}
 					theme={{ roundness: 20, mode: "exact" }}
 					value={getValues("bulk_water.waste").toFixed(3)?.toString() ?? "0"}
@@ -139,10 +136,10 @@ export const WaterReadingForm = () => {
 			</View>
 
 			<View style={styles.input}>
-				<Text variant='titleMedium'>Billable Water</Text>
+				<Text variant="titleMedium">Billable Water</Text>
 				<TextInput
 					dense={true}
-					mode='outlined'
+					mode="outlined"
 					style={{ width: "30%" }}
 					theme={{ roundness: 20, mode: "exact" }}
 					value={
@@ -153,9 +150,7 @@ export const WaterReadingForm = () => {
 			</View>
 
 			<View style={styles.figures}>
-				<Text
-					style={styles.total}
-					variant='titleLarge'>
+				<Text style={styles.total} variant="titleLarge">
 					Bulk Water Total :{" "}
 					{formatToLocalCurrency(getValues("bulk_water.total_bulk"))}
 				</Text>

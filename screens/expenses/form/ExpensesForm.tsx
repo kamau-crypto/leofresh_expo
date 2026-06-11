@@ -1,11 +1,7 @@
-import {
-	HillFreshFieldForm,
-	HillFreshPickerFormField,
-	useSnackbar,
-} from "@/components";
+import { LeoFreshFieldForm, useSnackbar } from "@/components";
+import { LeoFreshPickerSearchFormField } from "@/components/Leofresh/LeoFreshPickerFormWithSearch";
 import { appColors, commonStyles, JournalAccounts } from "@/constants";
 import { useRetrieveExpenseAccounts } from "@/hooks/expense";
-import { useNamingSeries } from "@/hooks/naming_series";
 import { JournalEntry } from "@/services";
 import { useProfileStore } from "@/store/profile";
 import { hideKeyboard } from "@/utils/keyboard";
@@ -31,10 +27,11 @@ export function ExpensesForm() {
 		isLoading: fetchExpenses,
 	} = useRetrieveExpenseAccounts();
 	const expense = new JournalEntry({ docType: "Journal Entry" });
-	const naming_series = useNamingSeries({ classObject: expense });
 	const { show } = useSnackbar();
 
 	const { allAccounts, allExpenseAccnts } = useMemo(() => {
+		if (!profile || !expenses || expenses.length < 1)
+			return { allAccounts: [], allExpenseAccnts: [] };
 		let allAccounts: JournalAccounts[] = [];
 		if (profile && expenses && expenses.length > 1)
 			allAccounts = [
@@ -54,15 +51,15 @@ export function ExpensesForm() {
 				},
 			];
 
-		const allExpenseAccnts = expenses!.map(e => ({
+		const allExpenseAccnts = expenses!.map((e) => ({
 			label: e.name,
 			value: e.name,
+			_id: e.name,
 		}));
 		return { allAccounts, allExpenseAccnts };
 	}, [profile, expenses]);
 
 	const defaultValues: CreateJournalEntryRecord = {
-		naming_series: naming_series,
 		voucher_type: "Journal Entry",
 		posting_date: format(new Date(), "yyyy-MM-dd"),
 		company: profile!.company,
@@ -145,36 +142,28 @@ export function ExpensesForm() {
 	};
 
 	if (fetchExpenses) {
-		return (
-			<ActivityIndicator
-				size={"large"}
-				animating={true}
-			/>
-		);
+		return <ActivityIndicator size={"large"} animating={true} />;
 	}
 
 	return (
 		<ScrollView
 			contentContainerStyle={commonStyles.scrollContainer}
-			keyboardShouldPersistTaps='handled'>
+			keyboardShouldPersistTaps="handled"
+		>
 			<View>
 				<Text style={styles.headerText}>
 					Declaring Expenses for {profile!.customer}
 				</Text>
 			</View>
 			<View style={styles.selectorStyling}>
-				<Text>Pay From</Text>
-				<HillFreshFieldForm
+				<Text style={styles.labelText}>Pay From</Text>
+				<LeoFreshFieldForm
 					name={`accounts.${0}.account`}
 					disabled={true}
 					control={control}
 					defaultValue={allAccounts[0].account}
 					error={errors.accounts && errors.accounts[0]?.account}
 				/>
-				{/* <TextInput
-					disabled={true}
-					value={allAccounts[0].account}
-				/> */}
 			</View>
 			<View style={styles.selectorStyling}>
 				<SafeAreaProvider>
@@ -184,20 +173,21 @@ export function ExpensesForm() {
 							alignItems: "center",
 							flex: 1,
 							backgroundColor: appColors.colors.onPrimary,
-						}}>
-						<Text variant='titleMedium'>Expense Date</Text>
+						}}
+					>
+						<Text variant="titleMedium">Expense Date</Text>
 						<DatePickerInput
 							withDateFormatInLabel={true}
-							clearButtonMode='unless-editing'
+							clearButtonMode="unless-editing"
 							disableFullscreenUI={true}
-							textAlign='center'
-							locale='en'
-							label='Expense Date'
+							textAlign="center"
+							locale="en"
+							label={getValues("posting_date") ? "" : "Expense Date"}
 							value={date}
 							onChange={updateDate}
-							inputMode='start'
+							inputMode="start"
 							style={{ maxWidth: "100%" }}
-							mode='outlined'
+							mode="outlined"
 						/>
 						{errors.posting_date && (
 							<Text style={{ color: "red" }}>
@@ -208,38 +198,44 @@ export function ExpensesForm() {
 				</SafeAreaProvider>
 			</View>
 			<View style={styles.selectorStyling}>
-				<Text>Select the Expense Account</Text>
-				<HillFreshPickerFormField
+				<Text style={styles.labelText}>Select the Expense Account</Text>
+				<LeoFreshPickerSearchFormField
 					control={control}
-					items={allExpenseAccnts}
 					name={`accounts.${1}.account`}
+					searchText="Search for the expense Account"
+					arrayList={allExpenseAccnts}
 					error={errors.accounts && errors.accounts[1]?.account}
+					label={"Select the Expense Account"}
+					value={getValues(`accounts.${1}.account`)}
+					selectedArrayList={[]}
+					multiEnable={false}
+					setValue={setValue}
 				/>
 			</View>
 			<View style={styles.selectorStyling}>
-				<Text>Description</Text>
-				<HillFreshFieldForm
-					name='user_remark'
+				<Text style={styles.labelText}>Description</Text>
+				<LeoFreshFieldForm
+					name="user_remark"
 					multiline
 					control={control}
 					error={errors.user_remark}
 				/>
 			</View>
 			<View style={styles.selectorStyling}>
-				<Text>Receipt No</Text>
-				<HillFreshFieldForm
-					name='receipt_no'
+				<Text style={styles.labelText}>Receipt No</Text>
+				<LeoFreshFieldForm
+					name="receipt_no"
 					control={control}
 					error={errors.receipt_no}
 				/>
 			</View>
 			<View style={styles.selectorStyling}>
-				<HillFreshFieldForm
+				<LeoFreshFieldForm
 					name={`amount`}
 					control={control}
 					error={errors.amount}
-					labelText='Amount to pay'
-					left='cash'
+					labelText="Amount to pay"
+					left="cash"
 				/>
 			</View>
 			<View style={commonStyles.submitButtonContainer}>
@@ -247,7 +243,8 @@ export function ExpensesForm() {
 					loading={isLoading}
 					disabled={isLoading}
 					onPress={handleSubmit(handleAddExpense)}
-					mode='contained'>
+					mode="contained"
+				>
 					Submit Expense
 				</Button>
 			</View>
@@ -270,6 +267,8 @@ const styles = StyleSheet.create({
 		borderRadius: 15,
 	},
 	headerText: {
+		fontSize: 16,
+		margin: 10,
 		padding: 6,
 		textAlign: "center",
 	},
@@ -282,5 +281,9 @@ const styles = StyleSheet.create({
 		textAlign: "center",
 		fontWeight: "bold",
 		backgroundColor: appColors.colors.onPrimary,
+	},
+	labelText: {
+		marginHorizontal: 10,
+		marginBottom: -4,
 	},
 });

@@ -1,6 +1,6 @@
 import { ReadUserDetails, RoleProfile, UserRoles } from "@/constants";
 import { appConfig } from "@/utils/config";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import axios, { AxiosResponse } from "axios";
 
@@ -51,11 +51,11 @@ export async function loginUser({
 			};
 		} else {
 			const msg = extractFrappeErrorMessage(response.data.message.message);
-			throw new HillFreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	} catch (e: any) {
 		const message = extractFrappeErrorMessage(e);
-		throw new HillFreshError({ message });
+		throw LeofreshError.notify({ message });
 	}
 }
 

@@ -7,9 +7,9 @@ type ReceptionStore = {
 	clearReceptionCart: () => void;
 };
 
-export const useReceptionStore = create<ReceptionStore>(set => ({
+export const useReceptionStore = create<ReceptionStore>((set) => ({
 	receptionItems: undefined,
-	setReceptionItems: PO => {
+	setReceptionItems: (PO) => {
 		set(() => ({
 			receptionItems: PO,
 		}));
@@ -27,9 +27,9 @@ type MaterialReceptionStore = {
 };
 
 export const useMaterialReceptionStore = create<MaterialReceptionStore>(
-	set => ({
+	(set) => ({
 		receptionItems: undefined,
-		setReceptionItems: items => {
+		setReceptionItems: (items) => {
 			set(() => ({
 				receptionItems: items,
 			}));

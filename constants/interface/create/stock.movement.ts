@@ -3,6 +3,7 @@ export interface CreateStockMovementEntry {
 	stock_entry_type: string;
 	material_request?: string;
 	delivery_note?: string;
+	delivery_note_no?: string;
 	driver_name?: string;
 	reg_no?: string;
 	items: CreateStockMovementEntryItem[];

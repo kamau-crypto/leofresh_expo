@@ -4,7 +4,7 @@ import {
 	PurchaseOrderDetails,
 	purchaseOrderFields,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -56,7 +56,7 @@ export class PurchaseOrder
 			return response.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to create Purchase Order. " + msg,
 			});
 		}
@@ -82,7 +82,7 @@ export class PurchaseOrder
 			return response.data.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to Retrieve Purchase Order. " + msg,
 			});
 		}
@@ -99,7 +99,7 @@ export class PurchaseOrder
 			return naming_series.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Purchase Order Naming series not found. " + msg,
 			});
 		}
@@ -112,7 +112,7 @@ export class PurchaseOrder
 			return response.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to retrieve Purchase Orders. " + msg,
 			});
 		}
@@ -127,14 +127,14 @@ export class PurchaseOrder
 			return response.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to submit purchase Order. " + msg,
 			});
 		}
 	}
 
 	receiveAndBillPurchaseOrder() {
-		throw new HillFreshError({ message: "Method Not implemented" });
+		throw LeofreshError.notify({ message: "Method Not implemented" });
 	}
 
 	async cancelPurchaseOrder({ name }: { name: string }) {
@@ -143,7 +143,7 @@ export class PurchaseOrder
 			return res;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Cannot Cancel Purchase Order. " + msg,
 			});
 		}
@@ -156,7 +156,7 @@ export class PurchaseOrder
 			return res.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to Delete Purchase order. " + msg,
 			});
 		}
@@ -169,7 +169,7 @@ export class PurchaseOrder
 			return order;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to resend Purchase Order" + msg,
 			});
 		}
@@ -187,7 +187,7 @@ export class PurchaseOrder
 				await this.purchaseOrderInstance.put(`${this.docType}/${name}`, data);
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to Update Purcahse Order" + msg,
 			});
 		}

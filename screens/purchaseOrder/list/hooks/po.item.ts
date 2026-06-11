@@ -140,7 +140,7 @@ function compileMenuStates({
 
 	switch (status) {
 		case PurchaseOrderStatusEnum.DRAFT:
-			return options.map(o => {
+			return options.map((o) => {
 				const isDisabled = draftState.includes(o.title) ? false : true;
 				return {
 					...o,
@@ -148,7 +148,7 @@ function compileMenuStates({
 				};
 			});
 		case PurchaseOrderStatusEnum.ON_HOLD:
-			return options.map(option => {
+			return options.map((option) => {
 				const isDisabled = submitIsCompleted.includes(String(option.title))
 					? true
 					: false;
@@ -158,7 +158,7 @@ function compileMenuStates({
 				};
 			});
 		case PurchaseOrderStatusEnum.TO_RECEIVE_AND_BILL:
-			return options.map(op => {
+			return options.map((op) => {
 				const isDisabled = receiveAndBill.includes(op.title!) ? true : false;
 				return {
 					...op,
@@ -166,7 +166,7 @@ function compileMenuStates({
 				};
 			});
 		default:
-			return options.map(op => ({
+			return options.map((op) => ({
 				...op,
 				disabled: true,
 			}));

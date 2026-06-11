@@ -18,7 +18,8 @@ export const OrderItemsDialog = ({
 			<Dialog
 				style={{ display: "flex", height: "auto", maxHeight: "90%" }}
 				visible={visible}
-				onDismiss={hideDialog}>
+				onDismiss={hideDialog}
+			>
 				<Dialog.Content style={style}>
 					<Component />
 				</Dialog.Content>

@@ -1,5 +1,12 @@
 import { SnackBarActionProps, SnackBarProps } from "@/constants";
-import React, { ReactNode, createContext, useContext } from "react";
+import React, {
+	ReactNode,
+	createContext,
+	useContext,
+	useEffect,
+	useRef,
+} from "react";
+import { Animated, StyleSheet } from "react-native";
 import { Snackbar } from "react-native-paper";
 
 class SnackBarManager {
@@ -19,12 +26,12 @@ class SnackBarManager {
 		this.listeners.push(listener);
 
 		return () => {
-			this.listeners = this.listeners.filter(l => l !== listener);
+			this.listeners = this.listeners.filter((l) => l !== listener);
 		};
 	}
 
 	public show(props: SnackBarProps): void {
-		this.listeners.forEach(listener => listener(props));
+		this.listeners.forEach((listener) => listener(props));
 	}
 }
 
@@ -34,15 +41,16 @@ export const showSnackBar = (props: SnackBarProps): void => {
 	snackBarManager.show(props);
 };
 
-const HillFreshSnackBar: React.FC = () => {
+const LeoFreshSnackBar: React.FC = () => {
 	const [visible, setVisible] = React.useState(false);
 	const [message, setMessage] = React.useState<string | undefined>("");
 	const [action, setAction] = React.useState<SnackBarActionProps | undefined>(
 		undefined
 	);
+	const translateY = useRef(new Animated.Value(100)).current;
 
 	React.useEffect(() => {
-		const unsubscribe = snackBarManager.addListener(props => {
+		const unsubscribe = snackBarManager.addListener((props) => {
 			setMessage(props.message);
 			setAction(props.action);
 			setVisible(true);
@@ -51,21 +59,63 @@ const HillFreshSnackBar: React.FC = () => {
 		return unsubscribe;
 	}, []);
 
+	useEffect(() => {
+		if (visible) {
+			// Slide in from bottom
+			Animated.spring(translateY, {
+				toValue: 0,
+				useNativeDriver: true,
+				tension: 65,
+				friction: 10,
+			}).start();
+		} else {
+			// Slide out to bottom
+			Animated.timing(translateY, {
+				toValue: 100,
+				duration: 200,
+				useNativeDriver: true,
+			}).start();
+		}
+	}, [visible, translateY]);
+
 	const onDismissSnackBar = () => setVisible(false);
 
 	return (
-		<Snackbar
-			duration={Snackbar.DURATION_LONG + 30000}
-			visible={visible}
-			onDismiss={onDismissSnackBar}
-			action={{
-				label: action?.label ?? "Cancel",
-				onPress: action?.onPress ?? onDismissSnackBar,
-			}}>
-			{message}
-		</Snackbar>
+		<Animated.View
+			style={[
+				styles.container,
+				{
+					transform: [{ translateY }],
+				},
+			]}
+		>
+			<Snackbar
+				duration={Snackbar.DURATION_LONG + 30000}
+				visible={visible}
+				onDismiss={onDismissSnackBar}
+				action={{
+					label: action?.label ?? "Cancel",
+					onPress: action?.onPress ?? onDismissSnackBar,
+				}}
+				style={styles.snackbar}
+			>
+				{message}
+			</Snackbar>
+		</Animated.View>
 	);
 };
+
+const styles = StyleSheet.create({
+	container: {
+		position: "absolute",
+		bottom: 10,
+		left: 0,
+		right: 0,
+	},
+	snackbar: {
+		marginBottom: 0,
+	},
+});
 
 const SnackBarContext = createContext<SnackBarManager | undefined>(undefined);
 
@@ -73,7 +123,7 @@ export function SnackBarProvider({ children }: { children: ReactNode }) {
 	return (
 		<SnackBarContext.Provider value={snackBarManager}>
 			{children}
-			<HillFreshSnackBar />
+			<LeoFreshSnackBar />
 		</SnackBarContext.Provider>
 	);
 }

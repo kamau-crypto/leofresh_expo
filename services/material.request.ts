@@ -6,7 +6,7 @@ import {
 	ReadSingleMaterialRequest,
 	ReadSubmittedMaterialRequest,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -43,7 +43,7 @@ export class MaterialRequest extends FrappeInstance {
 			return requests.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to Retrieve the Orders " + msg,
 			});
 		}
@@ -61,7 +61,7 @@ export class MaterialRequest extends FrappeInstance {
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
 
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: `Failed to retrieve Order named ${material_req}. ` + msg,
 			});
 		}
@@ -75,7 +75,7 @@ export class MaterialRequest extends FrappeInstance {
 			return res.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({ message: "Failed to resend Order. " + msg });
+			throw LeofreshError.notify({ message: "Failed to resend Order. " + msg });
 		}
 	}
 
@@ -85,7 +85,7 @@ export class MaterialRequest extends FrappeInstance {
 			return res;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 
@@ -95,7 +95,7 @@ export class MaterialRequest extends FrappeInstance {
 				await this.materialRequestInstance.delete(`${this.docType}/${name}`);
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to delete the Order. " + msg,
 			});
 		}
@@ -109,7 +109,7 @@ export class MaterialRequest extends FrappeInstance {
 			return materialRequest.data.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Could not Complete Stock Refill Order" + msg,
 			});
 		}
@@ -123,7 +123,7 @@ export class MaterialRequest extends FrappeInstance {
 			return materialReq.data.message;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Could not submit Order " + msg,
 			});
 		}

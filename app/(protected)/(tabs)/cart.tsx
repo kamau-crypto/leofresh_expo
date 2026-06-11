@@ -1,4 +1,4 @@
-import { HillFreshKeyBoardView } from "@/components";
+import { LeoFreshKeyBoardView } from "@/components";
 import { CartIcon } from "@/components/illustrations";
 import { appColors, commonStyles } from "@/constants";
 import { useGetPurchaseProducts } from "@/hooks/products";
@@ -28,27 +28,27 @@ export default function ShoppingCart() {
 	switch (true) {
 		case receptionItems && receptionItems.items.length > 0:
 			return (
-				<HillFreshKeyBoardView>
+				<LeoFreshKeyBoardView>
 					<MaterialReceptionItems items={receptionItems} />
-				</HillFreshKeyBoardView>
+				</LeoFreshKeyBoardView>
 			);
 		case receivePurchaseOrder && receivePurchaseOrder.items.length > 0:
 			return (
-				<HillFreshKeyBoardView>
+				<LeoFreshKeyBoardView>
 					<PurchaseOrderReceptionItems items={receivePurchaseOrder} />
-				</HillFreshKeyBoardView>
+				</LeoFreshKeyBoardView>
 			);
 		case cartItems && cartItems.items.length > 0:
 			return (
-				<HillFreshKeyBoardView>
+				<LeoFreshKeyBoardView>
 					<CreatePurchaseOrderViaCart cartItems={cartItems} />
-				</HillFreshKeyBoardView>
+				</LeoFreshKeyBoardView>
 			);
 		case mItems && mItems.items.length > 0:
 			return (
-				<HillFreshKeyBoardView>
+				<LeoFreshKeyBoardView>
 					<CreateMaterialOrderItems cartItems={mItems} />
-				</HillFreshKeyBoardView>
+				</LeoFreshKeyBoardView>
 			);
 		default:
 			return <NoCartItems />;
@@ -59,9 +59,7 @@ function NoCartItems() {
 	return (
 		<View style={commonStyles.centeredContainer}>
 			<CartIcon />
-			<Text
-				variant='titleMedium'
-				style={{ textAlign: "center" }}>
+			<Text variant="titleMedium" style={{ textAlign: "center" }}>
 				No Items in the Cart. {"\n"}To add Items, proceed to{" "}
 				<Link
 					href={"/add-purchase"}
@@ -69,7 +67,8 @@ function NoCartItems() {
 						...commonStyles.links,
 						paddingHorizontal: 10,
 						color: appColors.colors.primary,
-					}}>
+					}}
+				>
 					Create an Order
 				</Link>
 			</Text>

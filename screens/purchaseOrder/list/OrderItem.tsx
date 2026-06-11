@@ -19,7 +19,8 @@ export function OrderItem({
 				alignItems: "center",
 				flexWrap: "wrap",
 				justifyContent: "space-between",
-			}}>
+			}}
+		>
 			<Image
 				source={{
 					uri: `${appConfig.PUBLIC_URL}${item.image}`,

@@ -23,5 +23,3 @@ export enum PurchaseInvoiceFieldsEnum {
 	"grand_total" = "grand_total",
 	"company" = "company",
 }
-
-

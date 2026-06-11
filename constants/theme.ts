@@ -50,6 +50,27 @@ export const appColors = {
 		surfaceDisabled: "rgba(26, 28, 30, 0.12)",
 		onSurfaceDisabled: "rgba(26, 28, 30, 0.38)",
 		backdrop: "rgba(45, 48, 56, 0.4)",
+
+		// Chip Status Colors - WCAG AA Compliant
+		chipWarning: "rgb(230, 126, 34)", // Orange - deep orange for text
+		chipWarningBackground: "rgb(255, 243, 224)", // Light orange background
+		chipWarningContainer: "rgb(255, 224, 178)",
+
+		chipError: "rgb(186, 26, 26)", // Red from theme
+		chipErrorBackground: "rgb(255, 235, 238)", // Light red background
+		chipErrorContainer: "rgb(255, 205, 210)",
+
+		chipInfo: "rgb(84, 110, 122)", // Blue-gray for text
+		chipInfoBackground: "rgb(236, 239, 241)", // Light gray background
+		chipInfoContainer: "rgb(207, 216, 220)",
+
+		chipSuccess: "rgb(46, 125, 50)", // Green for text
+		chipSuccessBackground: "rgb(237, 247, 237)", // Light green background
+		chipSuccessContainer: "rgb(200, 230, 201)",
+
+		chipDefault: "rgb(97, 97, 97)", // Neutral gray for text
+		chipDefaultBackground: "rgb(245, 245, 245)", // Light neutral background
+		chipDefaultContainer: "rgb(224, 224, 224)",
 	},
 };
 
@@ -96,5 +117,26 @@ export const appDarkColors = {
 		surfaceDisabled: "rgba(227, 226, 230, 0.12)",
 		onSurfaceDisabled: "rgba(227, 226, 230, 0.38)",
 		backdrop: "rgba(45, 48, 56, 0.4)",
+
+		// Chip Status Colors - Dark Mode - WCAG AA Compliant
+		chipWarning: "rgb(255, 183, 77)", // Lighter orange for dark backgrounds
+		chipWarningBackground: "rgb(51, 37, 17)", // Dark orange background
+		chipWarningContainer: "rgb(77, 54, 25)",
+
+		chipError: "rgb(255, 138, 128)", // Lighter red for dark backgrounds
+		chipErrorBackground: "rgb(60, 19, 17)", // Dark red background
+		chipErrorContainer: "rgb(93, 29, 26)",
+
+		chipInfo: "rgb(144, 202, 249)", // Light blue for dark backgrounds
+		chipInfoBackground: "rgb(21, 32, 43)", // Dark blue-gray background
+		chipInfoContainer: "rgb(38, 50, 56)",
+
+		chipSuccess: "rgb(129, 199, 132)", // Light green for dark backgrounds
+		chipSuccessBackground: "rgb(27, 44, 28)", // Dark green background
+		chipSuccessContainer: "rgb(46, 66, 47)",
+
+		chipDefault: "rgb(189, 189, 189)", // Light gray for dark backgrounds
+		chipDefaultBackground: "rgb(46, 46, 46)", // Dark neutral background
+		chipDefaultContainer: "rgb(66, 66, 66)",
 	},
 };

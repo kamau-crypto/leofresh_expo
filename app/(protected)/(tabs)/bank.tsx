@@ -1,12 +1,12 @@
-import { HillFreshKeyBoardView } from "@/components";
+import { LeoFreshKeyBoardView } from "@/components";
 import { PaymentEntry } from "@/screens/bank/PaymentEntry";
 import { StyleSheet } from "react-native";
 
 export default function Bank() {
 	return (
-		<HillFreshKeyBoardView style={styles.container}>
+		<LeoFreshKeyBoardView style={styles.container}>
 			<PaymentEntry />
-		</HillFreshKeyBoardView>
+		</LeoFreshKeyBoardView>
 	);
 }
 

@@ -5,7 +5,9 @@ import {
 	SalesInvoiceRecordTax,
 	SalesItems,
 } from "@/constants";
-import { useEffect } from "react";
+import { useRetrieveVATAccount } from "@/hooks/account";
+import { appConfig } from "@/utils/config";
+import { useEffect, useMemo } from "react";
 import {
 	UseFormClearErrors,
 	UseFormGetValues,
@@ -17,6 +19,16 @@ import { CreateSalesInvoice } from "./schema";
 
 // compile a hook to introduce VAT calculation as early as possible.
 export function useSalesVAT() {
+	const { vatAccount } = useRetrieveVATAccount();
+
+	const memoVATAccount = useMemo(() => {
+		if (!vatAccount || vatAccount.length === 0) {
+			return {
+				name: !appConfig.PUBLIC_URL.includes("test") ? "VAT - LL" : "VAT - LBL",
+			};
+		}
+		return vatAccount[0];
+	}, [vatAccount]);
 	//calculate VAT inclusive price List.
 	const vatInclusivePriceList = ({ items }: { items: SalesItems[] }) => {
 		return items.map(
@@ -63,8 +75,8 @@ export function useSalesVAT() {
 		items: CreateSalesInvItem[];
 	}): SalesInvoiceRecordTax[] => {
 		//
-		const taxableEntries = items.filter(item =>
-			Object.values(item).every(value => !!value)
+		const taxableEntries = items.filter((item) =>
+			Object.values(item).every((value) => !!value)
 		);
 		//calculate tax amount
 		const itemTaxDetails = taxableEntries.map(
@@ -85,7 +97,7 @@ export function useSalesVAT() {
 
 		const taxes_charges: SalesInvoiceRecordTax = {
 			charge_type: "On Net Total",
-			account_head: "VAT - LBL",
+			account_head: memoVATAccount.name,
 			description: "VAT",
 			rate: 0,
 			item_wise_tax_detail: taxDetails,

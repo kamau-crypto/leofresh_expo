@@ -71,24 +71,19 @@ export function EditQuantityModal({
 			<Modal
 				visible={isVisible}
 				onDismiss={handleCancel}
-				contentContainerStyle={styles.container}>
+				contentContainerStyle={styles.container}
+			>
 				<View style={styles.modalContent}>
-					<Text
-						variant='headlineSmall'
-						style={styles.title}>
+					<Text variant="headlineSmall" style={styles.title}>
 						Edit Quantity
 					</Text>
-					<Text
-						variant='titleMedium'
-						style={styles.itemCode}>
+					<Text variant="titleMedium" style={styles.itemCode}>
 						{item.item_name}
 					</Text>
 
 					<View style={styles.rateContainer}>
-						<Text variant='bodyLarge'>Rate: </Text>
-						<Text
-							variant='bodyLarge'
-							style={styles.rate}>
+						<Text variant="bodyLarge">Rate: </Text>
+						<Text variant="bodyLarge" style={styles.rate}>
 							{formatToLocalCurrency(
 								Math.round(item.rate * item.conversion_factor)
 							)}
@@ -97,40 +92,36 @@ export function EditQuantityModal({
 					</View>
 
 					<TextInput
-						label='Quantity'
+						label="Quantity"
 						value={quantity}
 						onChangeText={setItemQuantity}
-						keyboardType='numeric'
-						mode='outlined'
+						keyboardType="numeric"
+						mode="outlined"
 						style={styles.input}
 					/>
 
 					<View style={styles.totalContainer}>
-						<Text variant='bodyLarge'>Total Amount: </Text>
-						<Text
-							variant='bodyLarge'
-							style={styles.total}>
+						<Text variant="bodyLarge">Total Amount: </Text>
+						<Text variant="bodyLarge" style={styles.total}>
 							{parseFloat(quantity) > 0
 								? (
 										item.rate *
 										item.conversion_factor *
 										parseFloat(quantity)
-								  ).toFixed(2)
+									).toFixed(2)
 								: "0.00"}
 						</Text>
 					</View>
 
 					<View style={styles.buttonContainer}>
 						<Button
-							mode='outlined'
+							mode="outlined"
 							onPress={handleCancel}
-							style={styles.button}>
+							style={styles.button}
+						>
 							Cancel
 						</Button>
-						<Button
-							mode='contained'
-							onPress={handleSave}
-							style={styles.button}>
+						<Button mode="contained" onPress={handleSave} style={styles.button}>
 							Save
 						</Button>
 					</View>

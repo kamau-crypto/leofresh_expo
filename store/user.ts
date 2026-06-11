@@ -27,13 +27,13 @@ export const useUserStore = create<UserStore>()(
 	persist(
 		(set, get) => ({
 			user: undefined,
-			updateUser: user =>
+			updateUser: (user) =>
 				set(() => ({
 					user: user,
 				})),
 		}),
 		{
-			name: "hillfresh_user",
+			name: "Leofresh_user",
 			storage: createJSONStorage(() => secureStorage),
 		}
 	)

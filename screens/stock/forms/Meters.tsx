@@ -1,5 +1,6 @@
-import { HillFreshFieldForm } from "@/components";
+import { LeoFreshFieldForm } from "@/components";
 import { appColors, CreateMeterReading } from "@/constants";
+import { useCreateMeterReading } from "@/hooks/meter";
 import { useNamingSeries } from "@/hooks/naming_series";
 import { Meter } from "@/services/meter";
 import { useMeterReadingStore } from "@/store/meter";
@@ -11,8 +12,7 @@ import {
 import { useUserStore } from "@/store/user";
 import { hideKeyboard } from "@/utils/keyboard";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { ScrollView, StyleSheet, ToastAndroid, View } from "react-native";
 import { Button, Icon, Text } from "react-native-paper";
@@ -37,32 +37,30 @@ const meteredWaterSchema: ZodType<CreateMeterReading> = z.object({
 	cash: z.coerce.number(),
 	mpesa: z.coerce.number(),
 	waste: z.number(),
-	current_reading: z.coerce.number({
-	}).describe("The current reading of water at your shop"),
+	current_reading: z.coerce
+		.number({})
+		.describe("The current reading of water at your shop"),
 	quantity: z.number().min(1),
 	status: z.string().min(0),
-	tank: z
-		.string({ error: "A tank is required to store the data" })
-		.min(0),
+	tank: z.string({ error: "A tank is required to store the data" }).min(0),
 	variation: z.number().min(0),
 	created_by: z.string(),
 });
 
 export function Meters() {
 	const { user } = useUserStore();
-	const meter = new Meter({ docType: "Meter Reading" });
-	const bottom = useBottomTabBarHeight();
 	const { mreading } = useMeterReadingStore();
 	const { tank } = useCustomerTankStore();
 	const { profile } = useProfileStore();
-	const [isLoading, setIsLoading] = useState<boolean>(false);
+	const createMeterReading = useCreateMeterReading();
 	const { tankReading } = useCustomerTankReadingStore();
 
+	// Keep meter instance for naming series only
+	const meter = new Meter({ docType: "Meter Reading" });
 	const naming_series = useNamingSeries({ classObject: meter });
 	const defaultValues: CreateMeterReading = {
 		current_reading: 0,
 		previous_reading: mreading ? +mreading.current_reading : 0,
-		naming_series,
 		cash: 0,
 		mpesa: 0,
 		waste: profile!.waste_water,
@@ -101,28 +99,16 @@ export function Meters() {
 		calculateStock();
 	}, [watchCurrentReading, mpesa, cash]);
 
-	// useEffect(() => {
-	// 	const reading = async () => {
-	// 		const currentTank = getValues("tank");
-	// 		const mReading = await meter.retrive_meter_readings({
-	// 			tank_name: currentTank,
-	// 		});
-	// 		const meterReading = mReading.data[0].current_reading ?? 0;
-	// 		setValue("previous_reading", +meterReading);
-	// 	};
-
-	// 	reading();
-	// }, [watchTank]);
-
 	const handleSubmitMeterReadings = async (data: CreateMeterReading) => {
 		hideKeyboard();
-		setIsLoading(true);
-		const createdWaterMeter = await meter.addMeterReadings({ data });
-		setIsLoading(false);
-
-		if (createdWaterMeter.data.name) {
-			ToastAndroid.show("Added meter Reading successfully", 100);
-			reset();
+		try {
+			const result = await createMeterReading.mutateAsync(data);
+			if (result.data.name) {
+				ToastAndroid.show("Added meter Reading successfully", 100);
+				reset();
+			}
+		} catch (error) {
+			ToastAndroid.show("Failed to add meter reading", 100);
 		}
 	};
 
@@ -134,11 +120,12 @@ export function Meters() {
 					display: "flex",
 					flexDirection: "column",
 					paddingHorizontal: 10,
-				}}>
+				}}
+			>
 				<Text>Tank</Text>
-				<HillFreshFieldForm
+				<LeoFreshFieldForm
 					control={control}
-					name='tank'
+					name="tank"
 					error={errors.tank}
 					defaultValue={tank![0].tank}
 					disabled={true}
@@ -146,40 +133,40 @@ export function Meters() {
 			</View>
 			<View style={styles.inputMiddle}>
 				<Text>Prev. Reading</Text>
-				<HillFreshFieldForm<CreateMeterReading>
+				<LeoFreshFieldForm<CreateMeterReading>
 					control={control}
 					disabled={true}
-					name='previous_reading'
+					name="previous_reading"
 					valueAsNumber={true}
 					error={errors.previous_reading}
-					keyBoardType='number-pad'
+					keyBoardType="number-pad"
 				/>
 			</View>
 			<View style={styles.inputMiddle}>
 				<Text>Curr. Reading</Text>
-				<HillFreshFieldForm<CreateMeterReading>
+				<LeoFreshFieldForm<CreateMeterReading>
 					control={control}
-					name='current_reading'
+					name="current_reading"
 					error={errors.current_reading}
-					keyBoardType='number-pad'
+					keyBoardType="number-pad"
 				/>
 			</View>
 			<View style={styles.inputMiddle}>
 				<Text>Cash Sale</Text>
-				<HillFreshFieldForm
+				<LeoFreshFieldForm
 					control={control}
-					name='cash'
+					name="cash"
 					error={errors.cash}
-					keyBoardType='number-pad'
+					keyBoardType="number-pad"
 				/>
 			</View>
 			<View style={styles.inputMiddle}>
 				<Text>Mpesa Sale</Text>
-				<HillFreshFieldForm
+				<LeoFreshFieldForm
 					control={control}
-					name='mpesa'
+					name="mpesa"
 					error={errors.mpesa}
-					keyBoardType='number-pad'
+					keyBoardType="number-pad"
 				/>
 			</View>
 			<View style={{ ...styles.inputMiddle }}>
@@ -188,20 +175,17 @@ export function Meters() {
 			</View>
 			<View style={{ ...styles.inputMiddle }}>
 				<View style={{ display: "flex", flexDirection: "row" }}>
-					<Icon
-						size={20}
-						source='delete'
-						color={appColors.colors.error}
-					/>
+					<Icon size={20} source="delete" color={appColors.colors.error} />
 					<Text> Waste</Text>
 				</View>
 				<Text>{getValues("waste")}</Text>
 			</View>
-			<View style={{ paddingBottom: bottom / 2 }}>
+			<View style={{ paddingBottom: 20 }}>
 				<Button
-					mode='contained'
-					loading={isLoading}
-					onPress={handleSubmit(handleSubmitMeterReadings)}>
+					mode="contained"
+					loading={createMeterReading.isPending}
+					onPress={handleSubmit(handleSubmitMeterReadings)}
+				>
 					Submit
 				</Button>
 			</View>

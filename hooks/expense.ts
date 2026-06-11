@@ -1,56 +1,48 @@
-import { ReadExpenseAccounts } from "@/constants";
 import { Expense } from "@/services/expense";
 import { useProfileStore } from "@/store/profile";
 import { useResultStore } from "@/store/result";
-import { useUserStore } from "@/store/user";
-import { useCallback, useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "./queryKeys";
 
 export function useRetrieveExpenseAccounts() {
-	const [expenses, setExpenses] = useState<ReadExpenseAccounts[]>([]);
 	const { profile } = useProfileStore();
 	const { limit } = useResultStore();
-	const { user } = useUserStore();
-	const [isLoading, setIsLoading] = useState<boolean>(true);
-	// const { limit } = useResultStore();
 
-	const [fetchTrigger, setFetchTrigger] = useState(0);
-	const refetch = useCallback(() => {
-		setIsLoading(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
-	}, []);
-
-	useEffect(() => {
-		const retrieveWarehouses = async () => {
+	const { data, error, refetch, isLoading } = useQuery({
+		queryKey: [queryKeys.expense.ACCOUNTS],
+		queryFn: async () => {
 			const exaccounts = new Expense({
 				docType: "Account",
 			});
-			const expaccnts = await exaccounts.retrieveExpenseAccounts({
+			return await exaccounts.retrieveExpenseAccounts({
 				page_length: limit * 2,
 			});
-			setIsLoading(false);
-			setExpenses(expaccnts);
-		};
-		retrieveWarehouses();
-	}, [profile, fetchTrigger]);
+		},
+		enabled: !!profile,
+		refetchOnMount: true,
+	});
 
-	// const { isLoading, data, error, refetch } = useQuery({
-	// 	queryKey: [...queryKeys.expenses.all, user && user.email],
-	// 	queryFn: async () => {
-	// 		const exaccounts = new Expense({
-	// 			docType: "Account",
-	// 		});
-	// 		return await exaccounts.retrieveExpenseAccounts({
-	// 			page_length: limit * 2,
-	// 		});
-	// 	},
-	// });
+	return { refetch, expenses: data, isLoading };
+}
 
-	// if (error) {
-	// 	throw new HillFreshError({
-	// 		message: "Error Getting Expenses",
-	// 		action: { label: "close" },
-	// 	});
-	// }
+export function useListExpenses() {
+	const { profile } = useProfileStore();
+	const { limit } = useResultStore();
 
-	return { refetch, expenses, isLoading };
+	const { data, refetch, isLoading, isRefetching } = useQuery({
+		queryKey: [queryKeys.expense.ALL, profile],
+		queryFn: async () => {
+			const expenses = new Expense({
+				docType: "Journal Entry",
+			});
+			return await expenses.retrieveExpenses({
+				cost_center: profile!.cost_center,
+				limit: limit!,
+			});
+		},
+		enabled: !!profile,
+		refetchOnMount: true,
+	});
+
+	return { refetch, expenses: data, isLoading, isRefetching };
 }

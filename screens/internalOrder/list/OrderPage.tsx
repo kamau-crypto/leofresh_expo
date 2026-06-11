@@ -2,7 +2,7 @@ import { appColors, ReadMultipleMaterialRequestsData } from "@/constants";
 import { useProfileStore } from "@/store/profile";
 import { useResultStore } from "@/store/result";
 
-import { useHillFreshTheme } from "@/components";
+import { useLeoFreshTheme } from "@/components";
 import { NotFound } from "@/components/illustrations";
 import { MaterialRequest } from "@/services/material.request";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -28,11 +28,11 @@ export function OrdersPage() {
 
 function CreateOrderFab() {
 	const router = useRouter();
-	const { theme } = useHillFreshTheme();
+	const { theme } = useLeoFreshTheme();
 	return (
 		<TouchableOpacity>
 			<FAB
-				icon='plus'
+				icon="plus"
 				style={{ ...styles.fab, backgroundColor: theme.colors.primary }}
 				onPress={() => {
 					router.push("/(protected)/add-request");
@@ -54,7 +54,7 @@ function MaterialorderFlatList() {
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsRefreshing(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
@@ -79,7 +79,7 @@ function MaterialorderFlatList() {
 
 	const DATA = useMemo(() => {
 		if (materialRequests.length) {
-			return materialRequests.map(purchase => ({ ...purchase }));
+			return materialRequests.map((purchase) => ({ ...purchase }));
 		}
 		return materialRequests;
 	}, [materialRequests]);
@@ -89,7 +89,7 @@ function MaterialorderFlatList() {
 			refreshControl={
 				<RefreshControl
 					refreshing={refreshing}
-					onRefresh={() => setFetchTrigger(prevTrigger => prevTrigger + 1)}
+					onRefresh={() => setFetchTrigger((prevTrigger) => prevTrigger + 1)}
 				/>
 			}
 			ListEmptyComponent={() => (
@@ -100,13 +100,15 @@ function MaterialorderFlatList() {
 							justifyContent: "center",
 							alignItems: "center",
 							paddingTop: "50%",
-						}}>
+						}}
+					>
 						<NotFound />
 						<Text
-							variant='titleMedium'
+							variant="titleMedium"
 							style={{
 								padding: 8,
-							}}>
+							}}
+						>
 							No Orders found for {profile!.customer}
 						</Text>
 						<Text>Click the + below to create one</Text>
@@ -120,7 +122,8 @@ function MaterialorderFlatList() {
 						backgroundColor: appColors.colors.onPrimary,
 						padding: 10,
 					}}
-					variant='titleLarge'>
+					variant="titleLarge"
+				>
 					All Orders
 				</Text>
 			)}
@@ -133,7 +136,7 @@ function MaterialorderFlatList() {
 					materialRequest={mtRequests}
 				/>
 			)}
-			keyExtractor={item => item.name}
+			keyExtractor={(item) => item.name}
 		/>
 	);
 }

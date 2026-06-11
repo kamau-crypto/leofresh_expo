@@ -1,3 +1,5 @@
+import { captureException } from "./customError";
+
 interface FrappeErrorResponse {
 	_server_messages?: string; // Often contains the primary error
 	exception?: string; // Full exception trace
@@ -16,6 +18,11 @@ interface FrappeErrorResponse {
 export function extractFrappeErrorMessage(error: any): string {
 	// Handle Axios errors
 	if (isAxiosError(error)) {
+		// Check for auth errors
+		const status = error.response?.status;
+		if (status === 401 || status === 403) {
+			return "Authentication required. Please login.";
+		}
 		return extractFrappeErrorMessage(error.response?.data);
 	}
 
@@ -34,7 +41,9 @@ export function extractFrappeErrorMessage(error: any): string {
 					}
 				}
 			} catch (e) {
-				console.log("Failed to parse _server_messages", e);
+				captureException(e, { level: "warning" });
+				// If parsing fails, fall back to raw string
+				return frappeError._server_messages;
 			}
 		}
 
@@ -68,7 +77,14 @@ export function extractFrappeErrorMessage(error: any): string {
 
 	// Fallback to string conversion
 	if (typeof error === "string") return error;
-	if (error?.toString) return error.toString();
+
+	// Try to stringify the object for better error messages
+	try {
+		return JSON.stringify(error);
+	} catch (e) {
+		// If JSON.stringify fails, use toString as last resort
+		if (error?.toString) return error.toString();
+	}
 
 	return "An unknown error occurred";
 }

@@ -9,9 +9,9 @@ export function Percent({ per }: { per: number }) {
 			style={{
 				display: "flex",
 				flexDirection: "column",
-				padding: 4,
-				bottom: 5,
-			}}>
+				paddingBottom: 4,
+			}}
+		>
 			<Text>Percent Received</Text>
 			<ProgressBar
 				style={{ borderRadius: 10 }}

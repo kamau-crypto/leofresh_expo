@@ -9,14 +9,14 @@ interface ViewResults {
 	decreaseLimit: () => void;
 }
 
-export const useResultStore = create<ViewResults>(set => ({
+export const useResultStore = create<ViewResults>((set) => ({
 	limit: 20,
 	increaseLimit: () =>
-		set(state => ({
+		set((state) => ({
 			limit: state.limit + 5,
 		})),
 	decreaseLimit: () =>
-		set(state => ({
+		set((state) => ({
 			limit: state.limit - 5,
 		})),
 }));

@@ -1,13 +1,25 @@
 module.exports = function (api) {
-    api.cache(true);
-    
-    return {
-        presets: ["babel-preset-expo"],
-        plugins: [
-            // Only keep essential plugins
-            "react-native-paper/babel",
-            // Uncomment only if using reanimated
-            // "react-native-reanimated/plugin",
-        ],
-    };
+	api.cache(true);
+
+	return {
+		presets: [
+			[
+				"babel-preset-expo",
+				{
+					unstable_transformImportMeta: true,
+					jsxRuntime: "automatic",
+				},
+			],
+		],
+		plugins: [
+			"@babel/plugin-transform-flow-strip-types",
+			// Only keep essential plugins
+			"react-native-paper/babel",
+		],
+		env: {
+			production: {
+				plugins: ["react-native-paper/babel"],
+			},
+		},
+	};
 };

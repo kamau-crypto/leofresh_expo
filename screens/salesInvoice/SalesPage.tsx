@@ -1,13 +1,14 @@
-import { HillFreshMenuOptions, useHillFreshTheme } from "@/components";
+import { LeoFreshMenuOptions, useLeoFreshTheme } from "@/components";
 import { NotFound } from "@/components/illustrations";
 import { appColors, ResultInvoice } from "@/constants";
+import { useListSalesInvoices } from "@/hooks/sales.invoice";
 import { SalesInvoice } from "@/services";
 import { useProfileStore } from "@/store/profile";
 import { useResultStore } from "@/store/result";
+import { FlashList } from "@shopify/flash-list";
 import { useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useMemo } from "react";
 import {
-	FlatList,
 	RefreshControl,
 	StyleSheet,
 	TouchableOpacity,
@@ -15,10 +16,6 @@ import {
 } from "react-native";
 import { Card, FAB, IconButton, Text } from "react-native-paper";
 import { useGenerateSalesInvMenuItems } from "./list/hooks/hooks";
-import {
-	OrderItemsDialog,
-	SalesInvoiceItemDialog,
-} from "./list/SalesInvoiceItemDialog";
 import { CompileChipStatus } from "./list/StatusChip";
 
 export function SalesPage() {
@@ -36,7 +33,7 @@ function CreateSalesFab() {
 	return (
 		<TouchableOpacity onPress={() => router.push("/(protected)/add-sales")}>
 			<FAB
-				icon='plus'
+				icon="plus"
 				color={appColors.colors.onPrimary}
 				style={{ ...styles.fab, backgroundColor: appColors.colors.primary }}
 				onPress={() => router.push("/(protected)/add-sales")}
@@ -50,28 +47,30 @@ function SalesInvoiceFlatList() {
 	const orders = new SalesInvoice({ docType: "Sales Invoice" });
 	const { limit } = useResultStore();
 	const { profile } = useProfileStore();
-	const [refreshing, setIsRefreshing] = useState<boolean>(true);
-	const [salesInvoices, setSalesInvoices] = useState<ResultInvoice[]>([]);
-	const [fetchTrigger, setFetchTrigger] = useState(0);
-	const refetch = useCallback(() => {
-		setIsRefreshing(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
-	}, []);
+	const { isLoading, refetch, salesInvoices, isRefetching } =
+		useListSalesInvoices();
+	// const [refreshing, setIsRefreshing] = useState<boolean>(true);
+	// const [salesInvoices, setSalesInvoices] = useState<ResultInvoice[]>([]);
+	// const [fetchTrigger, setFetchTrigger] = useState(0);
+	// const refetch = useCallback(() => {
+	// 	setIsRefreshing(true);
+	// 	setFetchTrigger((prevTrigger) => prevTrigger + 1);
+	// }, []);
 
-	useEffect(() => {
-		const retrieveSales = async () => {
-			const data = await orders.retrieveSalesInvoices({
-				page_length: limit,
-				project: profile!.project,
-			});
-			if (data) {
-				setIsRefreshing(false);
-				setSalesInvoices(data);
-			}
-		};
+	// useEffect(() => {
+	// 	const retrieveSales = async () => {
+	// 		const data = await orders.retrieveSalesInvoices({
+	// 			page_length: limit,
+	// 			project: profile!.project,
+	// 		});
+	// 		if (data) {
+	// 			setIsRefreshing(false);
+	// 			setSalesInvoices(data);
+	// 		}
+	// 	};
 
-		retrieveSales();
-	}, [fetchTrigger, profile]);
+	// 	retrieveSales();
+	// }, [fetchTrigger, profile]);
 
 	useFocusEffect(
 		useCallback(() => {
@@ -80,16 +79,15 @@ function SalesInvoiceFlatList() {
 	);
 
 	const DATA = useMemo(() => {
-		if (salesInvoices.length > 1) {
-			return salesInvoices.map(s => ({
-				...s,
-			}));
-		}
-		return salesInvoices;
+		if (!salesInvoices) return [];
+
+		return salesInvoices.map((s) => ({
+			...s,
+		}));
 	}, [salesInvoices]);
 
 	return (
-		<FlatList
+		<FlashList
 			ListEmptyComponent={() => (
 				<View style={{ flex: 1, height: "100%" }}>
 					<View
@@ -98,14 +96,16 @@ function SalesInvoiceFlatList() {
 							justifyContent: "center",
 							alignItems: "center",
 							paddingTop: "50%",
-						}}>
+						}}
+					>
 						<NotFound />
 						<Text
-							variant='titleMedium'
+							variant="titleMedium"
 							style={{
 								padding: 8,
 								textAlign: "center",
-							}}>
+							}}
+						>
 							No Sales Invoices found for {profile!.customer}
 						</Text>
 						<Text style={{ textAlign: "center" }}>
@@ -121,26 +121,20 @@ function SalesInvoiceFlatList() {
 						backgroundColor: appColors.colors.primaryContainer,
 						padding: 10,
 					}}
-					variant='titleLarge'>
+					variant="titleLarge"
+				>
 					Sales Invoices
 				</Text>
 			)}
-			style={{ height: "100%", width: "100%" }}
+			style={{ height: "100%", width: "100%", gap: 3 }}
 			refreshControl={
-				<RefreshControl
-					refreshing={refreshing}
-					onRefresh={() => setFetchTrigger(prevTrigger => prevTrigger + 1)}
-				/>
+				<RefreshControl refreshing={isRefetching} onRefresh={() => refetch()} />
 			}
 			data={DATA}
 			renderItem={({ item }) => (
-				<Invoice
-					items={item}
-					order={orders}
-					refetch={refetch}
-				/>
+				<Invoice items={item} order={orders} refetch={refetch} />
 			)}
-			keyExtractor={item => item.name}
+			keyExtractor={(item) => item.name}
 		/>
 	);
 }
@@ -155,11 +149,12 @@ function Invoice({
 	order: SalesInvoice;
 	refetch: () => void;
 }) {
-	const { theme } = useHillFreshTheme();
-	const [openItemsModal, setOpenItemsModal] = useState(false);
-	const [invoiceItems, setInvoiceItems] = useState<number>(0);
+	const router = useRouter();
+	const { theme } = useLeoFreshTheme();
+	// const [openItemsModal, setOpenItemsModal] = useState(false);
+	// const [invoiceItems, setInvoiceItems] = useState<number>(0);
 	const [visible, setVisible] = React.useState(false);
-	const [invoiceName, setInvoiceName] = useState("");
+	// const [invoiceName, setInvoiceName] = useState("");
 
 	const { options } = useGenerateSalesInvMenuItems({
 		item: items,
@@ -167,20 +162,12 @@ function Invoice({
 		refetch: refetch,
 	});
 
-	const openMenu = () => setVisible(prev => !prev);
+	const openMenu = () => setVisible((prev) => !prev);
 
 	const closeMenu = () => setVisible(false);
 
 	const handleCardPress = useCallback((name: string) => {
-		setInvoiceName(name);
-		setOpenItemsModal(prev => !prev);
-	}, []);
-
-	const hideItemsDialog = () => {
-		setOpenItemsModal(prev => !prev);
-	};
-	const setRetrievedItems = useCallback((items: number) => {
-		setInvoiceItems(items);
+		router.push(`/sales/${name}`);
 	}, []);
 
 	return (
@@ -189,23 +176,24 @@ function Invoice({
 				width: "100%",
 				padding: 10,
 				paddingHorizontal: 20,
-			}}>
+			}}
+		>
 			<Card
 				onPress={() => handleCardPress(items.name)}
-				style={{ backgroundColor: theme.colors.primaryContainer }}>
-				{/* <Card.Actions style={{ position: "absolute", right: 0 }}></Card.Actions> */}
+				style={{ backgroundColor: theme.colors.primaryContainer }}
+			>
 				<Card.Title
 					title={items.name}
-					titleStyle={{ fontWeight: "bold", fontSize: 16 }}
-					right={props => (
-						<HillFreshMenuOptions
+					titleStyle={{ fontWeight: "bold" }}
+					right={(props) => (
+						<LeoFreshMenuOptions
 							menuItems={options}
 							visible={visible}
 							closeMenu={closeMenu}
 							Anchor={() => (
 								<IconButton
 									{...props}
-									icon='dots-vertical'
+									icon="dots-vertical"
 									onPress={openMenu}
 								/>
 							)}
@@ -213,9 +201,12 @@ function Invoice({
 					)}
 				/>
 				<Card.Content
-					style={{ display: "flex", flexDirection: "column", rowGap: 10 }}>
+					style={{ display: "flex", flexDirection: "column", rowGap: 5 }}
+				>
 					<View style={styles.cardItems}>
-						<Text style={{ fontWeight: "bold" }}>{items.customer}</Text>
+						<Text style={{ fontWeight: "bold" }}>
+							{items.customer ?? items.cost_center}
+						</Text>
 						<Text style={{ fontWeight: "bold" }}>{items.company}</Text>
 					</View>
 					<Text style={{ fontWeight: "bold", marginTop: 10 }}>
@@ -228,22 +219,6 @@ function Invoice({
 					<CompileChipStatus status={items.status} />
 				</Card.Content>
 			</Card>
-			<OrderItemsDialog
-				Component={() => (
-					<SalesInvoiceItemDialog
-						inv_name={invoiceName}
-						invoiceItems={setRetrievedItems}
-					/>
-				)}
-				hideDialog={hideItemsDialog}
-				visible={openItemsModal}
-				style={{
-					minHeight: "50%",
-					paddingHorizontal: 10,
-					paddingVertical: 20,
-					height: `${invoiceItems * 5 + 50}%`,
-				}}
-			/>
 		</View>
 	);
 }

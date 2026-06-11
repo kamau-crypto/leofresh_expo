@@ -7,7 +7,7 @@ import {
 	ReadPaymentEntryData,
 	ReadSubmittedPaymentEntry,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -28,7 +28,6 @@ interface FrappeErrorResponse {
 	};
 }
 
-//purchase Invoice that was was not paid alongside all its corresponding details..
 export class Banking extends FrappeInstance {
 	private bankingInstance: AxiosInstance;
 	private docType: string;
@@ -39,7 +38,7 @@ export class Banking extends FrappeInstance {
 	}
 
 	//
-	//To make a payment, create, and submit a payment Entry. //Alternatively
+	// To make a payment, create, and submit a payment Entry. // Alternatively
 
 	async createPaymentEntry({ data }: { data: CreatePaymentEntry }) {
 		try {
@@ -51,7 +50,7 @@ export class Banking extends FrappeInstance {
 		} catch (e: any) {
 			const errorMessage = extractFrappeErrorMessage(e);
 
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Payment not created " + errorMessage,
 			});
 		}
@@ -70,7 +69,7 @@ export class Banking extends FrappeInstance {
 		} catch (e: any) {
 			const errorMessage = extractFrappeErrorMessage(e);
 
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Payment not added successfully " + errorMessage,
 			});
 		}
@@ -84,30 +83,11 @@ export class Banking extends FrappeInstance {
 		} catch (error: any) {
 			const errorMessage = extractFrappeErrorMessage(error);
 
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to retrieve the Payment Entry " + errorMessage,
 			});
 		}
 	}
-
-	// async retrieveNamingSeries() {
-	// 	try {
-	// 		const naming_series: AxiosResponse<{
-	// 			data: { naming_series: string };
-	// 		}> = await this.bankingInstance.get(this.docType, {
-	// 			params: {
-	// 				fields: JSON.stringify(["naming_series"]),
-	// 				limit: 1,
-	// 			},
-	// 		});
-	// 		console.log("Naming Series", naming_series);
-	// 		return { naming_series: naming_series.data.data[0].naming_series };
-	// 	} catch (e: any) {
-	// 		throw new HillFreshError({
-	// 			message: "Payment Entry Naming series not found",
-	// 		});
-	// 	}
-	// }
 
 	async retrieveCompanyBankAccounts({ company }: { company: string }) {
 		try {
@@ -122,7 +102,7 @@ export class Banking extends FrappeInstance {
 		} catch (e: any) {
 			const errorMessage = extractFrappeErrorMessage(e);
 
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Could not retrieve Bank Accounts " + errorMessage,
 			});
 		}

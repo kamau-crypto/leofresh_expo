@@ -50,7 +50,7 @@ export async function createInternalProcurement({
 			qty,
 			uom,
 			schedule_date: data.schedule_date,
-			from_warehouse: profile!.source_warehouse,
+			from_warehouse: data.set_from_warehouse ?? profile!.source_warehouse,
 			warehouse: profile!.warehouse_name,
 		})
 	);
@@ -58,9 +58,9 @@ export async function createInternalProcurement({
 		company: data.company,
 		material_request_type: "Material Transfer",
 		schedule_date: new Date(),
-		set_from_warehouse: profile!.source_warehouse,
+		set_from_warehouse: data.set_from_warehouse ?? profile!.source_warehouse,
 		purpose: `Material Transfer`,
-		set_warehouse: profile!.warehouse_name,
+		set_warehouse: data.set_warehouse ?? profile!.warehouse_name,
 		items,
 	};
 

@@ -3,7 +3,7 @@ import {
 	CreateJournalEntry,
 	ReadCreatedJournalEntry,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -33,7 +33,7 @@ export class JournalEntry extends FrappeInstance {
 			return res.data.data;
 		} catch (error) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: `${failureEv}` + msg,
 			});
 		}
@@ -53,7 +53,7 @@ export class JournalEntry extends FrappeInstance {
 			return res.data.message;
 		} catch (error) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: `${failureEv}` + msg,
 			});
 		}

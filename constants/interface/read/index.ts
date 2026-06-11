@@ -1,4 +1,5 @@
 export * from "./bank";
+export * from "./delivery.note";
 export * from "./journal.entry";
 export * from "./material.request";
 export * from "./meter.reading";

@@ -1,4 +1,4 @@
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -41,7 +41,7 @@ export class Supplier extends FrappeInstance {
 			return response.data.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "Failed to get all suppliers. " + msg,
 			});
 		}

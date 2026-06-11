@@ -1,5 +1,4 @@
 export interface CreatePaymentEntry {
-	naming_series: string;
 	party_name: string;
 	payment_type: string;
 	posting_date: string;

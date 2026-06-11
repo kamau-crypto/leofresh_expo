@@ -3,7 +3,6 @@ export interface CreateMeterReading {
 	cash: number;
 	mpesa: number;
 	waste: number;
-	naming_series: string;
 	variation: number;
 	created_by: string;
 	previous_reading: number;

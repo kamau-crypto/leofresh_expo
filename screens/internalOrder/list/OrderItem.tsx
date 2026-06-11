@@ -1,5 +1,4 @@
-import { HillFreshMenuOptions, HillFreshPrimaryChip } from "@/components";
-import {
+import {Leo
 	appColors,
 	ReadMultipleMaterialRequestsData,
 	ReadSingleMaterialRequestData,
@@ -47,16 +46,16 @@ export const OrderItems = ({
 		materialRequest,
 	});
 
-	const openMenu = () => setVisible(prev => !prev);
+	const openMenu = () => setVisible((prev) => !prev);
 
 	const closeMenu = () => setVisible(false);
 
 	const handleCardPress = useCallback(() => {
-		setOpenItemsModal(prev => !prev);
+		setOpenItemsModal((prev) => !prev);
 	}, []);
 
 	const hideItemsDialog = () => {
-		setOpenItemsModal(prev => !prev);
+		setOpenItemsModal((prev) => !prev);
 	};
 
 	return (
@@ -64,22 +63,24 @@ export const OrderItems = ({
 			style={{
 				width: "100%",
 				paddingHorizontal: 20,
-			}}>
+			}}
+		>
 			<Card
 				style={{ backgroundColor: appColors.colors.primaryContainer }}
-				onPress={handleCardPress}>
+				onPress={handleCardPress}
+			>
 				<Card.Title
 					title={items.name}
 					titleStyle={{ fontWeight: "bold", fontSize: 16 }}
-					right={props => (
-						<HillFreshMenuOptions
-							menuItems={options}
+					right={(props) => (
+						<LeoFreshMenuOptions
+							LeoItems={options}
 							visible={visible}
 							closeMenu={closeMenu}
 							Anchor={() => (
 								<IconButton
 									{...props}
-									icon='dots-vertical'
+									icon="dots-vertical"
 									onPress={openMenu}
 								/>
 							)}
@@ -87,7 +88,8 @@ export const OrderItems = ({
 					)}
 				/>
 				<Card.Content
-					style={{ display: "flex", flexDirection: "column", rowGap: 10 }}>
+					style={{ display: "flex", flexDirection: "column", rowGap: 10 }}
+				>
 					<ItemsReceivedPercent per={items.per_ordered} />
 					<View style={styles.cardItems}>
 						<Text style={{ fontWeight: "bold" }}>{items.set_warehouse}</Text>
@@ -120,9 +122,7 @@ function MaterialDetails({
 	}
 	return (
 		<View style={{ flex: 1 }}>
-			<Text
-				style={{ textAlign: "center" }}
-				variant='titleMedium'>
+			<Text style={{ textAlign: "center" }} variant="titleMedium">
 				ORDERED ITEMS
 			</Text>
 			<View
@@ -132,12 +132,10 @@ function MaterialDetails({
 					rowGap: 9,
 					paddingVertical: 5,
 					paddingHorizontal: 10,
-				}}>
-				{orderItems.items.map(item => (
-					<MaterialItem
-						key={item.name}
-						item={item}
-					/>
+				}}
+			>
+				{orderItems.items.map((item) => (
+					<MaterialItem key={item.name} item={item} />
 				))}
 			</View>
 			<View
@@ -146,12 +144,13 @@ function MaterialDetails({
 					flexDirection: "row",
 					rowGap: 9,
 					flexWrap: "wrap",
-				}}>
-				<HillFreshPrimaryChip
-					text={`Date : ${format(orderItems.creation, "yyyy-MM-dd HH:mm:ss")} `}
+				}}
+			>
+				<LeoFreshPrimaryChip
+					Leo={`Date : ${format(orderItems.creation, "yyyy-MM-dd HH:mm:ss")} `}
 				/>
-				<HillFreshPrimaryChip text={`Created By : ${orderItems.owner}`} />
-				<HillFreshPrimaryChip
+				<LeoFreshPrimaryChip text={`Created By : ${orderItems.owner}`} />
+				<LeoFreshPrimaryChip
 					text={`% Received : ${orderItems.per_ordered.toFixed(2)} %`}
 				/>
 			</View>
@@ -167,7 +166,8 @@ function MaterialItem({ item }: { item: ReadSingleMaterialRequestItem }) {
 				flexDirection: "row",
 				alignItems: "center",
 				justifyContent: "space-between",
-			}}>
+			}}
+		>
 			<Image
 				source={{
 					uri: `${appConfig.PUBLIC_URL}${item.image}`,

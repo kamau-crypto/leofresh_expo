@@ -1,14 +1,15 @@
-import { HillFreshFieldForm, HillFreshPickerFormField } from "@/components";
+import { LeoFreshFieldForm, LeoFreshPickerFormField } from "@/components";
+import { LeoFreshPickerSearchFormField } from "@/components/Leofresh/LeoFreshPickerFormWithSearch";
 import { CreateStockMovementEntry } from "@/constants";
 import { useNamingSeries } from "@/hooks/naming_series";
+import { useCreateStockTransfer } from "@/hooks/useStockQueries";
 import { StockTransfer } from "@/services/stock.transfer";
 import { useProductsToSellStore } from "@/store/products";
 import { useProfileStore } from "@/store/profile";
 import { useWarehousesStore } from "@/store/warehouse";
 import { hideKeyboard } from "@/utils/keyboard";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { ScrollView, StyleSheet, ToastAndroid, View } from "react-native";
 import { Button, Text } from "react-native-paper";
@@ -29,9 +30,7 @@ const stock_movement_schema: ZodType<CustomCreateStockMovementEntry> = z.object(
 				item_code: z.string(),
 				s_warehouse: z.string(),
 				t_warehouse: z.string(),
-				qty: z.coerce
-					.number().describe("Item Quantity is required")
-					.min(0),
+				qty: z.coerce.number().describe("Item Quantity is required").min(0),
 				uom: z.string(),
 				conversion_factor: z.number(),
 				basic_rate: z.number(),
@@ -41,30 +40,32 @@ const stock_movement_schema: ZodType<CustomCreateStockMovementEntry> = z.object(
 );
 
 export function Movement() {
-	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const { warehouses } = useWarehousesStore();
-	const bottom = useBottomTabBarHeight();
 	const { profile } = useProfileStore();
 	const { items } = useProductsToSellStore();
+	const createStockTransfer = useCreateStockTransfer();
+
+	// Keep stock transfer instance for naming series only
 	const stkMovement = new StockTransfer({ docType: "Stock Entry" });
 	const naming_series = useNamingSeries({ classObject: stkMovement });
 
 	const { toWhs, fromWhs, allItems } = useMemo(() => {
 		if (warehouses && items) {
-			const mvmntWarehouses = warehouses.map(wh => ({
+			const mvmntWarehouses = warehouses.map((wh) => ({
 				label: wh.name,
 				value: wh.name,
+				_id: wh.name,
 			}));
 			//remove the current's shop warehouse
 			const toWhs = mvmntWarehouses.filter(
-				fwh => !profile!.warehouse_name.includes(fwh.value)
+				(fwh) => !profile!.warehouse_name.includes(fwh.value)
 			);
 
 			const fromWhs = [
 				{ label: profile!.warehouse_name, value: profile!.warehouse_name },
 			];
 
-			const itemToTransfer = items!.map(item => ({
+			const itemToTransfer = items!.map((item) => ({
 				item_name: item.item_name,
 				item_code: item.item_code,
 				s_warehouse: profile!.warehouse_name,
@@ -107,7 +108,7 @@ export function Movement() {
 			const targetWarehouse = getValues("target");
 			const findItems = getValues("items");
 
-			const items = findItems.map(v => ({
+			const items = findItems.map((v) => ({
 				...v,
 				t_warehouse: targetWarehouse,
 			}));
@@ -118,29 +119,28 @@ export function Movement() {
 	}, [watchTargetWarehouse]);
 
 	const handleStockMovement = async (data: CreateStockMovementEntry) => {
-		setIsLoading(true);
 		hideKeyboard();
 		const movableStocks = {
 			...data,
-			items: data.items.filter(data => data.qty > 0),
+			items: data.items.filter((data) => data.qty > 0),
 		};
 
-		const response = await stkMovement.transferStock({ data: movableStocks });
-		if (response.name) {
-			reset();
-			ToastAndroid.show("Stock movement successful", 100);
-			setIsLoading(false);
-		} else {
-			setIsLoading(false);
-			reset();
+		try {
+			const response = await createStockTransfer.mutateAsync(movableStocks);
+			if (response.name) {
+				reset();
+				ToastAndroid.show("Stock movement successful", 100);
+			}
+		} catch (error) {
+			ToastAndroid.show("Failed to transfer stock", 100);
 		}
 	};
 	return (
 		<ScrollView style={styles.container}>
 			<View style={styles.inputMiddle}>
 				<Text> Source Warehouse</Text>
-				<Text variant='labelMedium'>The Origin of the items</Text>
-				<HillFreshPickerFormField
+				<Text variant="labelMedium">The Origin of the items</Text>
+				<LeoFreshPickerFormField
 					control={control}
 					error={errors.items && errors.items[0]?.s_warehouse}
 					items={fromWhs}
@@ -149,48 +149,57 @@ export function Movement() {
 			</View>
 			<View style={styles.inputMiddle}>
 				<Text> Target Warehouse </Text>
-				<Text variant='labelMedium'>Where the items are moving to</Text>
-				<HillFreshPickerFormField
+				<Text variant="labelMedium">Where the items are moving to</Text>
+				<LeoFreshPickerSearchFormField
 					control={control}
+					name="target"
+					label=""
+					multiEnable={false}
+					value={getValues("target")}
 					error={errors.target}
-					items={toWhs}
-					name='target'
+					defaultValue={defaultValues.target}
+					searchText="Search warehouse"
+					setValue={setValue}
+					arrayList={toWhs}
+					selectedArrayList={
+						toWhs.filter((wh) => wh.value === watchTargetWarehouse) || []
+					}
 				/>
 			</View>
 			<View style={styles.inputMiddle}>
 				<Text> Items</Text>
-				<Text variant='labelMedium'>
+				<Text variant="labelMedium">
 					Adjust the quantities of items move. Items with a quantity of 0 (zero)
 					are not moved.
 				</Text>
 				{allItems.map((item, i) => (
-					<View
-						style={styles.items}
-						key={item.item_code + i}>
-						<Text variant='bodyMedium'>{item.item_name}</Text>
+					<View style={styles.items} key={item.item_code + i}>
+						<Text variant="bodyMedium">{item.item_name}</Text>
 						<View
 							style={{
 								display: "flex",
 								flexDirection: "row",
 								gap: 5,
 								alignItems: "center",
-							}}>
-							<HillFreshFieldForm
+							}}
+						>
+							<LeoFreshFieldForm
 								control={control}
 								error={errors.items && errors.items[i]?.qty}
 								defaultValue={item.qty}
 								name={`items.${i}.qty`}
 							/>
-							<Text variant='bodySmall'>{item.uom}</Text>
+							<Text variant="bodySmall">{item.uom}</Text>
 						</View>
 					</View>
 				))}
 			</View>
-			<View style={{ paddingBottom: bottom / 2 }}>
+			<View style={{ paddingBottom: 20 }}>
 				<Button
-					loading={isLoading}
-					mode='contained'
-					onPress={handleSubmit(handleStockMovement)}>
+					loading={createStockTransfer.isPending}
+					mode="contained"
+					onPress={handleSubmit(handleStockMovement)}
+				>
 					Move Stock
 				</Button>
 			</View>

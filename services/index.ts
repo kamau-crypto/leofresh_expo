@@ -1,4 +1,6 @@
+export * from "./account";
 export * from "./company";
+export * from "./delivery.note";
 export * from "./item";
 export * from "./journal.entry";
 export * from "./material.request";
@@ -7,4 +9,5 @@ export * from "./purchase.order";
 export * from "./sales.invoice";
 export * from "./sales.order";
 export * from "./supplier";
+export * from "./vehicle";
 export * from "./warehouse";

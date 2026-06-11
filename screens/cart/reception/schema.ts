@@ -1,5 +1,5 @@
 import { GetPurchaseOrderItem } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { ZodType, z } from "zod";
 
 export interface CreatePurchaseInvoice {
@@ -11,21 +11,20 @@ export interface CreatePurchaseInvoice {
 	items: CreatePurchaseInvoiceItem[];
 }
 
-interface CreatePurchaseInvoiceItem
-	extends Pick<
-		GetPurchaseOrderItem,
-		"qty" | "uom" | "rate" | "item_name" | "item_code" | "name"
-	> {}
+interface CreatePurchaseInvoiceItem extends Pick<
+	GetPurchaseOrderItem,
+	"qty" | "uom" | "rate" | "item_name" | "item_code" | "name"
+> {}
 //For Purchase Invoice
 export const createPurchaseInvoiceSchema: ZodType<CreatePurchaseInvoice> =
 	z.object({
-		delivery_note: z.string(
-			
-		).describe("The Delivery Note number is required"),
+		delivery_note: z.string().describe("The Delivery Note number is required"),
 		supplier: z.string().describe("A supplier is needed"),
-		driver_name: z.string({
-			error: "Delivery Driver is required",
-		}).describe("Delivery Driver required"),
+		driver_name: z
+			.string({
+				error: "Delivery Driver is required",
+			})
+			.describe("Delivery Driver required"),
 		reg_no: z.string({
 			error: "Vehicle registration Number is required",
 		}),
@@ -41,10 +40,10 @@ export const createPurchaseInvoiceSchema: ZodType<CreatePurchaseInvoice> =
 					name: z.string(),
 				})
 			)
-			.transform(items => {
-				const hasValidQuantity = items.some(item => item.qty > 0);
+			.transform((items) => {
+				const hasValidQuantity = items.some((item) => item.qty > 0);
 				if (!hasValidQuantity) {
-					throw new HillFreshError({
+					throw LeofreshError.notify({
 						message: "At least one item must have quantity greater than 1",
 					});
 				}

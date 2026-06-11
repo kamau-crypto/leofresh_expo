@@ -1,6 +1,6 @@
 import {
-	HillFreshFieldForm,
-	HillFreshPickerFormField,
+	LeoFreshFieldForm,
+	LeoFreshPickerFormField,
 	useSnackbar,
 } from "@/components";
 import {
@@ -58,6 +58,12 @@ export function PurchaseOrderReceptionItems({
 				name,
 			})
 		);
+		if (!suppliers) {
+			return {
+				itemsToView,
+				prodSuppliers: [],
+			};
+		}
 		const prodSuppliers = suppliers.map(({ supplier_name }) => ({
 			label: supplier_name,
 			value: supplier_name,
@@ -89,12 +95,12 @@ export function PurchaseOrderReceptionItems({
 
 	const handleCreatePurchaseInvoice = async (data: CreatePurchaseInvoice) => {
 		setIsLoading(true);
-		const deliveredItems = data.items.filter(d => d.qty > 0);
+		const deliveredItems = data.items.filter((d) => d.qty > 0);
 		//Create and submit purchase Receipt first before proceeding
 		const purchaseReceiptData: CreatePurchaseReceipt = {
 			company: profile!.company,
 			transporter_name: data.driver_name,
-			items: deliveredItems!.map(item => ({
+			items: deliveredItems!.map((item) => ({
 				purchase_order_item: item.name,
 				item_code: item.item_code,
 				item_name: item.item_name,
@@ -134,37 +140,37 @@ export function PurchaseOrderReceptionItems({
 	return (
 		<ScrollView style={styles.container}>
 			<FormProvider {...methods}>
-				<HillFreshPickerFormField<CreatePurchaseInvoice>
+				<LeoFreshPickerFormField<CreatePurchaseInvoice>
 					defaultValue={defaultValues.supplier}
 					control={control}
-					placeholder='Pick A Supplier'
+					placeholder="Pick A Supplier"
 					error={errors.supplier}
 					items={prodSuppliers}
-					name='supplier'
+					name="supplier"
 				/>
 				<DeliveryDatePicker />
 				<View style={styles.list}>
-					<HillFreshFieldForm<CreatePurchaseInvoice>
-						labelText='Delivery Note'
+					<LeoFreshFieldForm<CreatePurchaseInvoice>
+						labelText="Delivery Note"
 						style={styles.input}
-						name='delivery_note'
+						name="delivery_note"
 						control={control}
 						error={errors.delivery_note}
 						defaultValue={defaultValues.delivery_note}
 						dense={true}
 					/>
-					<HillFreshFieldForm<CreatePurchaseInvoice>
+					<LeoFreshFieldForm<CreatePurchaseInvoice>
 						style={styles.input}
-						labelText='Driver Name'
-						name='driver_name'
+						labelText="Driver Name"
+						name="driver_name"
 						control={control}
 						error={errors.driver_name}
 						dense={true}
 					/>
-					<HillFreshFieldForm<CreatePurchaseInvoice>
-						labelText='Vehicle Number Plate'
+					<LeoFreshFieldForm<CreatePurchaseInvoice>
+						labelText="Vehicle Number Plate"
 						style={styles.input}
-						name='reg_no'
+						name="reg_no"
 						control={control}
 						error={errors.reg_no}
 						dense={true}
@@ -172,20 +178,18 @@ export function PurchaseOrderReceptionItems({
 				</View>
 				<View style={styles.listItems}>
 					{items.items.map(({ image, item_name, qty, rate, uom }, i) => (
-						<View
-							key={item_name}
-							style={styles.item}>
+						<View key={item_name} style={styles.item}>
 							<View style={{ display: "flex", flexDirection: "column" }}>
-								<Text variant='titleLarge'>{item_name}</Text>
-								<Text variant='bodyMedium'>{uom}</Text>
+								<Text variant="titleLarge">{item_name}</Text>
+								<Text variant="bodyMedium">{uom}</Text>
 							</View>
-							<HillFreshFieldForm<CreatePurchaseInvoice>
-								labelText='Quantity'
+							<LeoFreshFieldForm<CreatePurchaseInvoice>
+								labelText="Quantity"
 								name={`items.${i}.qty`}
 								disabled={qty === 0 ? true : false}
 								control={control}
 								error={errors.items && errors.items[i]?.qty}
-								keyBoardType='numeric'
+								keyBoardType="numeric"
 								dense={true}
 								defaultValue={qty}
 							/>
@@ -196,8 +200,9 @@ export function PurchaseOrderReceptionItems({
 					loading={isLoading}
 					disabled={isLoading}
 					style={{ padding: 4, marginTop: 10 }}
-					mode='contained'
-					onPress={handleSubmit(handleCreatePurchaseInvoice)}>
+					mode="contained"
+					onPress={handleSubmit(handleCreatePurchaseInvoice)}
+				>
 					Submit
 				</Button>
 			</FormProvider>
@@ -222,20 +227,21 @@ function DeliveryDatePicker() {
 					padding: 4,
 					backgroundColor: appColors.colors.onPrimary,
 					gap: 8,
-				}}>
-				<Text variant='titleMedium'>Delivery Date</Text>
+				}}
+			>
+				<Text variant="titleMedium">Delivery Date</Text>
 				<DatePickerInput
-					locale='en'
+					locale="en"
 					label={"Delivery Date"}
 					value={new Date()}
-					onChange={d => updateDate(d)}
-					inputMode='start'
+					onChange={(d) => updateDate(d)}
+					inputMode="start"
 					style={{ width: 200 }}
 					validRange={{
 						startDate: new Date(),
 						endDate: addDays(new Date(), 5),
 					}}
-					mode='outlined'
+					mode="outlined"
 				/>
 				{errors.delivery_date && (
 					<Text style={{ color: "red" }}>{errors.delivery_date.message}</Text>

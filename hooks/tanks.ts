@@ -15,26 +15,10 @@ export function useGetCustomerTank() {
 	const { setTank } = useCustomerTankStore();
 	const [isLoading, setIsLoading] = useState<boolean>(true);
 
-	// const { isLoading, isError, refetch, isRefetching, data } = useQuery({
-	// 	queryKey: [...queryKeys.tank.all],
-	// 	queryFn: async () => {
-	// 		const tankClass = new Tanks({ docType: "Tank" });
-
-	// 		if (profile && profile.customer) {
-	// 			return await tankClass.getTank({ tank_name: profile.customer });
-	// 		}
-	// 	},
-	// });
-	// if (!isLoading && !isError && data) {
-	// 	setTank(data);
-	// } else {
-	// 	throw new HillFreshError({ message: "Failed to retrieve the tank" });
-	// }
-
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsLoading(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
@@ -60,28 +44,11 @@ export function useGetCustomerTankReading() {
 		useCustomerTankReadingStore();
 	const [isLoading, setIsLoading] = useState<boolean>(true);
 
-	// const { isLoading, isError, data, refetch, isRefetching } = useQuery({
-	// 	queryKey: [...queryKeys.tank.tankReading],
-	// 	queryFn: async () => {
-	// 		const tankClass = new Tanks({ docType: "Tank Reading" });
-
-	// 		if (tank) {
-	// 			return await tankClass.getLatestTankReading({
-	// 				tank: tank[0].tank,
-	// 			});
-	// 		}
-	// 	},
-	// });
-
-	// if (!isLoading && !isError && data) {
-	// 	return setTankReading(data);
-	// }
-
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsLoading(true);
 		setIsGettingReadings(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {
@@ -111,26 +78,10 @@ export function useGetCustomerTankDetails() {
 
 	const { setTankDetails } = useCustomerTankDetailsStore();
 
-	// const { data, isLoading, isError, refetch, isRefetching } = useQuery({
-	// 	queryKey: [...queryKeys.tank.tankDetails],
-	// 	queryFn: async () => {
-	// 		if (tank) {
-	// 			const tankClass = new Tanks({ docType: "Tank" });
-	// 			return await tankClass.getTankDetails({
-	// 				tank_name: tank[0].tank,
-	// 			});
-	// 		}
-	// 	},
-	// });
-
-	// if (!isLoading && !isError && data) {
-	// 	setTankDetails(data);
-	// }
-
 	const [fetchTrigger, setFetchTrigger] = useState(0);
 	const refetch = useCallback(() => {
 		setIsLoading(true);
-		setFetchTrigger(prevTrigger => prevTrigger + 1);
+		setFetchTrigger((prevTrigger) => prevTrigger + 1);
 	}, []);
 
 	useEffect(() => {

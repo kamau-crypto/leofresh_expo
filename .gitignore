@@ -35,3 +35,11 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 .qodo
+
+sample.json
+*.apk
+
+# docs
+docs/
+
+.env.local

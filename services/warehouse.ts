@@ -4,7 +4,7 @@ import {
 	ReadWarehouseStockLevel,
 	WarehouseEnum,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -28,14 +28,14 @@ export class Warehouse extends FrappeInstance {
 				await this.warehouseInstance.get(this.DocType, {
 					params: {
 						fields: JSON.stringify(["name", "is_group", "parent_warehouse"]),
-						limit_page_length: page_length,
+						limit_page_length: page_length * 5,
 					},
 				});
 			return whses.data.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({
-				message: `Failed to fetch HillFresh Errors ${msg}`,
+			throw LeofreshError.notify({
+				message: `Failed to fetch LeoFresh Errors ${msg}`,
 			});
 		}
 	}
@@ -58,7 +58,7 @@ export class Warehouse extends FrappeInstance {
 			return stockQuantities.data.data;
 		} catch (e: any) {
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: `Failed to retrieve the stock at warehouse ${msg}`,
 			});
 		}
@@ -86,7 +86,7 @@ export class Warehouse extends FrappeInstance {
 			return warehouses.data;
 		} catch (error: any) {
 			const msg = extractFrappeErrorMessage(error);
-			throw new HillFreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 }

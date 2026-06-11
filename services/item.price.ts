@@ -5,7 +5,8 @@ import {
 	PurchaseProducts,
 	SalesProducts,
 } from "@/constants";
-import { HillFreshError } from "@/utils/customError";
+import { AuthenticationError } from "@/utils/AuthenticationError";
+import { LeofreshError } from "@/utils/customError";
 import { extractFrappeErrorMessage } from "@/utils/error_handler";
 import { AxiosInstance, AxiosResponse } from "axios";
 import { FrappeInstance } from "./frappe";
@@ -48,8 +49,14 @@ export class ItemPrice
 				);
 			return response.data.message.data;
 		} catch (e: any) {
+			// Silently return empty array for auth errors (user is being redirected)
+			if (AuthenticationError.isAuthError(e)) {
+				return [];
+			}
+
+			// For other errors, throw LeofreshError
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({ message: msg });
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 
@@ -64,8 +71,14 @@ export class ItemPrice
 				});
 			return naming_series.data.data;
 		} catch (e: any) {
+			// Silently return null for auth errors (user is being redirected)
+			if (AuthenticationError.isAuthError(e)) {
+				return null as any;
+			}
+
+			// For other errors, throw LeofreshError
 			const msg = extractFrappeErrorMessage(e);
-			throw new HillFreshError({
+			throw LeofreshError.notify({
 				message: "ItemPrice Naming series not found " + msg,
 			});
 		}
@@ -86,9 +99,14 @@ export class ItemPrice
 				);
 			return response.data.message.data;
 		} catch (e: any) {
-			const msg = extractFrappeErrorMessage(e);
+			// Silently return empty array for auth errors (user is being redirected)
+			if (AuthenticationError.isAuthError(e)) {
+				return [];
+			}
 
-			throw new HillFreshError({ message: msg });
+			// For other errors, throw LeofreshError
+			const msg = extractFrappeErrorMessage(e);
+			throw LeofreshError.notify({ message: msg });
 		}
 	}
 }
