@@ -79,6 +79,16 @@ export const queryKeys = {
 	account: {
 		VAT_ACCOUNT: "VAT_ACCOUNT" as const,
 	},
+	vehicles: {
+		LIST_VEHICLES: "LIST_VEHICLES" as const,
+	},
+	purchase_order: {
+		PURCHASE_ORDER_DETAILS: "PURCHASE_ORDER_DETAILS" as const,
+	},
+	material_request: {
+		MATERIAL_REQUEST_DETAILS: "MATERIAL_REQUEST_DETAILS" as const,
+		DELIVERY_NOTE: "DELIVERY_NOTE" as const,
+	},
 } as const;
 
 /**
