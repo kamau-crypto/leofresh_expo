@@ -1,4 +1,8 @@
-import { LeoFreshFieldForm, useSnackbar } from "@/components";
+import {
+	LeoFreshDatePicker,
+	LeoFreshFieldForm,
+	useSnackbar,
+} from "@/components";
 import {
 	appColors,
 	commonStyles,
@@ -27,7 +31,6 @@ import { useMemo, useState } from "react";
 import { FormProvider, useForm, useFormContext } from "react-hook-form";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Button, Text } from "react-native-paper";
-import { DatePickerInput } from "react-native-paper-dates";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { BottledWater } from "./BottledWater";
 import { useCalculateGrandTotal, useSalesVAT } from "./hooks";
@@ -441,18 +444,11 @@ function PostingDatePicker() {
 				}}
 			>
 				<Text variant="titleMedium">Sales Invoice Date</Text>
-				<DatePickerInput
-					withDateFormatInLabel={true}
-					clearButtonMode="unless-editing"
-					disableFullscreenUI={true}
-					textAlign="center"
+				<LeoFreshDatePicker
 					locale="en"
-					label="Sales Invoice Date"
 					value={date}
 					onChange={updateDate}
-					inputMode="start"
 					style={{ maxWidth: "100%" }}
-					mode="outlined"
 				/>
 				{errors.posting_date && (
 					<Text style={{ color: "red" }}>{errors.posting_date.message}</Text>

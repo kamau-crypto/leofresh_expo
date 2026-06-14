@@ -1,4 +1,8 @@
-import { LeoFreshFieldForm, useSnackbar } from "@/components";
+import {
+	LeoFreshDatePicker,
+	LeoFreshFieldForm,
+	useSnackbar,
+} from "@/components";
 import { LeoFreshPickerSearchFormField } from "@/components/Leofresh/LeoFreshPickerFormWithSearch";
 import { appColors, commonStyles, JournalAccounts } from "@/constants";
 import { useRetrieveExpenseAccounts } from "@/hooks/expense";
@@ -12,7 +16,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { ActivityIndicator, Button, Text } from "react-native-paper";
-import { DatePickerInput } from "react-native-paper-dates";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { create_journal_entry, CreateJournalEntryRecord } from "./schema";
 
@@ -176,18 +179,11 @@ export function ExpensesForm() {
 						}}
 					>
 						<Text variant="titleMedium">Expense Date</Text>
-						<DatePickerInput
-							withDateFormatInLabel={true}
-							clearButtonMode="unless-editing"
-							disableFullscreenUI={true}
-							textAlign="center"
+						<LeoFreshDatePicker
 							locale="en"
-							label={getValues("posting_date") ? "" : "Expense Date"}
 							value={date}
 							onChange={updateDate}
-							inputMode="start"
 							style={{ maxWidth: "100%" }}
-							mode="outlined"
 						/>
 						{errors.posting_date && (
 							<Text style={{ color: "red" }}>
@@ -206,7 +202,7 @@ export function ExpensesForm() {
 					arrayList={allExpenseAccnts}
 					error={errors.accounts && errors.accounts[1]?.account}
 					label={"Select the Expense Account"}
-					value={getValues(`accounts.${1}.account`)}
+					value={getValues(`accounts.${1}.account`) ?? ""}
 					selectedArrayList={[]}
 					multiEnable={false}
 					setValue={setValue}
