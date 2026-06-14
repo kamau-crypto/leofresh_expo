@@ -1,6 +1,6 @@
 import { LeoFreshModalHeader } from "@/components";
 import { ForgotPassword } from "@/screens/ForgotPassword";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation } from "expo-router/react-navigation";
 import React from "react";
 import { KeyboardAvoidingView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
