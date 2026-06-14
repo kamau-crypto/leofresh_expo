@@ -145,7 +145,7 @@ export function ExpensesForm() {
 		setValue("posting_date", format(dates, "yyyy-MM-dd"));
 	};
 
-	if (fetchExpenses) {
+	if (fetchExpenses || isLoading) {
 		return <ActivityIndicator size={"large"} animating={true} />;
 	}
 
