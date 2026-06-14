@@ -1,4 +1,4 @@
-import { useHeaderHeight } from "@react-navigation/elements";
+import { useHeaderHeight } from "expo-router/react-navigation";
 import { ReactNode } from "react";
 import { KeyboardAvoidingView, StyleProp, ViewStyle } from "react-native";
 
