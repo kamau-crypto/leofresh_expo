@@ -114,6 +114,13 @@ export function ShopPicker({ allProfiles }: { allProfiles: ReadPOSProfile[] }) {
 					multiEnable={false}
 					value={profile?.customer ?? shops.value}
 					onSelection={(value: SelectedItem): void => {
+						if (value.selectedList.length === 0) {
+							setShops({
+								...shops,
+								error: "Error selecting shop. Please try again.",
+							});
+							return;
+						}
 						setShops({
 							...shops,
 							value: value.text,
