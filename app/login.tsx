@@ -32,7 +32,7 @@ export default function login() {
 				}}
 			>
 				<Text variant="titleLarge" style={styles.heading}>
-					Login to Leofresh
+					Login to BizMaji
 				</Text>
 			</View>
 			<Animated.View style={{ flex: 1, width: "100%", marginBottom: 40 }}>
