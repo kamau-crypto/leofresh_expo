@@ -7,17 +7,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	version: "0.0.2",
 	orientation: "portrait",
 	icon: "./assets/images/icon.png",
-	jsEngine: "hermes",
 	scheme: "myapp",
 	userInterfaceStyle: "automatic",
-	newArchEnabled: true,
 	androidStatusBar: {
 		barStyle: "dark-content",
-	},
-	splash: {
-		image: "./assets/images/adaptive-icon.png",
-		resizeMode: "contain",
-		backgroundColor: "#ffffff",
 	},
 	ios: {
 		supportsTablet: true,
@@ -29,7 +22,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		},
 	},
 	android: {
-		edgeToEdgeEnabled: true,
 		permissions: [
 			"INTERNET",
 			"ACCESS_NETWORK_STATE",
@@ -53,6 +45,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	},
 	plugins: [
 		"expo-router",
+		"expo-image",
+		"expo-splash-screen",
+		"expo-status-bar",
 		"./plugins/withNetworkSecurityConfig",
 		[
 			"expo-asset",
@@ -100,7 +95,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		],
 		"expo-web-browser",
 		[
-			"@sentry/react-native/expo",
+			"@sentry/react-native",
 			{
 				organization: "kitan",
 				project: "leofresh-expo",
@@ -109,6 +104,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		],
 	],
 	experiments: {
+		reactCompiler: true,
 		typedRoutes: true,
 	},
 	extra: {
@@ -123,5 +119,5 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	owner: "kamaupeter343",
 	runtimeVersion: {
 		policy: "appVersion",
-	}
+	},
 });
