@@ -1,4 +1,5 @@
-import {Leo
+import { LeoFreshMenuOptions, LeoFreshPrimaryChip } from "@/components";
+import {
 	appColors,
 	ReadMultipleMaterialRequestsData,
 	ReadSingleMaterialRequestData,
@@ -40,15 +41,16 @@ export const OrderItems = ({
 		getItems();
 	}, []);
 
+	const openMenu = () => setVisible((prev) => !prev);
+
+	const closeMenu = () => setVisible(false);
+
 	const { options } = useGenerateInternalProcMenuItems({
 		refetch,
 		item: { ...items, origin: "Material Request" },
 		materialRequest,
+		closeMenu,
 	});
-
-	const openMenu = () => setVisible((prev) => !prev);
-
-	const closeMenu = () => setVisible(false);
 
 	const handleCardPress = useCallback(() => {
 		setOpenItemsModal((prev) => !prev);
@@ -74,7 +76,7 @@ export const OrderItems = ({
 					titleStyle={{ fontWeight: "bold", fontSize: 16 }}
 					right={(props) => (
 						<LeoFreshMenuOptions
-							LeoItems={options}
+							menuItems={options}
 							visible={visible}
 							closeMenu={closeMenu}
 							Anchor={() => (
@@ -147,7 +149,7 @@ function MaterialDetails({
 				}}
 			>
 				<LeoFreshPrimaryChip
-					Leo={`Date : ${format(orderItems.creation, "yyyy-MM-dd HH:mm:ss")} `}
+					text={`Date : ${format(orderItems.creation, "yyyy-MM-dd HH:mm:ss")} `}
 				/>
 				<LeoFreshPrimaryChip text={`Created By : ${orderItems.owner}`} />
 				<LeoFreshPrimaryChip
