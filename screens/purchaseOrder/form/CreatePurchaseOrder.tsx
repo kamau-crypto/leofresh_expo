@@ -1,4 +1,8 @@
-import { LeoFreshPickerFormField, useSnackbar } from "@/components";
+import {
+	LeoFreshDatePickerInput,
+	LeoFreshPickerFormField,
+	useSnackbar,
+} from "@/components";
 import { appColors, ItemGroup, PurchaseOrderDetails } from "@/constants";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -16,7 +20,6 @@ import { useMemo, useState } from "react";
 import { FormProvider, useForm, useFormContext } from "react-hook-form";
 import { Image, ScrollView, StyleSheet, View } from "react-native";
 import { Button, IconButton, Text, TextInput } from "react-native-paper";
-import { DatePickerInput } from "react-native-paper-dates";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import {
 	AddPurchaseOrder,
@@ -220,18 +223,12 @@ function DeliveryDatePicker() {
 				}}
 			>
 				<Text variant="titleMedium">Delivery Date</Text>
-				<DatePickerInput
-					locale="en"
-					label="Delivery Date"
+				<LeoFreshDatePickerInput
 					value={deliveryDate}
-					onChange={(d) => updateDate(d)}
-					inputMode="start"
+					onChange={updateDate}
 					style={{ width: 200 }}
-					validRange={{
-						startDate: subDays(new Date(), 1),
-						endDate: addDays(new Date(), 5),
-					}}
-					mode="outlined"
+					minimumDate={subDays(new Date(), 1)}
+					maximumDate={addDays(new Date(), 5)}
 				/>
 				{errors.schedule_date && (
 					<Text style={{ color: "red" }}>{errors.schedule_date.message}</Text>

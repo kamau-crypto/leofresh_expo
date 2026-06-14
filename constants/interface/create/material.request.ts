@@ -15,6 +15,8 @@ export interface MaterialRequestItem {
 	uom: string;
 	from_warehouse: string;
 	warehouse: string;
+	expense_account?: string;
+	cost_center?: string;
 	schedule_date: string;
 }
 

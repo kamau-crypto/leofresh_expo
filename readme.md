@@ -44,7 +44,7 @@ to ai Built with modern React Native technologies and integrated with Frappe bac
 
 ### Frontend
 
-- **Framework**: Expo SDK 54
+- **Framework**: Expo SDK 56
 - **Language**: TypeScript
 - **UI Library**: React Native Paper
 - **State Management**: Zustand

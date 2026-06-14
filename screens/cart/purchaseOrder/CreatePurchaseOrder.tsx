@@ -98,13 +98,13 @@ export const CreatePurchaseOrderViaCart = React.memo(
 			let responseString: string = "";
 			if (data.supplier.toLowerCase().includes("leofresh")) {
 				responseString = await createInternalProcurement({
-					data: { ...cartItems, ...data },
+					data: { ...data, set_from_warehouse: cartItems.set_from_warehouse },
 					materialRequest,
 					profile: profile!,
 				});
 			} else {
 				responseString = await createPurchaseOrder({
-					data: { ...cartItems, ...data },
+					data: { ...data },
 					naming_series,
 					purchaseOrder,
 				});

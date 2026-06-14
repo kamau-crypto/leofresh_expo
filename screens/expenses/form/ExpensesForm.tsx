@@ -1,4 +1,8 @@
-import { LeoFreshFieldForm, useSnackbar } from "@/components";
+import {
+	LeoFreshDatePickerInput,
+	LeoFreshFieldForm,
+	useSnackbar,
+} from "@/components";
 import { LeoFreshPickerSearchFormField } from "@/components/Leofresh/LeoFreshPickerFormWithSearch";
 import { appColors, commonStyles, JournalAccounts } from "@/constants";
 import { useRetrieveExpenseAccounts } from "@/hooks/expense";
@@ -12,13 +16,13 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { ActivityIndicator, Button, Text } from "react-native-paper";
-import { DatePickerInput } from "react-native-paper-dates";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { create_journal_entry, CreateJournalEntryRecord } from "./schema";
 
 export function ExpensesForm() {
 	const [isLoading, setIsLoading] = useState<boolean>(false);
-	const [date, setDate] = useState<Date>(new Date());
+	const [toggleDatePicker, setToggleDatePicker] = useState<boolean>(false);
+	const [activeDate, setActiveDate] = useState<Date>(new Date());
 	const { profile } = useProfileStore();
 	const router = useRouter();
 	const {
@@ -137,11 +141,11 @@ export function ExpensesForm() {
 
 	const updateDate = (date: Date | undefined) => {
 		const dates = date ?? new Date();
-		setDate(dates);
+		setActiveDate(dates);
 		setValue("posting_date", format(dates, "yyyy-MM-dd"));
 	};
 
-	if (fetchExpenses) {
+	if (fetchExpenses || isLoading) {
 		return <ActivityIndicator size={"large"} animating={true} />;
 	}
 
@@ -173,21 +177,15 @@ export function ExpensesForm() {
 							alignItems: "center",
 							flex: 1,
 							backgroundColor: appColors.colors.onPrimary,
+							padding: 8,
 						}}
 					>
-						<Text variant="titleMedium">Expense Date</Text>
-						<DatePickerInput
-							withDateFormatInLabel={true}
-							clearButtonMode="unless-editing"
-							disableFullscreenUI={true}
-							textAlign="center"
-							locale="en"
-							label={getValues("posting_date") ? "" : "Expense Date"}
-							value={date}
+						<LeoFreshDatePickerInput
+							label="Select the Expense Date"
+							value={activeDate}
 							onChange={updateDate}
-							inputMode="start"
-							style={{ maxWidth: "100%" }}
-							mode="outlined"
+							toggleVisible={toggleDatePicker}
+							setToggleVisible={setToggleDatePicker}
 						/>
 						{errors.posting_date && (
 							<Text style={{ color: "red" }}>
@@ -206,7 +204,7 @@ export function ExpensesForm() {
 					arrayList={allExpenseAccnts}
 					error={errors.accounts && errors.accounts[1]?.account}
 					label={"Select the Expense Account"}
-					value={getValues(`accounts.${1}.account`)}
+					value={getValues(`accounts.${1}.account`) ?? ""}
 					selectedArrayList={[]}
 					multiEnable={false}
 					setValue={setValue}

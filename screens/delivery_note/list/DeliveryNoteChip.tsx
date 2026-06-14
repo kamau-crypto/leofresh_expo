@@ -10,6 +10,8 @@ export function DeliveryNoteChip({ text }: { text: string }) {
 			return <LeoFreshChip text={text} variant="warning" />;
 		case "Completed":
 			return <LeoFreshChip text={text} variant="success" />;
+		case "Closed":
+			return <LeoFreshChip text={text} variant="success" />;
 		default:
 			return <LeoFreshChip text={text} variant="warning" />;
 	}

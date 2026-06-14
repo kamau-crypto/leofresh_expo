@@ -1,4 +1,4 @@
-import { LeoFreshFieldForm } from "@/components";
+import { LeoFreshDatePickerInput, LeoFreshFieldForm } from "@/components";
 import {
 	appColors,
 	CreateStockReconciliation,
@@ -24,7 +24,6 @@ import {
 	View,
 } from "react-native";
 import { Button, Text } from "react-native-paper";
-import { DatePickerInput } from "react-native-paper-dates";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { z, ZodType } from "zod";
 
@@ -155,18 +154,10 @@ export function Stock() {
 						}}
 					>
 						<Text variant="titleMedium">Stock Reconciliation Date</Text>
-						<DatePickerInput
-							withDateFormatInLabel={true}
-							clearButtonMode="unless-editing"
-							disableFullscreenUI={true}
-							textAlign="center"
-							locale="en"
-							label="Stock Reconciliation Date"
+						<LeoFreshDatePickerInput
 							value={date}
 							onChange={updateDate}
-							inputMode="start"
 							style={{ maxWidth: "100%" }}
-							mode="outlined"
 						/>
 						{errors.posting_date && (
 							<Text style={{ color: "red" }}>

@@ -54,13 +54,13 @@ export function useGetWarehouses() {
 	);
 	const { profile } = useProfileStore();
 	const { limit } = useResultStore();
-	const wh = new Warehouse({
-		docType: "Warehouse",
-	});
 
 	const { data, error, refetch } = useQuery({
 		queryKey: [queryKeys.warehouse.ALL],
 		queryFn: async () => {
+			const wh = new Warehouse({
+				docType: "Warehouse",
+			});
 			const allWarehouses = await wh.retrieveWarehouses({
 				page_length: limit,
 			});
@@ -83,7 +83,7 @@ export function useGetWarehouses() {
 		}
 	}, [data]);
 
-	return { refetch };
+	return { refetch, data };
 }
 
 export function useGetStockLevels() {

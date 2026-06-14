@@ -51,6 +51,8 @@ export async function createInternalProcurement({
 			uom,
 			schedule_date: data.schedule_date,
 			from_warehouse: data.set_from_warehouse ?? profile!.source_warehouse,
+			expense_account: profile!.expense_account,
+			cost_center: profile!.cost_center,
 			warehouse: profile!.warehouse_name,
 		})
 	);

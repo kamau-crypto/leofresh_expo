@@ -16,6 +16,7 @@ export interface CreateStockMovementEntryItem {
 	t_warehouse: string;
 	qty: number;
 	uom: string;
+	cost_center: string;
 	conversion_factor: number;
 	basic_rate: number;
 }

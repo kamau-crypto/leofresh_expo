@@ -12,6 +12,7 @@ export interface PurchaseOrderDetails {
 	buying_price_list: string;
 	items: CreatePurchaseOrderItem[];
 	set_warehouse: string;
+	set_from_warehouse: string;
 }
 
 export interface CreatePurchaseOrderItem {

@@ -83,10 +83,6 @@ config.resolver = {
 	platforms: ["ios", "android", "native", "web"],
 	// Add cache configuration
 	useWatchman: true,
-	// Add specific extensions to resolve
-	sourceExts: ["js", "jsx", "ts", "tsx", "json", "mjs", "cjs"],
-	// Add asset extensions
-	assetExts: ["png", "jpg", "jpeg", "gif", "webp", "mp4", "ttf", "otf"],
 	// Enable node modules resolution for better tree shaking
 	// nodeModulesPaths: [__dirname + "/node_modules"],
 };

@@ -1,17 +1,23 @@
-import { LeoFreshFieldForm, useSnackbar } from "@/components";
+import {
+	LeoFreshDatePickerInput,
+	LeoFreshFieldForm,
+	LeoFreshPickerFormField,
+	useSnackbar,
+} from "@/components";
 import {
 	appColors,
 	CreateStockMovementEntry,
 	CreateStockMovementEntryItem,
 	ReadSingleMaterialRequestData,
 } from "@/constants";
+import { useListVehicles } from "@/hooks/vehicle";
 import { StockTransfer } from "@/services/stock.transfer";
 import { useProfileStore } from "@/store/profile";
 import { useMaterialReceptionStore } from "@/store/receptionstore";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 import { addDays } from "date-fns";
 import { useRouter } from "expo-router";
+import { useBottomTabBarHeight } from "expo-router/js-tabs";
 import React, { useMemo, useState } from "react";
 import { FormProvider, useForm, useFormContext } from "react-hook-form";
 import {
@@ -21,9 +27,9 @@ import {
 	View,
 } from "react-native";
 import { Button, Text } from "react-native-paper";
-import { DatePickerInput } from "react-native-paper-dates";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { CreatePurchaseInvoice } from "../schema";
+import { MaterialRequestDeliveryNotes } from "./MaterialRequestDeliveryNotes";
 import { createStockMovementEntry } from "./schema";
 
 export function MaterialReceptionItems({
@@ -35,10 +41,14 @@ export function MaterialReceptionItems({
 	const [stockTransferItems, setStockTransferItems] =
 		useState<ReadSingleMaterialRequestData>(items);
 	const { profile } = useProfileStore();
+
 	const stockTransfer = new StockTransfer({ docType: "Stock Entry" });
+
+	const { data: vehicles, isLoading: vehiclesLoading } = useListVehicles();
+
 	const bottom = useBottomTabBarHeight();
 
-	const { itemsToView } = useMemo(() => {
+	const { itemsToView, activeVehicles } = useMemo(() => {
 		const itemsToView: CreateStockMovementEntryItem[] =
 			stockTransferItems.items.map(
 				({
@@ -60,11 +70,20 @@ export function MaterialReceptionItems({
 					t_warehouse: warehouse,
 					basic_rate: rate,
 					conversion_factor,
+					cost_center: profile!.cost_center,
 				})
 			);
+		if (!vehicles) {
+			return { activeVehicles: [], itemsToView, delivery_note: [] };
+		}
 
-		return { itemsToView };
-	}, [items]);
+		const vehicleOptions = vehicles.map(({ make, license_plate }) => ({
+			value: license_plate,
+			label: `${make} - ${license_plate}`,
+		}));
+
+		return { itemsToView, activeVehicles: vehicleOptions };
+	}, [items, vehicles]);
 
 	const defaultValues: CreateStockMovementEntry = {
 		delivery_note: "",
@@ -88,9 +107,7 @@ export function MaterialReceptionItems({
 	const router = useRouter();
 	const { clearReceptionCart } = useMaterialReceptionStore();
 
-	const handleCreatePurchaseInvoice = async (
-		data: CreateStockMovementEntry
-	) => {
+	const handleCreateStockEntry = async (data: CreateStockMovementEntry) => {
 		setIsLoading(true);
 		const deliveredItems = data.items.filter((d) => d.qty > 0);
 
@@ -100,13 +117,15 @@ export function MaterialReceptionItems({
 			from_warehouse: item.s_warehouse,
 			to_warehouse: item.t_warehouse,
 			material_request_item: item.item_name,
+			cost_center: item.cost_center || profile!.cost_center,
 		}));
 
 		const receivedStockItems = {
 			...data,
 			items: stockItems,
-			from_warehouse: profile!.source_warehouse,
+			from_warehouse: items.set_from_warehouse || profile!.source_warehouse,
 			to_warehouse: profile!.warehouse_name,
+			delivery_note_no: data.delivery_note,
 		};
 		//Create a Purchase Receipt
 		const stockTranfer = await stockTransfer.transferStock({
@@ -133,7 +152,7 @@ export function MaterialReceptionItems({
 				<KeyboardAvoidingView>
 					<DeliveryDatePicker />
 					<View style={styles.list}>
-						<LeoFreshFieldForm<CreateStockMovementEntry>
+						{/* <LeoFreshFieldForm<CreateStockMovementEntry>
 							labelText="Delivery Note"
 							style={styles.input}
 							name="delivery_note"
@@ -141,7 +160,8 @@ export function MaterialReceptionItems({
 							error={errors.delivery_note}
 							defaultValue={defaultValues.delivery_note}
 							dense={true}
-						/>
+						/> */}
+						<MaterialRequestDeliveryNotes materialRequestName={items.name} />
 						<LeoFreshFieldForm<CreateStockMovementEntry>
 							style={styles.input}
 							labelText="Driver Name"
@@ -150,14 +170,16 @@ export function MaterialReceptionItems({
 							error={errors.driver_name}
 							dense={true}
 						/>
-						<LeoFreshFieldForm<CreateStockMovementEntry>
-							labelText="Vehicle Number Plate"
-							style={styles.input}
-							name="reg_no"
-							control={control}
-							error={errors.reg_no}
-							dense={true}
-						/>
+						<View>
+							<Text style={styles.text}>Select Vehicle Number Plate</Text>
+							<LeoFreshPickerFormField<CreateStockMovementEntry>
+								items={activeVehicles}
+								style={styles.input}
+								name="reg_no"
+								control={control}
+								error={errors.reg_no}
+							/>
+						</View>
 					</View>
 					<View style={styles.listItems}>
 						{items.items.map(({ image, item_name, qty, rate, uom }, i) => (
@@ -184,7 +206,7 @@ export function MaterialReceptionItems({
 						disabled={isLoading}
 						style={{ padding: 4, marginTop: 10, marginBottom: bottom }}
 						mode="contained"
-						onPress={handleSubmit(handleCreatePurchaseInvoice)}
+						onPress={handleSubmit(handleCreateStockEntry)}
 					>
 						Submit
 					</Button>
@@ -214,18 +236,12 @@ function DeliveryDatePicker() {
 				}}
 			>
 				<Text variant="titleMedium">Delivery Date</Text>
-				<DatePickerInput
-					locale="en"
-					label={"Delivery Date"}
+				<LeoFreshDatePickerInput
 					value={new Date()}
-					onChange={(d) => updateDate(d)}
-					inputMode="start"
+					onChange={updateDate}
 					style={{ width: 200 }}
-					validRange={{
-						startDate: new Date(),
-						endDate: addDays(new Date(), 5),
-					}}
-					mode="outlined"
+					minimumDate={new Date()}
+					maximumDate={addDays(new Date(), 5)}
 				/>
 				{errors.delivery_date && (
 					<Text style={{ color: "red" }}>{errors.delivery_date.message}</Text>
