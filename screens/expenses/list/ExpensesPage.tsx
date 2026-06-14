@@ -13,7 +13,7 @@ import {
 	TouchableOpacity,
 	View,
 } from "react-native";
-import { ActivityIndicator, Card, FAB, Text } from "react-native-paper";
+import { Card, FAB, Text } from "react-native-paper";
 
 export function ExpensesPage() {
 	return (
@@ -72,15 +72,14 @@ function ExpensesFlatList() {
 		return Array.from(new Set(allExpense));
 	}, [allExpense]);
 
-	if (isLoading) {
-		return <ActivityIndicator size={"small"} />;
-	}
-
 	return (
 		<FlatList
 			style={{ height: "100%", width: "100%" }}
 			refreshControl={
-				<RefreshControl refreshing={isRefetching} onRefresh={() => refetch()} />
+				<RefreshControl
+					refreshing={isRefetching || isLoading}
+					onRefresh={() => refetch()}
+				/>
 			}
 			ListHeaderComponent={() => (
 				<Text
