@@ -1,5 +1,5 @@
 import {
-	LeoFreshDatePicker,
+	LeoFreshDatePickerInput,
 	LeoFreshFieldForm,
 	useSnackbar,
 } from "@/components";
@@ -21,7 +21,8 @@ import { create_journal_entry, CreateJournalEntryRecord } from "./schema";
 
 export function ExpensesForm() {
 	const [isLoading, setIsLoading] = useState<boolean>(false);
-	const [date, setDate] = useState<Date>(new Date());
+	const [toggleDatePicker, setToggleDatePicker] = useState<boolean>(false);
+	const [activeDate, setActiveDate] = useState<Date>(new Date());
 	const { profile } = useProfileStore();
 	const router = useRouter();
 	const {
@@ -140,7 +141,7 @@ export function ExpensesForm() {
 
 	const updateDate = (date: Date | undefined) => {
 		const dates = date ?? new Date();
-		setDate(dates);
+		setActiveDate(dates);
 		setValue("posting_date", format(dates, "yyyy-MM-dd"));
 	};
 
@@ -176,14 +177,15 @@ export function ExpensesForm() {
 							alignItems: "center",
 							flex: 1,
 							backgroundColor: appColors.colors.onPrimary,
+							padding: 8,
 						}}
 					>
-						<Text variant="titleMedium">Expense Date</Text>
-						<LeoFreshDatePicker
-							locale="en"
-							value={date}
+						<LeoFreshDatePickerInput
+							label="Select the Expense Date"
+							value={activeDate}
 							onChange={updateDate}
-							style={{ maxWidth: "100%" }}
+							toggleVisible={toggleDatePicker}
+							setToggleVisible={setToggleDatePicker}
 						/>
 						{errors.posting_date && (
 							<Text style={{ color: "red" }}>

@@ -1,4 +1,4 @@
-import { LeoFreshDatePicker, useSnackbar } from "@/components";
+import { LeoFreshDatePickerInput, useSnackbar } from "@/components";
 import { appColors, CreateMaterialRequest, ItemGroup } from "@/constants";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -202,8 +202,7 @@ function DeliveryDatePicker() {
 				}}
 			>
 				<Text variant="titleMedium">Delivery Date</Text>
-				<LeoFreshDatePicker
-					locale="en"
+				<LeoFreshDatePickerInput
 					value={getValues("schedule_date")}
 					onChange={updateDate}
 					style={{ width: 200 }}

@@ -1,5 +1,5 @@
 import {
-	LeoFreshDatePicker,
+	LeoFreshDatePickerInput,
 	LeoFreshFieldForm,
 	LeoFreshPickerFormField,
 	useSnackbar,
@@ -236,8 +236,7 @@ function DeliveryDatePicker() {
 				}}
 			>
 				<Text variant="titleMedium">Delivery Date</Text>
-				<LeoFreshDatePicker
-					locale="en"
+				<LeoFreshDatePickerInput
 					value={new Date()}
 					onChange={updateDate}
 					style={{ width: 200 }}

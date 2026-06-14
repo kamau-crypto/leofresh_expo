@@ -1,5 +1,5 @@
 import {
-	LeoFreshDatePicker,
+	LeoFreshDatePickerInput,
 	LeoFreshFieldForm,
 	useSnackbar,
 } from "@/components";
@@ -444,8 +444,7 @@ function PostingDatePicker() {
 				}}
 			>
 				<Text variant="titleMedium">Sales Invoice Date</Text>
-				<LeoFreshDatePicker
-					locale="en"
+				<LeoFreshDatePickerInput
 					value={date}
 					onChange={updateDate}
 					style={{ maxWidth: "100%" }}

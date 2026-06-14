@@ -1,4 +1,4 @@
-import { LeoFreshDatePicker, LeoFreshFieldForm } from "@/components";
+import { LeoFreshDatePickerInput, LeoFreshFieldForm } from "@/components";
 import {
 	appColors,
 	CreateStockReconciliation,
@@ -154,8 +154,7 @@ export function Stock() {
 						}}
 					>
 						<Text variant="titleMedium">Stock Reconciliation Date</Text>
-						<LeoFreshDatePicker
-							locale="en"
+						<LeoFreshDatePickerInput
 							value={date}
 							onChange={updateDate}
 							style={{ maxWidth: "100%" }}
