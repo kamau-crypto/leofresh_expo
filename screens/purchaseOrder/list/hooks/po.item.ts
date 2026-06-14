@@ -10,10 +10,12 @@ export function useGeneratePurchaseOrderMenuItems({
 	item,
 	purchaseOrder,
 	refetch,
+	closeMenu,
 }: {
 	item: PurchaseOrderWithOrigin;
 	purchaseOrder: PurchaseOrder;
 	refetch: () => void;
+	closeMenu: () => void;
 }): {
 	options: MenuItemProps[];
 } {
@@ -32,6 +34,7 @@ export function useGeneratePurchaseOrderMenuItems({
 						name: item.name,
 					});
 					show({ message: "Purchase Order Submitted Successfully" });
+					closeMenu();
 					refetch();
 				},
 			},
@@ -50,6 +53,7 @@ export function useGeneratePurchaseOrderMenuItems({
 							onPress: () => router.replace("/(protected)/(tabs)/cart"),
 						},
 					});
+					closeMenu();
 					router.replace("/(protected)/(tabs)/cart");
 					refetch();
 				},
@@ -65,6 +69,7 @@ export function useGeneratePurchaseOrderMenuItems({
 							label: "Success",
 						},
 					});
+					closeMenu();
 					refetch();
 				},
 			},
@@ -92,6 +97,7 @@ export function useGeneratePurchaseOrderMenuItems({
 								label: "Error",
 							},
 						});
+						closeMenu();
 						refetch();
 					}
 				},
@@ -106,6 +112,7 @@ export function useGeneratePurchaseOrderMenuItems({
 					show({
 						message: `Purchase Order ${item.name} resent to supplier ${item.supplier}`,
 					});
+					closeMenu();
 					refetch();
 				},
 			},

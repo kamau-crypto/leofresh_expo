@@ -14,10 +14,12 @@ export function useGenerateInternalProcMenuItems({
 	item,
 	materialRequest,
 	refetch,
+	closeMenu,
 }: {
 	item: MaterialRequestWithOrigin;
 	materialRequest: MaterialRequest;
 	refetch: () => void;
+	closeMenu: () => void;
 }): {
 	options: MenuItemProps[] | null;
 } {
@@ -37,6 +39,7 @@ export function useGenerateInternalProcMenuItems({
 						name: item.name,
 					});
 					show({ message: "Order Submitted Successfully" });
+					closeMenu();
 					refetch();
 				},
 			},
@@ -59,6 +62,7 @@ export function useGenerateInternalProcMenuItems({
 						},
 					});
 					router.replace("/(protected)/(tabs)/cart");
+					closeMenu();
 					refetch();
 				},
 			},
@@ -73,6 +77,7 @@ export function useGenerateInternalProcMenuItems({
 							label: "Success",
 						},
 					});
+					closeMenu();
 					refetch();
 				},
 			},
@@ -99,6 +104,7 @@ export function useGenerateInternalProcMenuItems({
 							},
 						});
 					}
+					closeMenu();
 					refetch();
 				},
 			},
@@ -112,6 +118,7 @@ export function useGenerateInternalProcMenuItems({
 					show({
 						message: `Order ${item.name} resent to supplier`,
 					});
+					closeMenu();
 					refetch();
 				},
 			},
