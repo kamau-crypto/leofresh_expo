@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "eas-update": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "e4b54b70ac607f3750f5518bed83bffee3c0d5a1195753058b84c0f42c21473a",
+      "skillPath": "plugins/expo/skills/eas-update/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "eas-workflows": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "ecd2bfd95f4057414cf7bae1e2a1d81757b1906e49dd6386ff0a32ab9c2892f1",
+      "skillPath": "plugins/expo/skills/eas-workflows/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-upgrade": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "0fbe476e00eec104a22b593f6da3fd1c7b2f30ee3e110a29631d02503c955b20",
+      "skillPath": "plugins/expo/skills/expo-upgrade/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
