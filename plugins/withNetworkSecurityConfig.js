@@ -1,4 +1,15 @@
-const { AndroidConfig, withAndroidManifest } = require("@expo/config-plugins");
+const fs = require("fs");
+const path = require("path");
+const {
+	AndroidConfig,
+	withAndroidManifest,
+	withDangerousMod,
+} = require("@expo/config-plugins");
+
+const NETWORK_SECURITY_CONFIG_SOURCE = path.join(
+	__dirname,
+	"network_security_config.xml"
+);
 
 /**
  * Expo Config Plugin for Network Security Configuration
@@ -63,10 +74,14 @@ const { AndroidConfig, withAndroidManifest } = require("@expo/config-plugins");
  * @see https://developer.android.com/training/articles/security-config
  */
 const withNetworkSecurityConfig = (config) => {
-	return withAndroidManifest(config, async (config) => {
+	config = withAndroidManifest(config, async (config) => {
 		const androidManifest = config.modResults;
 		const mainApplication =
 			AndroidConfig.Manifest.getMainApplicationOrThrow(androidManifest);
+
+		if (!mainApplication.$) {
+			mainApplication.$ = {};
+		}
 
 		// Add network security config attribute to application tag
 		// This tells Android to use our custom network security configuration
@@ -75,6 +90,26 @@ const withNetworkSecurityConfig = (config) => {
 
 		return config;
 	});
+
+	return withDangerousMod(config, [
+		"android",
+		async (config) => {
+			const resXmlDir = path.join(
+				config.modRequest.platformProjectRoot,
+				"app",
+				"src",
+				"main",
+				"res",
+				"xml"
+			);
+			await fs.promises.mkdir(resXmlDir, { recursive: true });
+			await fs.promises.copyFile(
+				NETWORK_SECURITY_CONFIG_SOURCE,
+				path.join(resXmlDir, "network_security_config.xml")
+			);
+			return config;
+		},
+	]);
 };
 
 module.exports = withNetworkSecurityConfig;
