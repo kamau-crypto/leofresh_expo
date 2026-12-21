@@ -100,8 +100,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			"@sentry/react-native",
 			{
 				organization: "kitan",
-				project: "bizwater-expo",
-				url: "https://sentry.io/",
+				project: "leofresh-expo",
+				url: "https://sentry.io",
 				disableAutoUpload: !process.env.SENTRY_AUTH_TOKEN,
 			},
 		],
