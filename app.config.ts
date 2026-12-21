@@ -1,13 +1,16 @@
 import { ConfigContext, ExpoConfig } from "expo/config";
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
-	name: "Leofresh",
-	description: "LeoFresh Limited Mobile app",
+	name: "BizWater",
+	description: "BizWater Limited Mobile app",
 	slug: "leofresh",
 	version: "0.0.2",
 	orientation: "portrait",
 	icon: "./assets/images/icon.png",
-	scheme: "myapp",
+	scheme: "bizwater",
+	updates: {
+		url: "https://u.expo.dev/5ad3bdb2-4588-47b2-bac5-4b762a79888b",
+	},
 	userInterfaceStyle: "automatic",
 	androidStatusBar: {
 		barStyle: "dark-content",
@@ -36,7 +39,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			foregroundImage: "./assets/images/adaptive-icon.png",
 			backgroundColor: "#ffffff",
 		},
-		package: "com.leofresh.leofresh",
+		package: "com.leofresh.bizwater",
 	},
 	web: {
 		bundler: "metro",
@@ -98,7 +101,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			"@sentry/react-native",
 			{
 				organization: "kitan",
-				project: "leofresh-expo",
+				project: "bizwater-expo",
 				url: "https://sentry.io/",
 			},
 		],
