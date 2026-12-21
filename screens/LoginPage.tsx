@@ -5,11 +5,11 @@ import { hideKeyboard } from "@/utils/keyboard";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Constants from "expo-constants";
 import { Link, useRouter } from "expo-router";
-
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Image, Platform, StyleSheet, View } from "react-native";
 import { Badge, Button, Text } from "react-native-paper";
+import z from "zod";
 
 const defaultValues: Login = {
 	username: "",
@@ -32,7 +32,7 @@ export function LoginPage() {
 		defaultValues,
 	});
 
-	const handleLogin = async (data: Login) => {
+	const handleLogin = async (data: z.infer<typeof LoginSchema>) => {
 		hideKeyboard();
 		try {
 			setIsLoading(true);
@@ -59,7 +59,7 @@ export function LoginPage() {
 		>
 			<Image
 				style={styles.image}
-				source={require("@/assets/leofresh/logo.png")}
+				source={require("@/assets/leofresh/logo1.png")}
 			/>
 			<Badge style={{ padding: 2 }} visible={true} size={30}>
 				{process.env.NODE_ENV}

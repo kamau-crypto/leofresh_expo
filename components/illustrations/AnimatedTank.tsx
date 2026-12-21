@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import { Animated, Easing } from "react-native";
-import Svg, { ClipPath, Defs, G, Path, Rect, Text } from "react-native-svg";
+import Svg, { ClipPath, Defs, G, Path, Rect } from "react-native-svg";
 
 type WaterTankProps = {
 	waterLevel: number;
@@ -46,7 +46,7 @@ export const AnimatedTank: React.FC<WaterTankProps> = ({
 	const waveAnimated = useMemo(() => {
 		return Animated.add(
 			Animated.multiply(waveOffset, Animated.multiply(waveHeightAnim, 1)),
-			0
+			0,
 		);
 	}, [waveOffset, waveHeightAnim]);
 
@@ -58,7 +58,7 @@ export const AnimatedTank: React.FC<WaterTankProps> = ({
 				duration: 1500,
 				easing: Easing.linear,
 				useNativeDriver: true,
-			})
+			}),
 		);
 
 		const heightAnimation = Animated.loop(
@@ -75,7 +75,7 @@ export const AnimatedTank: React.FC<WaterTankProps> = ({
 					easing: Easing.ease,
 					useNativeDriver: true,
 				}),
-			])
+			]),
 		);
 
 		waveAnimation.start();
@@ -192,7 +192,7 @@ export const AnimatedTank: React.FC<WaterTankProps> = ({
 
 			{/* Tank-curved indicator lines */}
 			{/* Green line (H) */}
-			<Path
+			{/*<Path
 				d={generateTankCurvedLine(tankTop)}
 				stroke="#1EFC21"
 				strokeWidth={4}
@@ -207,10 +207,10 @@ export const AnimatedTank: React.FC<WaterTankProps> = ({
 				textAnchor="start"
 			>
 				H
-			</Text>
+			</Text>*/}
 
 			{/* Yellow warning line (L) */}
-			<Path
+			{/*<Path
 				d={generateTankCurvedLine(lowLineY)}
 				stroke="#FFF706"
 				strokeWidth={4}
@@ -225,10 +225,10 @@ export const AnimatedTank: React.FC<WaterTankProps> = ({
 				textAnchor="start"
 			>
 				L
-			</Text>
+			</Text>*/}
 
 			{/* Red danger line (LL) */}
-			<Path
+			{/*<Path
 				d={generateTankCurvedLine(lowLowLineY)}
 				stroke="#FF171A"
 				strokeWidth={4}
@@ -243,8 +243,7 @@ export const AnimatedTank: React.FC<WaterTankProps> = ({
 				textAnchor="start"
 			>
 				LL
-			</Text>
-
+			</Text>*/}
 			{/* Rest of the tank SVG */}
 			<Path
 				d="M67.2718 13.9191C59.3282 13.9191 44.3058 12.9273 44.3058 9.16743C44.3058 5.4121 59.3282 4.42029 67.2718 4.42029C75.2137 4.42029 90.2344 5.4121 90.2344 9.16743C90.2344 12.9273 75.2137 13.9191 67.2718 13.9191ZM67.2718 5.54734C52.7687 5.54734 45.183 7.90514 45.183 9.16743C45.183 10.432 52.7687 12.792 67.2718 12.792C81.7732 12.792 89.3572 10.432 89.3572 9.16743C89.3572 7.90514 81.7714 5.54734 67.2718 5.54734Z"
