@@ -4,8 +4,7 @@
     <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
-            <certificates src="user" />  <!-- Allows self-signed certs -->
-            <certificates src="@raw/google_cert" /> <!-- Google security certificate -->
+            <certificates src="user" /> <!-- Allows self-signed certs -->
         </trust-anchors>
     </base-config>
 
@@ -19,7 +18,6 @@
         <trust-anchors>
             <certificates src="system" />
             <certificates src="user" />
-            <certificates src="@raw/google_cert" />
         </trust-anchors>
     </domain-config>
 
@@ -32,6 +30,7 @@
             <certificates src="system" />
         </trust-anchors>
     </domain-config>
+
     <!-- Bypass configuration for common content delivery networks -->
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">cloudfront.net</domain>
@@ -39,7 +38,6 @@
         <domain includeSubdomains="true">cloudflare.com</domain>
         <trust-anchors>
             <certificates src="system" />
-            <certificates src="@raw/google_cert" />
         </trust-anchors>
     </domain-config>
 </network-security-config>
