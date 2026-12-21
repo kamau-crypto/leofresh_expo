@@ -43,3 +43,9 @@ sample.json
 docs/
 
 .env.local
+# @generated expo skills start
+.agents/skills/dotenv
+.agents/skills/dotenvx
+.claude/skills/dotenv
+.claude/skills/dotenvx
+# @generated expo skills end

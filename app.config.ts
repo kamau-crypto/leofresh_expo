@@ -4,7 +4,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	name: "BizWater",
 	description: "BizWater Limited Mobile app",
 	slug: "leofresh",
-	version: "0.0.2",
+	version: "0.0.3",
 	orientation: "portrait",
 	icon: "./assets/images/icon.png",
 	scheme: "bizwater",
@@ -70,7 +70,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			"expo-build-properties",
 			{
 				android: {
-					buildFromSource: true,
 					enableBundleCompression: true,
 					enableProguardInReleaseBuilds: true,
 					enableShrinkResourcesInReleaseBuilds: true,
@@ -103,6 +102,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 				organization: "kitan",
 				project: "bizwater-expo",
 				url: "https://sentry.io/",
+				disableAutoUpload: !process.env.SENTRY_AUTH_TOKEN,
 			},
 		],
 	],
