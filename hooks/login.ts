@@ -33,7 +33,7 @@ export async function loginUser({
 			{
 				usr: username,
 				pwd: password,
-			}
+			},
 		);
 		if (response.data.message.success_key === 1) {
 			return {
