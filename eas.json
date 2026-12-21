@@ -11,7 +11,8 @@
 				"NODE_ENV": "development",
 				"EXPO_USE_HERMES": "true"
 			},
-			"channel": "development"
+			"channel": "development",
+			"environment": "development"
 		},
 		"preview": {
 			"distribution": "internal",
@@ -23,7 +24,8 @@
 			"android": {
 				"buildType": "apk"
 			},
-			"channel": "preview"
+			"channel": "preview",
+			"environment": "preview"
 		},
 		"production": {
 			"env": {
@@ -36,7 +38,8 @@
 				"buildType": "apk"
 			},
 			"distribution": "internal",
-			"channel": "production"
+			"channel": "production",
+			"environment": "production"
 		}
 	},
 	"submit": {
