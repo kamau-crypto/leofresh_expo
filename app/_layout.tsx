@@ -1,4 +1,9 @@
-import { SessionProvider, ThemeProvider, useLeoFreshTheme } from "@/components";
+import {
+	SessionProvider,
+	ThemeProvider,
+	UpdatePrompt,
+	useLeoFreshTheme,
+} from "@/components";
 import * as Sentry from "@sentry/react-native";
 import {
 	focusManager,
@@ -50,16 +55,15 @@ function onAppStateChange(status: AppStateStatus) {
 	}
 }
 
-// Inside your RootLayout or main App component:
-useEffect(() => {
-	const subscription = AppState.addEventListener("change", onAppStateChange);
-	return () => subscription.remove();
-}, []);
-
 export default Sentry.wrap(function RootLayout() {
 	const [loaded, error] = useFonts({
 		Quicksand: require("../assets/fonts/Quicksand.ttf"),
 	});
+
+	useEffect(() => {
+		const subscription = AppState.addEventListener("change", onAppStateChange);
+		return () => subscription.remove();
+	}, []);
 
 	// Expo Router uses Error Boundaries to catch errors in the navigation tree.
 	useEffect(() => {
@@ -94,6 +98,7 @@ function ThemedApp() {
 					<SessionProvider>
 						<RootLayoutNav />
 					</SessionProvider>
+					<UpdatePrompt />
 				</SnackBarProvider>
 			</QueryClientProvider>
 		</PaperProvider>
