@@ -1,7 +1,11 @@
 import React, { useState } from "react";
 import { KeyboardTypeOptions, StyleProp, TextStyle } from "react-native";
-import { TextInput } from "react-native-paper";
+import { TextInput, type TextInputProps } from "react-native-paper";
 import { useLeoFreshTheme } from "../context";
+
+export interface LeoFreshInputRef {
+	focus: () => void;
+}
 
 interface LeoFreshInputProps {
 	left?: string;
@@ -16,6 +20,13 @@ interface LeoFreshInputProps {
 	keyBoardType?: KeyboardTypeOptions;
 	multiline?: boolean;
 	disabled?: boolean;
+	autoCapitalize?: TextInputProps["autoCapitalize"];
+	autoCorrect?: TextInputProps["autoCorrect"];
+	autoComplete?: TextInputProps["autoComplete"];
+	textContentType?: TextInputProps["textContentType"];
+	returnKeyType?: TextInputProps["returnKeyType"];
+	onSubmitEditing?: TextInputProps["onSubmitEditing"];
+	inputRef?: React.Ref<LeoFreshInputRef>;
 }
 
 export function LeoFreshInput({
@@ -31,6 +42,13 @@ export function LeoFreshInput({
 	dense = false,
 	multiline = false,
 	disabled = false,
+	autoCapitalize,
+	autoCorrect,
+	autoComplete,
+	textContentType,
+	returnKeyType,
+	onSubmitEditing,
+	inputRef,
 }: LeoFreshInputProps) {
 	const [isSecure, setIsSecure] = useState<boolean>(() =>
 		right ? true : false
@@ -42,6 +60,7 @@ export function LeoFreshInput({
 	};
 	return (
 		<TextInput
+			ref={inputRef as React.Ref<any>}
 			theme={{
 				roundness: 20,
 				mode: "adaptive",
@@ -62,9 +81,18 @@ export function LeoFreshInput({
 			secureTextEntry={isSecure}
 			multiline={multiline}
 			onChangeText={onChangeText}
+			autoCapitalize={autoCapitalize}
+			autoCorrect={autoCorrect}
+			autoComplete={autoComplete}
+			textContentType={textContentType}
+			returnKeyType={returnKeyType}
+			onSubmitEditing={onSubmitEditing}
 			right={
 				right ? (
-					<TextInput.Icon icon={right} onPress={handleEndIconPress} />
+					<TextInput.Icon
+						icon={right === "eye" ? (isSecure ? "eye" : "eye-off") : right}
+						onPress={handleEndIconPress}
+					/>
 				) : null
 			}
 		/>
